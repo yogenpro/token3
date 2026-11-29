@@ -11,17 +11,28 @@ test('loads official offerings, metadata, sources, and an honest first-day chart
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Same model. Different price.' })).toBeVisible();
-  const rows = rankOfferings(data, 'openai/gpt-oss-120b', defaultWorkload);
+  const defaultModel = 'openai/gpt-oss-120b';
+  const rows = rankOfferings(data, defaultModel, defaultWorkload);
   await expect(page.getByTestId('offering-row')).toHaveCount(rows.length);
-  await expect(page.getByRole('link', { name: 'Official pricing source for Novita' })).toHaveAttribute('href', 'https://api.novita.ai/v3/openai/models');
-  await page.getByRole('button', { name: 'Details for Novita standard standard' }).click();
-  await expect(page.getByText('PROVIDER MODEL ID', { exact: true })).toBeVisible();
-  await expect(page.getByText('OBSERVED AT', { exact: true })).toBeVisible();
+  const novitaOffers = data.offerings.filter((o) =>
+    o.provider === 'novita' && o.active && o.service_tier === 'standard' && (o.quote_unit ?? 'USD') === 'USD');
+  const defaultNovitaOffers = novitaOffers.filter((o) => o.model_id === defaultModel);
+  const novitaSource = page.getByRole('link', { name: 'Official pricing source for Novita' });
+  await expect(novitaSource).toHaveCount(defaultNovitaOffers.length);
+
   await page.getByLabel('History date range').selectOption('0');
   const days = new Set(data.history.map((p) => p.observed_at.slice(0, 10))).size;
   if (days === 1) await expect(page.getByText('Day one of tracking.', { exact: false })).toBeVisible();
   else await expect(page.locator('.chart-container')).toBeVisible();
   await page.screenshot({ path: 'test-results/dashboard-desktop.png', fullPage: true });
+
+  const novitaOffer = defaultNovitaOffers[0] ?? novitaOffers[0];
+  if (!novitaOffer) throw new Error('The reviewed snapshot has no active standard USD Novita offering');
+  await page.getByLabel('SELECT A MODEL').selectOption(novitaOffer.model_id);
+  await expect(novitaSource).toHaveAttribute('href', 'https://api.novita.ai/v3/openai/models');
+  await page.getByRole('button', { name: `Details for Novita standard ${novitaOffer.variant}` }).click();
+  await expect(page.getByText('PROVIDER MODEL ID', { exact: true })).toBeVisible();
+  await expect(page.getByText('OBSERVED AT', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
