@@ -825,22 +825,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.164,
-          "output": 0.274
+          "input": 0.133,
+          "output": 0.223
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.164",
+          "amount": "0.133",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.274",
+          "amount": "0.223",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -1586,7 +1586,7 @@
       "billing": {
         "rules": {
           "input": 0.2403,
-          "output": 8.4023
+          "output": 8.1523
         },
         "state": "reported"
       },
@@ -1600,7 +1600,7 @@
         },
         {
           "dimension": "output",
-          "amount": "8.4023",
+          "amount": "8.1523",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -1829,107 +1829,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "huggingface-12d1e68b14a1284813da76e3",
-      "provider": "huggingface",
-      "native_id": "google/gemma-3-4b-it",
-      "kind": "provider_route",
-      "label": "google/gemma-3-4b-it",
-      "scope": {
-        "upstream_provider": "parasail"
-      },
-      "billing": {
-        "rules": {
-          "input": 0.04,
-          "output": 0.05
-        },
-        "state": "reported"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.04",
-          "currency": "USD",
-          "unit": "1M input tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.05",
-          "currency": "USD",
-          "unit": "1M output tokens",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "status": "live",
-        "context_length": 131072,
-        "is_free": false,
-        "supports_tools": false,
-        "supports_structured_output": true,
-        "is_model_author": false,
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "output_modalities": [
-            "text"
-          ]
-        }
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "huggingface-13a96ab5cbf2bba9f95f3cb4",
-      "provider": "huggingface",
-      "native_id": "deepseek-ai/DeepSeek-V3-0324",
-      "kind": "provider_route",
-      "label": "deepseek-ai/DeepSeek-V3-0324",
-      "scope": {
-        "upstream_provider": "featherless-ai"
-      },
-      "billing": {
-        "rules": {
-          "input": 1,
-          "output": 2.625
-        },
-        "state": "reported"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "1",
-          "currency": "USD",
-          "unit": "1M input tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "2.625",
-          "currency": "USD",
-          "unit": "1M output tokens",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "status": "live",
-        "context_length": 131072,
-        "is_free": false,
-        "supports_tools": false,
-        "supports_structured_output": true,
-        "is_model_author": false,
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "output_modalities": [
-            "text"
-          ]
-        }
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "huggingface-14ae8ece64b6949fe8bb8630",
       "provider": "huggingface",
       "native_id": "openai/gpt-oss-120b",
@@ -2021,57 +1920,6 @@
         "architecture": {
           "input_modalities": [
             "text"
-          ],
-          "output_modalities": [
-            "text"
-          ]
-        }
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "huggingface-15e042011842cd8e8711cd63",
-      "provider": "huggingface",
-      "native_id": "google/gemma-3-27b-it",
-      "kind": "provider_route",
-      "label": "google/gemma-3-27b-it",
-      "scope": {
-        "upstream_provider": "nextbit"
-      },
-      "billing": {
-        "rules": {
-          "input": 0.08,
-          "output": 0.35
-        },
-        "state": "reported"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.08",
-          "currency": "USD",
-          "unit": "1M input tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.35",
-          "currency": "USD",
-          "unit": "1M output tokens",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "status": "live",
-        "context_length": 131072,
-        "is_free": false,
-        "supports_tools": false,
-        "supports_structured_output": true,
-        "is_model_author": false,
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
           ],
           "output_modalities": [
             "text"
@@ -2722,6 +2570,57 @@
       "metadata": {
         "status": "live",
         "context_length": 1048576,
+        "is_free": false,
+        "supports_tools": true,
+        "supports_structured_output": false,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "huggingface-19c7e1a7a11c036d2d51b94c",
+      "provider": "huggingface",
+      "native_id": "Qwen/Qwen3.8-27B",
+      "kind": "provider_route",
+      "label": "Qwen/Qwen3.8-27B",
+      "scope": {
+        "upstream_provider": "river"
+      },
+      "billing": {
+        "rules": {
+          "input": 0.1,
+          "output": 2
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.1",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "2",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 262144,
         "is_free": false,
         "supports_tools": true,
         "supports_structured_output": false,
@@ -3500,56 +3399,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "huggingface-23a48ef8e1aa248c53575c88",
-      "provider": "huggingface",
-      "native_id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
-      "kind": "provider_route",
-      "label": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
-      "scope": {
-        "upstream_provider": "deepinfra"
-      },
-      "billing": {
-        "rules": {
-          "input": 0.3,
-          "output": 1
-        },
-        "state": "reported"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.3",
-          "currency": "USD",
-          "unit": "1M input tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "1",
-          "currency": "USD",
-          "unit": "1M output tokens",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "status": "live",
-        "context_length": 262144,
-        "is_free": false,
-        "supports_tools": true,
-        "supports_structured_output": true,
-        "is_model_author": false,
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "output_modalities": [
-            "text"
-          ]
-        }
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "huggingface-24ad68acc084c664fbf70a8e",
       "provider": "huggingface",
       "native_id": "zai-org/GLM-5.3-Flash",
@@ -3790,6 +3639,57 @@
         "context_length": 131072,
         "is_free": false,
         "supports_tools": false,
+        "supports_structured_output": true,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "huggingface-27c130040e7281aadc85ff81",
+      "provider": "huggingface",
+      "native_id": "zai-org/GLM-5.3-Flash",
+      "kind": "provider_route",
+      "label": "zai-org/GLM-5.3-Flash",
+      "scope": {
+        "upstream_provider": "tenstorrent"
+      },
+      "billing": {
+        "rules": {
+          "input": 0.075,
+          "output": 0.25
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.075",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.25",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 262000,
+        "is_free": false,
+        "supports_tools": true,
         "supports_structured_output": true,
         "is_model_author": false,
         "architecture": {
@@ -4323,22 +4223,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.091,
-          "output": 0.328
+          "input": 0.1,
+          "output": 0.36
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.091",
+          "amount": "0.1",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.328",
+          "amount": "0.36",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -5517,6 +5417,56 @@
           "input_modalities": [
             "text",
             "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "huggingface-3bc94b79c82bbdf1ee0b1a6e",
+      "provider": "huggingface",
+      "native_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "kind": "provider_route",
+      "label": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "scope": {
+        "upstream_provider": "nebius"
+      },
+      "billing": {
+        "rules": {
+          "input": 1.32,
+          "output": 3.96
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "1.32",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "3.96",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 1048576,
+        "is_free": false,
+        "supports_tools": true,
+        "supports_structured_output": true,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text"
           ],
           "output_modalities": [
             "text"
@@ -8156,22 +8106,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.111,
-          "output": 0.32
+          "input": 0.132,
+          "output": 0.38
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.111",
+          "amount": "0.132",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.32",
+          "amount": "0.38",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -8258,22 +8208,22 @@
       },
       "billing": {
         "rules": {
-          "input": 4.7,
-          "output": 23
+          "input": 2.28,
+          "output": 11.4
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "4.7",
+          "amount": "2.28",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "23",
+          "amount": "11.4",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -8704,6 +8654,57 @@
       "comparison_eligible": false
     },
     {
+      "id": "huggingface-5feaab02520f05208a219aeb",
+      "provider": "huggingface",
+      "native_id": "tencent/Hy4-flash",
+      "kind": "provider_route",
+      "label": "tencent/Hy4-flash",
+      "scope": {
+        "upstream_provider": "pearl-research"
+      },
+      "billing": {
+        "rules": {
+          "input": 0.05,
+          "output": 0.2
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.05",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.2",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 1048576,
+        "is_free": false,
+        "supports_tools": true,
+        "supports_structured_output": true,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "huggingface-6009bae20a40ba51715f18e9",
       "provider": "huggingface",
       "native_id": "google/gemma-2-27b-it",
@@ -9018,22 +9019,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.3,
-          "output": 1.2
+          "input": 0.15,
+          "output": 0.6
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.3",
+          "amount": "0.15",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "1.2",
+          "amount": "0.6",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -9623,22 +9624,22 @@
       },
       "billing": {
         "rules": {
-          "input": 1.25,
-          "output": 3
+          "input": 0.315,
+          "output": 0.873
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "1.25",
+          "amount": "0.315",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "3",
+          "amount": "0.873",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -9674,22 +9675,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.12,
-          "output": 0.9
+          "input": 0.113,
+          "output": 0.85
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.12",
+          "amount": "0.113",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.9",
+          "amount": "0.85",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -10535,7 +10536,7 @@
       },
       "billing": {
         "rules": {
-          "input": 0.0251,
+          "input": 0.0148,
           "output": 0.45
         },
         "state": "reported"
@@ -10543,7 +10544,7 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.0251",
+          "amount": "0.0148",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
@@ -13669,22 +13670,22 @@
       },
       "billing": {
         "rules": {
-          "input": 1.375,
-          "output": 9
+          "input": 1.306,
+          "output": 8.55
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "1.375",
+          "amount": "1.306",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "9",
+          "amount": "8.55",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -14165,6 +14166,57 @@
       "comparison_eligible": false
     },
     {
+      "id": "huggingface-9d4c9b00a1f043d5bbc63282",
+      "provider": "huggingface",
+      "native_id": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "kind": "provider_route",
+      "label": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "scope": {
+        "upstream_provider": "deepinfra"
+      },
+      "billing": {
+        "rules": {
+          "input": 0.2156,
+          "output": 0.6468
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.2156",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.6468",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 1048576,
+        "is_free": false,
+        "supports_tools": true,
+        "supports_structured_output": true,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "huggingface-9db82cff0e50f20f52f928d6",
       "provider": "huggingface",
       "native_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -14326,22 +14378,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.75,
-          "output": 2.41
+          "input": 0.56,
+          "output": 1.82
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.75",
+          "amount": "0.56",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "2.41",
+          "amount": "1.82",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -14451,6 +14503,57 @@
       "metadata": {
         "status": "live",
         "context_length": 256000,
+        "is_free": false,
+        "supports_tools": true,
+        "supports_structured_output": true,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "huggingface-9f618fa20b96b6f9ecc1a544",
+      "provider": "huggingface",
+      "native_id": "Qwen/Qwen3.8-27B",
+      "kind": "provider_route",
+      "label": "Qwen/Qwen3.8-27B",
+      "scope": {
+        "upstream_provider": "modelrun"
+      },
+      "billing": {
+        "rules": {
+          "input": 0.2,
+          "output": 2.5
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.2",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "2.5",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 262144,
         "is_free": false,
         "supports_tools": true,
         "supports_structured_output": true,
@@ -14669,6 +14772,56 @@
       "comparison_eligible": false
     },
     {
+      "id": "huggingface-a222dfbc647eb4e2d60be21f",
+      "provider": "huggingface",
+      "native_id": "deepseek-ai/DeepSeek-R1-0528",
+      "kind": "provider_route",
+      "label": "deepseek-ai/DeepSeek-R1-0528",
+      "scope": {
+        "upstream_provider": "featherless-ai"
+      },
+      "billing": {
+        "rules": {
+          "input": 1,
+          "output": 2.625
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "1",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "2.625",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 131072,
+        "is_free": false,
+        "supports_tools": false,
+        "supports_structured_output": true,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "huggingface-a22a0805d95d8191a5f52d15",
       "provider": "huggingface",
       "native_id": "google/gemma-4-31B-it",
@@ -14703,6 +14856,57 @@
       "metadata": {
         "status": "live",
         "context_length": 131072,
+        "is_free": false,
+        "supports_tools": true,
+        "supports_structured_output": true,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "huggingface-a29ac09bc88f7d8535225020",
+      "provider": "huggingface",
+      "native_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "kind": "provider_route",
+      "label": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "scope": {
+        "upstream_provider": "river"
+      },
+      "billing": {
+        "rules": {
+          "input": 0.15,
+          "output": 0.45
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.15",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.45",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 1048576,
         "is_free": false,
         "supports_tools": true,
         "supports_structured_output": true,
@@ -15791,22 +15995,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.195,
-          "output": 0.293
+          "input": 0.2,
+          "output": 0.3
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.195",
+          "amount": "0.2",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.293",
+          "amount": "0.3",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -15841,22 +16045,22 @@
       },
       "billing": {
         "rules": {
-          "input": 2.5,
-          "output": 12.5
+          "input": 2,
+          "output": 10
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "2.5",
+          "amount": "2",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "12.5",
+          "amount": "10",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -16146,22 +16350,22 @@
       },
       "billing": {
         "rules": {
-          "input": 1.024,
-          "output": 4.777
+          "input": 1.044,
+          "output": 4.87
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "1.024",
+          "amount": "1.044",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "4.777",
+          "amount": "4.87",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -17499,56 +17703,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "huggingface-c06af90be29dacbcffeec5fa",
-      "provider": "huggingface",
-      "native_id": "openai/gpt-oss-120b",
-      "kind": "provider_route",
-      "label": "openai/gpt-oss-120b",
-      "scope": {
-        "upstream_provider": "fireworks-ai"
-      },
-      "billing": {
-        "rules": {
-          "input": 0.15,
-          "output": 0.6
-        },
-        "state": "reported"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.15",
-          "currency": "USD",
-          "unit": "1M input tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.6",
-          "currency": "USD",
-          "unit": "1M output tokens",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "status": "live",
-        "context_length": 131072,
-        "is_free": false,
-        "supports_tools": true,
-        "supports_structured_output": true,
-        "is_model_author": false,
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "output_modalities": [
-            "text"
-          ]
-        }
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "huggingface-c0a83d5c2832bffff81027fc",
       "provider": "huggingface",
       "native_id": "openai/gpt-oss-120b",
@@ -17559,22 +17713,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.341,
-          "output": 0.731
+          "input": 0.323,
+          "output": 0.692
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.341",
+          "amount": "0.323",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.731",
+          "amount": "0.692",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -18771,22 +18925,22 @@
       },
       "billing": {
         "rules": {
-          "input": 0.9,
-          "output": 1.6
+          "input": 0.54,
+          "output": 0.96
         },
         "state": "reported"
       },
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.9",
+          "amount": "0.54",
           "currency": "USD",
           "unit": "1M input tokens",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "1.6",
+          "amount": "0.96",
           "currency": "USD",
           "unit": "1M output tokens",
           "conditions": {}
@@ -19816,6 +19970,56 @@
           "input_modalities": [
             "text",
             "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        }
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "huggingface-d9a525b54c767314910991f1",
+      "provider": "huggingface",
+      "native_id": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "kind": "provider_route",
+      "label": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "scope": {
+        "upstream_provider": "featherless-ai"
+      },
+      "billing": {
+        "rules": {
+          "input": 0.5,
+          "output": 1
+        },
+        "state": "reported"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.5",
+          "currency": "USD",
+          "unit": "1M input tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "1",
+          "currency": "USD",
+          "unit": "1M output tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "status": "live",
+        "context_length": 1048576,
+        "is_free": false,
+        "supports_tools": true,
+        "supports_structured_output": true,
+        "is_model_author": false,
+        "architecture": {
+          "input_modalities": [
+            "text"
           ],
           "output_modalities": [
             "text"
@@ -23242,14 +23446,14 @@
     "https://huggingface.co/docs/inference-providers/pricing: extra_headers={\"X-HF-Bill-To\": \"my-org-name\"},",
     "https://huggingface.co/docs/inference-providers/pricing: headers = {\"Authorization\": f\"Bearer {os.environ['HF_TOKEN']}\", \"X-HF-Bill-To\": \"my-org-name\"}"
   ],
-  "catalog_sha256": "4766085c4bde648c7bdcf76737bbf702b5cd555c0442aa6536d79dafc6f62c78",
-  "revision": 74,
-  "changed_at": "2026-11-28T15:32:49Z",
+  "catalog_sha256": "5b0f12ec5db1b9c31ba03a36dc924990c67eb74281bb24711cb211a7579bbc8e",
+  "revision": 75,
+  "changed_at": "2026-11-29T15:34:03Z",
   "source_url": "https://router.huggingface.co/v1/models",
   "source_urls": [
     "https://router.huggingface.co/v1/models",
     "https://huggingface.co/docs/inference-providers/pricing"
   ],
-  "source_sha256": "0f3dd67a463aadbdc82d7b9e984796b4da96514c70711dc1c56aab4754c4a865",
+  "source_sha256": "f5a4e16a78645c754469310b13ce21b1e7e27b746d56f595e261364359e8d2f2",
   "archive_reference": null
 }
