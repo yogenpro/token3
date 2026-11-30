@@ -587,9 +587,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000225",
-          "input_cache_read": "0.0000000375",
-          "prompt": "0.0000000675"
+          "completion": "0.000000255",
+          "input_cache_read": "0.0000000425",
+          "prompt": "0.0000000765"
         },
         "currency": "USD",
         "state": "reported",
@@ -599,21 +599,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000000675",
+          "amount": "0.0000000765",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000225",
+          "amount": "0.000000255",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000375",
+          "amount": "0.0000000425",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -1075,9 +1075,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000001405",
-          "input_cache_read": "0.0000000015",
-          "prompt": "0.000000035"
+          "completion": "0.000000281",
+          "input_cache_read": "0.000000003",
+          "prompt": "0.00000007"
         },
         "currency": "USD",
         "state": "reported",
@@ -1087,21 +1087,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000035",
+          "amount": "0.00000007",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000001405",
+          "amount": "0.000000281",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000015",
+          "amount": "0.000000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -9086,9 +9086,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000114",
-          "input_cache_read": "0.00000007",
-          "prompt": "0.000000078"
+          "completion": "0.000000125",
+          "input_cache_read": "0.0000000765",
+          "prompt": "0.000000085"
         },
         "currency": "USD",
         "state": "reported",
@@ -9098,21 +9098,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000078",
+          "amount": "0.000000085",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000114",
+          "amount": "0.000000125",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000007",
+          "amount": "0.0000000765",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -16035,131 +16035,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-5af5cd12191462dfc41a011c",
-      "provider": "openrouter",
-      "native_id": "anthropic/claude-sonnet-4.5:batch",
-      "kind": "model",
-      "label": "Anthropic: Claude Sonnet 4.5 (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000075",
-          "input_cache_read": "0.00000015",
-          "input_cache_write": "0.000001875",
-          "input_cache_write_1h": "0.000003",
-          "overrides": [
-            {
-              "completion": "0.00001125",
-              "input_cache_read": "0.0000003",
-              "input_cache_write": "0.00000375",
-              "input_cache_write_1h": "0.000006",
-              "min_prompt_tokens": 200000,
-              "prompt": "0.000003"
-            }
-          ],
-          "prompt": "0.0000015",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.0000015",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000075",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000015",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_write",
-          "amount": "0.000001875",
-          "currency": "USD",
-          "unit": "cache-write token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_write_1h",
-          "amount": "0.000003",
-          "currency": "USD",
-          "unit": "cache-write token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Anthropic: Claude Sonnet 4.5 (batch)",
-        "canonical_slug": "anthropic/claude-4.5-sonnet-20250929",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Claude"
-        },
-        "context_length": 1000000,
-        "top_provider": {
-          "context_length": 1000000,
-          "is_moderated": true,
-          "max_completion_tokens": 64000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "response_format",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_p"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "presence_penalty": null,
-          "repetition_penalty": null,
-          "temperature": 1,
-          "top_k": null,
-          "top_p": 1
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": "2025-01-31"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-5bb61e5d2f9d3397bcfdb53d",
       "provider": "openrouter",
       "native_id": "sakana/sakana-namazu",
@@ -19419,9 +19294,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000005",
+          "completion": "0.0000000815",
           "input_cache_read": "0.00000003",
-          "prompt": "0.00000015"
+          "prompt": "0.0000000356"
         },
         "currency": "USD",
         "state": "reported",
@@ -19431,14 +19306,14 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000015",
+          "amount": "0.0000000356",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000005",
+          "amount": "0.0000000815",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
@@ -19470,9 +19345,9 @@
         },
         "context_length": 1048576,
         "top_provider": {
-          "context_length": 1048575,
+          "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 943717
+          "max_completion_tokens": 131072
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -20952,79 +20827,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-7fd6224d9e49ff544b2f9bbb",
-      "provider": "openrouter",
-      "native_id": "moondream/moondream3-preview",
-      "kind": "model",
-      "label": "Moondream: Moondream 3 Preview",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000025",
-          "prompt": "0.0000003"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.0000003",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000025",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Moondream: Moondream 3 Preview",
-        "canonical_slug": "moondream/moondream3-preview-20261013",
-        "hugging_face_id": "moondream/moondream3-preview",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "instruct_type": null,
-          "modality": "text+image->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 32000,
-        "top_provider": {
-          "context_length": 32000,
-          "is_moderated": false,
-          "max_completion_tokens": 4096
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_completion_tokens",
-          "max_tokens",
-          "reasoning",
-          "temperature",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.2,
-          "top_p": 0.9
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-7fdefb0d2cb81780eca1ca7c",
       "provider": "openrouter",
       "native_id": "openai/gpt-5.6-terra:batch",
@@ -21131,79 +20933,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-801116f5c9ec6e3f96849eac",
-      "provider": "openrouter",
-      "native_id": "moondream/moondream3.1-9b-a2b",
-      "kind": "model",
-      "label": "Moondream: Moondream 3.1",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000025",
-          "prompt": "0.0000003"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.0000003",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000025",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Moondream: Moondream 3.1",
-        "canonical_slug": "moondream/moondream3.1-9b-a2b-20261013",
-        "hugging_face_id": "moondream/moondream3.1-9B-A2B",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "instruct_type": null,
-          "modality": "text+image->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 32000,
-        "top_provider": {
-          "context_length": 32000,
-          "is_moderated": false,
-          "max_completion_tokens": 4096
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_completion_tokens",
-          "max_tokens",
-          "reasoning",
-          "temperature",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.2,
-          "top_p": 0.9
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-806bfa2d1bf8a3292bb18672",
       "provider": "openrouter",
       "native_id": "deepseek/deepseek-v4-pro",
@@ -21212,9 +20941,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000015069",
-          "input_cache_read": "0.0000002",
-          "prompt": "0.00000089"
+          "completion": "0.0000015063",
+          "input_cache_read": "0.00000021",
+          "prompt": "0.00000072684"
         },
         "currency": "USD",
         "state": "reported",
@@ -21224,21 +20953,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000089",
+          "amount": "0.00000072684",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000015069",
+          "amount": "0.0000015063",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000002",
+          "amount": "0.00000021",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -22344,17 +22073,16 @@
           ],
           "tokenizer": "Other"
         },
-        "context_length": 1000000,
+        "context_length": 262144,
         "top_provider": {
-          "context_length": 1000000,
+          "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 64000
+          "max_completion_tokens": 32768
         },
         "per_request_limits": null,
         "supported_parameters": [
           "frequency_penalty",
           "include_reasoning",
-          "logprobs",
           "max_tokens",
           "min_p",
           "presence_penalty",
@@ -22369,7 +22097,6 @@
           "tool_choice",
           "tools",
           "top_k",
-          "top_logprobs",
           "top_p"
         ],
         "default_parameters": {
@@ -22914,104 +22641,6 @@
           "verbosity"
         ],
         "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-872c8ec2af5dc35a0397e904",
-      "provider": "openrouter",
-      "native_id": "z-ai/glm-5.2:batch",
-      "kind": "model",
-      "label": "Z.ai: GLM 5.2 (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000000989",
-          "input_cache_read": "0.000000109",
-          "prompt": "0.000000322"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000000322",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000000989",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000000109",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Z.ai: GLM 5.2 (batch)",
-        "canonical_slug": "z-ai/glm-5.2-20260616",
-        "hugging_face_id": "zai-org/GLM-5.2",
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 1048576,
-        "top_provider": {
-          "context_length": 1048576,
-          "is_moderated": false,
-          "max_completion_tokens": 943718
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "include_reasoning",
-          "logit_bias",
-          "logprobs",
-          "max_tokens",
-          "min_p",
-          "presence_penalty",
-          "reasoning",
-          "reasoning_effort",
-          "repetition_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "presence_penalty": null,
-          "repetition_penalty": null,
-          "temperature": 1,
-          "top_k": null,
-          "top_p": 0.95
-        },
         "expiration_date": null,
         "knowledge_cutoff": null
       },
@@ -27574,7 +27203,7 @@
           "top_p"
         ],
         "default_parameters": {},
-        "expiration_date": null,
+        "expiration_date": "2026-12-03",
         "knowledge_cutoff": null
       },
       "comparison_eligible": false
@@ -28341,7 +27970,6 @@
         "per_request_limits": null,
         "supported_parameters": [
           "include_reasoning",
-          "max_completion_tokens",
           "max_tokens",
           "reasoning",
           "response_format",
@@ -28530,92 +28158,6 @@
         "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": "2023-12-31"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-a3971201667b3f041dc06378",
-      "provider": "openrouter",
-      "native_id": "nex-agi/nex-n2.5-mini",
-      "kind": "model",
-      "label": "Nex AGI: Nex-N2.5-Mini",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000001",
-          "input_cache_read": "0.0000000025",
-          "prompt": "0.000000025"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000000025",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000001",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000000025",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Nex AGI: Nex-N2.5-Mini",
-        "canonical_slug": "nex-agi/nex-n2.5-mini-20260908",
-        "hugging_face_id": "nex-agi/Nex-N2.5-mini",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "instruct_type": null,
-          "modality": "text+image->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Qwen3"
-        },
-        "context_length": 262144,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 235929
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "logprobs",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "structured_outputs",
-          "temperature",
-          "top_k",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.7,
-          "top_k": 40,
-          "top_p": 0.95
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": null
       },
       "comparison_eligible": false
     },
@@ -29756,6 +29298,102 @@
       "comparison_eligible": false
     },
     {
+      "id": "openrouter-a938acf8279cd9eedd4d8f3f",
+      "provider": "openrouter",
+      "native_id": "~moonshotai/kimi-pro-latest",
+      "kind": "model",
+      "label": "MoonshotAI: Kimi Pro Latest",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.0000081523",
+          "input_cache_read": "0.0000002",
+          "prompt": "0.0000002403"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.0000002403",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.0000081523",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000002",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "MoonshotAI: Kimi Pro Latest",
+        "canonical_slug": "~moonshotai/kimi-pro-latest",
+        "hugging_face_id": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "context_length": 1048576,
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 943718
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "default_parameters": {
+          "top_p": 0.95
+        },
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "openrouter-a98944db8061903b0b7b7db7",
       "provider": "openrouter",
       "native_id": "meta/muse-wonder",
@@ -30642,9 +30280,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000022",
-          "input_cache_read": "0.00000011",
-          "prompt": "0.0000006"
+          "completion": "0.00000175",
+          "input_cache_read": "0.00000008",
+          "prompt": "0.0000004"
         },
         "currency": "USD",
         "state": "reported",
@@ -30654,21 +30292,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000006",
+          "amount": "0.0000004",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000022",
+          "amount": "0.00000175",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000011",
+          "amount": "0.00000008",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -30691,7 +30329,7 @@
         },
         "context_length": 204800,
         "top_provider": {
-          "context_length": 204800,
+          "context_length": 202752,
           "is_moderated": false,
           "max_completion_tokens": 131072
         },
@@ -32220,9 +31858,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000003",
-          "input_cache_read": "0.00000012",
-          "prompt": "0.0000006"
+          "completion": "0.0000035",
+          "input_cache_read": "0.00000015",
+          "prompt": "0.00000063"
         },
         "currency": "USD",
         "state": "reported",
@@ -32232,21 +31870,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000006",
+          "amount": "0.00000063",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000003",
+          "amount": "0.0000035",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000012",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -34271,96 +33909,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-c2060889d3b58b5ccd1249cb",
-      "provider": "openrouter",
-      "native_id": "inclusionai/ling-3.0-tiny",
-      "kind": "model",
-      "label": "inclusionAI: Ling 3.0 Tiny",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000000045",
-          "input_cache_read": "0.000000003",
-          "prompt": "0.000000015"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000000015",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000000045",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000000003",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "inclusionAI: Ling 3.0 Tiny",
-        "canonical_slug": "inclusionai/ling-3.0-tiny-20260806",
-        "hugging_face_id": "inclusionAI/Ling-3.0-tiny",
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 262144,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 250000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "include_reasoning",
-          "logprobs",
-          "max_tokens",
-          "presence_penalty",
-          "reasoning",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 1,
-          "top_k": 20,
-          "top_p": 0.95
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-c2b77a94752853590835e3c7",
       "provider": "openrouter",
       "native_id": "aion-labs/aion-3.0-mini",
@@ -34876,6 +34424,92 @@
         },
         "expiration_date": null,
         "knowledge_cutoff": "2024-12-31"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "openrouter-c5575ab97880b2bd53b1593b",
+      "provider": "openrouter",
+      "native_id": "stepfun/step-5",
+      "kind": "model",
+      "label": "StepFun: Step 5",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.0000027",
+          "input_cache_read": "0.0000001",
+          "prompt": "0.000001"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.000001",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.0000027",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000001",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "StepFun: Step 5",
+        "canonical_slug": "stepfun/step-5-20261130",
+        "hugging_face_id": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "context_length": 1000000,
+        "top_provider": {
+          "context_length": 1000000,
+          "is_moderated": false,
+          "max_completion_tokens": 64000
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tools",
+          "top_logprobs",
+          "top_p"
+        ],
+        "default_parameters": {},
+        "expiration_date": null,
+        "knowledge_cutoff": null
       },
       "comparison_eligible": false
     },
@@ -38921,9 +38555,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000014",
-          "input_cache_read": "0.0000000689",
-          "prompt": "0.0000000699"
+          "completion": "0.00000132",
+          "input_cache_read": "0.0000000703",
+          "prompt": "0.0000000698"
         },
         "currency": "USD",
         "state": "reported",
@@ -38933,21 +38567,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000000699",
+          "amount": "0.0000000698",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000014",
+          "amount": "0.00000132",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000689",
+          "amount": "0.0000000703",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -38972,7 +38606,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 131072
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -39549,94 +39183,6 @@
           "top_p"
         ],
         "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-e0b74d558332ffb2d26a65dc",
-      "provider": "openrouter",
-      "native_id": "nex-agi/nex-n2.5-pro",
-      "kind": "model",
-      "label": "Nex AGI: Nex-N2.5-Pro",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.00000025",
-          "input_cache_read": "0.000000015",
-          "prompt": "0.000000075"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000000075",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.00000025",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000000015",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Nex AGI: Nex-N2.5-Pro",
-        "canonical_slug": "nex-agi/nex-n2.5-pro-20260907",
-        "hugging_face_id": "nex-agi/Nex-N2.5-Pro",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "instruct_type": null,
-          "modality": "text+image->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Qwen3"
-        },
-        "context_length": 262144,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 235929
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "logprobs",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.7,
-          "top_k": 40,
-          "top_p": 0.95
-        },
         "expiration_date": null,
         "knowledge_cutoff": null
       },
@@ -42039,95 +41585,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-ef2e9d39ff27ed5d41fe733b",
-      "provider": "openrouter",
-      "native_id": "nex-agi/nex-n2.6",
-      "kind": "model",
-      "label": "Nex AGI: Nex-N2.6",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000004",
-          "input_cache_read": "0.000000024",
-          "prompt": "0.00000012"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.00000012",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000004",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000000024",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Nex AGI: Nex-N2.6",
-        "canonical_slug": "nex-agi/nex-n2.6-20261110",
-        "hugging_face_id": "nex-agi/Nex-N2.6",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "instruct_type": null,
-          "modality": "text+image->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 262144,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 235929
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "logprobs",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "response_format",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.7,
-          "top_k": 40,
-          "top_p": 0.95
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-ef9f67a46796097e23f2057d",
       "provider": "openrouter",
       "native_id": "openai/gpt-5.4:batch",
@@ -43213,12 +42670,97 @@
           "include_reasoning",
           "max_completion_tokens",
           "max_tokens",
-          "presence_penalty",
           "reasoning",
           "reasoning_effort",
           "response_format",
           "stop",
           "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "default_parameters": {},
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "openrouter-f412d8cf4e4fe346c9ecf1a1",
+      "provider": "openrouter",
+      "native_id": "inclusionai/ling-3.2-air",
+      "kind": "model",
+      "label": "inclusionAI: Ling 3.2 Air",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.000001",
+          "input_cache_read": "0.00000005",
+          "prompt": "0.0000005"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.0000005",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.000001",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000005",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "inclusionAI: Ling 3.2 Air",
+        "canonical_slug": "inclusionai/ling-3.2-air-20261125",
+        "hugging_face_id": "inclusionAI/Ling-3.2-air",
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "context_length": 262144,
+        "top_provider": {
+          "context_length": 262144,
+          "is_moderated": false,
+          "max_completion_tokens": 32768
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "seed",
+          "stop",
           "temperature",
           "tool_choice",
           "tools",
@@ -43850,90 +43392,6 @@
         ],
         "default_parameters": {},
         "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-fadba0470a1c7736f71a6de8",
-      "provider": "openrouter",
-      "native_id": "nvidia/nemotron-3.5-content-safety",
-      "kind": "model",
-      "label": "NVIDIA: Nemotron 3.5 Content Safety",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000002",
-          "prompt": "0.0000002"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "NVIDIA: Nemotron 3.5 Content Safety",
-        "canonical_slug": "nvidia/nemotron-3.5-content-safety-20260604",
-        "hugging_face_id": "nvidia/Nemotron-3.5-Content-Safety",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "instruct_type": null,
-          "modality": "text+image->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 131072,
-        "top_provider": {
-          "context_length": 131072,
-          "is_moderated": false,
-          "max_completion_tokens": 117964
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "include_reasoning",
-          "logit_bias",
-          "max_tokens",
-          "min_p",
-          "presence_penalty",
-          "reasoning",
-          "repetition_penalty",
-          "seed",
-          "stop",
-          "temperature",
-          "top_k",
-          "top_p"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "presence_penalty": null,
-          "repetition_penalty": null,
-          "temperature": null,
-          "top_k": null,
-          "top_p": null
-        },
-        "expiration_date": "2026-11-30",
         "knowledge_cutoff": null
       },
       "comparison_eligible": false
@@ -44943,14 +44401,14 @@
   "billing_notes": [
     "Public advertised model catalog; prices can be route-dependent. Dynamic -1 prices are unknown, not free. Per-provider endpoint listings and credit-purchase fees are outside this source."
   ],
-  "catalog_sha256": "7e8a92c2e45f24b77634e9e7dadaef9b50343f3f76fb4e770ee640d3e986e153",
-  "revision": 77,
-  "changed_at": "2026-11-29T21:27:47Z",
+  "catalog_sha256": "b84575b94811b7af8178d2c0d76efd96326a15ffe7e29a341a9767076bb8de5e",
+  "revision": 78,
+  "changed_at": "2026-11-30T19:14:07Z",
   "source_url": "https://openrouter.ai/api/v1/models",
   "source_urls": [
     "https://openrouter.ai/api/v1/models"
   ],
-  "source_sha256": "1e816fbff0ca20b9bbbce64e69ac0a525a6a7884350c6c70aa2f84159cef2bbb",
+  "source_sha256": "f1fb0dfd21e912fdb7967a49d389163f0eb00b4ee41267664609f507d9b6f0d2",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

@@ -10638,10 +10638,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.000000035",
-          "input_cache_read": "0.0000000015",
-          "output": "0.0000001405",
-          "varies_by_provider": true
+          "input": "0.00000007",
+          "input_cache_read": "0.000000003",
+          "output": "0.000000281"
         },
         "currency": "USD",
         "state": "reported",
@@ -10651,21 +10650,21 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.000000035",
+          "amount": "0.00000007",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.0000001405",
+          "amount": "0.000000281",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000015",
+          "amount": "0.000000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -38469,6 +38468,96 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-c89866816e1669b8133030c4",
+      "provider": "vercel",
+      "native_id": "stepfun/step-5",
+      "kind": "model",
+      "label": "Step 5",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000001",
+          "input_cache_read": "0.0000001",
+          "output": "0.0000027"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000001",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000027",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000001",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Step 5",
+        "owned_by": "stepfun",
+        "type": "language",
+        "context_window": 1000000,
+        "max_tokens": 64000,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-c8ad872c46c2aacff8f333b1",
       "provider": "vercel",
       "native_id": "stepfun/step-5-preview",
@@ -38542,8 +38631,12 @@
         },
         "reasoning_options": [
           {
+            "type": "toggle"
+          },
+          {
             "type": "effort",
             "values": [
+              "none",
               "low",
               "medium",
               "high"
@@ -47659,14 +47752,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "9331c2143b0cac1a32e2ccbb8405fdc984a9d09d4ee27b09e425b6ec3491161b",
-  "revision": 60,
-  "changed_at": "2026-11-28T15:32:49Z",
+  "catalog_sha256": "62d10375c1f155306a2fac7aa59bd55412fa3dbde100f557f7983984c235bf16",
+  "revision": 61,
+  "changed_at": "2026-11-30T19:14:07Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "1c13423ece1d11d94fb63b0fc557806b1f6db11d7cdefcc4df0c17227d388990",
+  "source_sha256": "ad68a2617b747ce2d4f9dde76d941e2448888a7cf41740fd8e9a1488e51ec7a0",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
