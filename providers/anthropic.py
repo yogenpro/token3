@@ -1,4 +1,5 @@
 from .common import fetch_text, markdown_tables, observation, parse_or_archive, provider_aliases, snapshot
+from .policy import excluded_model_ids
 from .public_pricing import CLAUDE_NAMES, metadata, mtok, require_models
 
 SOURCE = "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -11,6 +12,8 @@ ADDITIONAL_NAMES["Claude Mythos 5 ([limited availability](https://support.claude
 
 def parse(body, aliases):
     aliases = provider_aliases(aliases, "anthropic")
+    excluded = excluded_model_ids("anthropic")
+    aliases = {mid: canonical for mid, canonical in aliases.items() if mid not in excluded}
     records = []
     for header, cells in markdown_tables(body):
         if [c.lower() for c in header] != HEADER:

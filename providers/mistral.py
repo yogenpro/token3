@@ -6,10 +6,22 @@ from .common import (
     HTMLTables, fetch_text, markdown_tables, money, number, observation,
     parse_or_archive, provider_aliases, snapshot,
 )
+from .policy import excluded_model_ids
 from .public_pricing import require_models
 
 SOURCE = "https://docs.mistral.ai/inference/pricing"
-IDS = ("mistral-large-4", "mistral-small-2603", "ministral-14b-2512", "ministral-8b-2512", "ministral-3b-2512", "codestral-2508")
+SECTIONS = {
+    "generalist": ("Generalist models", (
+        "mistral-large-4", "mistral-small-2603", "ministral-14b-2512", "ministral-8b-2512", "ministral-3b-2512",
+    )),
+    "code": ("Code models", ("codestral-2508",)),
+}
+IDS = {mid for _, model_ids in SECTIONS.values() for mid in model_ids}
+
+
+def reviewed_aliases(aliases):
+    excluded = excluded_model_ids("mistral")
+    return {mid: canonical for mid, canonical in provider_aliases(aliases, "mistral").items() if mid not in excluded}
 
 
 def standard_quote(mid, rates):
@@ -19,7 +31,7 @@ def standard_quote(mid, rates):
 
 
 def parse(body, aliases):
-    aliases = provider_aliases(aliases, "mistral")
+    aliases = reviewed_aliases(aliases)
     records, seen = [], set()
     for headers, cells in markdown_tables(body):
         mid = cells[1].strip("`") if len(cells) > 1 else ""
@@ -41,8 +53,8 @@ def parse(body, aliases):
     return snapshot(records, body, SOURCE)
 
 
-SECTIONS = {"generalist": "Generalist models", "code": "Code models"}
-TOKEN_COLUMNS = ("Input", "Cached input", "Output")
+TOKEN_DIRECTIONS = {"Input": ("input",), "Cached input": ("input", "inputCached"), "Output": ("output",)}
+TOKEN_COLUMNS = tuple(TOKEN_DIRECTIONS)
 PRICE_FIELDS = {"id", "direction", "priceUsd", "priceEur", "unit", "showTooltip", "label", "prefix", "tooltip"}
 
 
@@ -62,9 +74,11 @@ class LinkedPricingRows(HTMLTables):
         super().handle_endtag(tag)
 
 
-def rendered_rows(body):
+def rendered_rows(body, expected):
     html = re.sub(r"<!--.*?-->", "", body, flags=re.S)
-    for group, title in SECTIONS.items():
+    for group, (title, model_ids) in SECTIONS.items():
+        if expected.isdisjoint(model_ids):
+            continue
         sections = re.findall(
             r'<h2\b[^>]*>' + title + r'</h2>((?:(?!<h2\b|<table\b).)*)(<table\b.*?</table>)',
             html, re.S,
@@ -117,7 +131,7 @@ def standard_rates(model, rows):
         label = price["label"]
         if (set(price) != PRICE_FIELDS or label not in TOKEN_COLUMNS or label in rates
                 or price["unit"] != "/M Tokens"
-                or price["direction"] != ("output" if label == "Output" else "input")
+                or price["direction"] not in TOKEN_DIRECTIONS[label]
                 or price["showTooltip"] is not False or price["tooltip"] is not None or price["prefix"] is not None):
             raise ValueError("Unsupported Mistral billing expression")
         rates[label] = number(price["priceUsd"])
@@ -130,9 +144,9 @@ def standard_rates(model, rows):
 
 
 def parse_html(body, aliases):
-    aliases = provider_aliases(aliases, "mistral")
-    expected = set(aliases) & set(IDS)
-    tables = dict(rendered_rows(body))
+    aliases = reviewed_aliases(aliases)
+    expected = set(aliases) & IDS
+    tables = dict(rendered_rows(body, expected))
     records, seen = [], set()
     for model in serialized_models(body):
         ids = model["modelIds"]
@@ -144,7 +158,10 @@ def parse_html(body, aliases):
         if len(matched) != 1 or len(set(ids)) != len(ids) or matched & seen or model["catalogGroup"] not in tables:
             raise ValueError("Mistral reviewed model binding is ambiguous")
         mid = matched.pop()
-        rates = standard_rates(model, tables[model["catalogGroup"]])
+        group = model["catalogGroup"]
+        if mid not in SECTIONS[group][1]:
+            raise ValueError("Mistral reviewed model changed pricing section")
+        rates = standard_rates(model, tables[group])
         records.append(standard_quote(mid, rates))
         seen.add(mid)
     require_models(records, IDS, aliases)

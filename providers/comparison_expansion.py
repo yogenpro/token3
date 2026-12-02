@@ -427,8 +427,8 @@ def alibaba_singapore_tables(body, aliases):
                 continue
             flash_table = rows[0][:-1] == ALIBABA_FLASH_HEADER
             if flash_table:
-                # The shared Flash table adds a mode column. The 3.5 row
-                # still has its original alignment plus a trailing empty cell.
+                # The shared Flash table adds a mode column. The older 3.5
+                # row puts its original cells before a trailing empty cell.
                 rows[0] = rows[0][:2] + rows[0][3:]
             for index, cells in enumerate(rows):
                 if not cells:
@@ -444,7 +444,7 @@ def alibaba_singapore_tables(body, aliases):
                             raise ValueError('Alibaba Qwen Flash token row is unaligned')
                         if mid == 'qwen3.5-flash' and cells[-1] == '':
                             cells = cells[:-1]
-                        elif mid != 'qwen3.5-flash' and cells[2] == 'Non-thinking and thinking modes':
+                        elif cells[2] == 'Non-thinking and thinking modes':
                             cells = cells[:2] + cells[3:]
                         else:
                             raise ValueError('Alibaba Qwen Flash deployment/mode/prompt scope changed')

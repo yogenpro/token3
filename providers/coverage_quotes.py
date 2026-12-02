@@ -1,6 +1,7 @@
 """Exact source-bound selections for the current provider coverage expansion."""
 import json
 import re
+from datetime import date
 from decimal import Decimal
 
 from .common import HTMLTables, markdown_tables, money, number, observation, provider_aliases
@@ -20,10 +21,24 @@ UPSTAGE_COMPATIBILITY_LINE = (
     "`solar-mini4-260922`, are the previous names of `solar-pro-4` and `solar-mini-4`. "
     "They continue to work, so existing integrations need no changes."
 )
+UPSTAGE_COMPATIBILITY_REVISED_LINE = (
+    "> `solar-pro4` and `solar-mini4`, along with the snapshot `solar-pro4-260806`, are the previous "
+    "names of `solar-pro-4` and `solar-mini-4`. They continue to work, so existing integrations need no changes."
+)
+UPSTAGE_VERSION_HISTORY = "https://console.upstage.ai/docs/models/history.md"
+UPSTAGE_MINI_ID = "solar-mini4-260922"
+UPSTAGE_MINI_SUNSET = date(2026, 12, 30)
+UPSTAGE_MINI_HISTORY_LINE = (
+    "> This version will be fully deprecated on **December 30, 2026 (KST)**. Requests naming it, including "
+    "its previous name `solar-mini4-260922`, will return an error after that date. Starting **December 3, "
+    "2026 (KST)**, the `solar-mini-4` and `solar-mini4` aliases point to `solar-mini-4-5`. To keep using "
+    "Solar Mini 4 until this version is deprecated, name this version directly. Please migrate to the "
+    "`solar-mini-4-5` alias."
+)
 UPSTAGE_VERSIONS = {
     "solar-pro4-260806": ("https://console.upstage.ai/docs/models/solar-pro-4.md", "solar-pro4",
                          "solar-pro-4-260806", "solar-pro-4"),
-    "solar-mini4-260922": ("https://console.upstage.ai/docs/models/solar-mini-4.md", "solar-mini4",
+    UPSTAGE_MINI_ID: ("https://console.upstage.ai/docs/models/solar-mini-4.md", "solar-mini4",
                           "solar-mini-4-260922", "solar-mini-4"),
 }
 DOLLAR_AMOUNT = r"\$([0-9]+(?:\.[0-9]+)?)"
@@ -42,17 +57,31 @@ def quote(provider, mid, rates, source, notes, **metadata):
         pricing_notes=NOTES + notes, **metadata)
 
 
-def upstage_rates(body, mid, legacy_alias, published_id, published_alias, payload):
+def upstage_rates(body, mid, legacy_alias, published_id, published_alias, payload, as_of):
     headings = section(body, "Versions").splitlines()
     legacy = f"### {mid} (Alias: {legacy_alias})"
     current = f"### {published_id} (Alias: {published_alias})"
     if headings.count(legacy) + headings.count(current) != 1:
         raise ValueError("Upstage current version/alias binding changed")
     current_capture = any(d.get("source_url") == UPSTAGE_COMPATIBILITY for d in payload.get("documents", []))
+    if mid == UPSTAGE_MINI_ID and as_of is not None and as_of >= UPSTAGE_MINI_SUNSET:
+        raise ValueError("Upstage Solar Mini 4 snapshot reached its announced sunset; source review required")
     if current in headings or current_capture:
-        witness = document(payload, UPSTAGE_COMPATIBILITY)
-        if witness.splitlines().count(UPSTAGE_COMPATIBILITY_LINE) != 1:
+        witness = document(payload, UPSTAGE_COMPATIBILITY).splitlines()
+        legacy_count = witness.count(UPSTAGE_COMPATIBILITY_LINE)
+        revised_count = witness.count(UPSTAGE_COMPATIBILITY_REVISED_LINE)
+        if (legacy_count, revised_count) not in ((1, 0), (0, 1)):
             raise ValueError("Upstage legacy ID compatibility needs a current source witness")
+        if revised_count and mid == UPSTAGE_MINI_ID:
+            witness = payload.get("version_history")
+            if (not isinstance(witness, dict) or witness.get("source_url") != UPSTAGE_VERSION_HISTORY
+                    or not isinstance(witness.get("body"), str)):
+                raise ValueError("Upstage Solar Mini 4 requires the official version history witness")
+            history = witness["body"]
+            title = f"{published_id} (Deprecated)"
+            if (history.splitlines().count(f"### {title}") != 1
+                    or section(history, title, 3).splitlines().count(UPSTAGE_MINI_HISTORY_LINE) != 1):
+                raise ValueError("Upstage Solar Mini 4 snapshot compatibility or sunset changed")
 
     summary_rates = re.findall(
         rf"(?m)^- \*\*Price\*\*: {DOLLAR_AMOUNT}/1M tokens \((Input Token|Output Token|Cached Token)\)$", body,
@@ -80,7 +109,7 @@ def upstage_rates(body, mid, legacy_alias, published_id, published_alias, payloa
     return base
 
 
-def reviewed_quotes(provider, payload, aliases):
+def reviewed_quotes(provider, payload, aliases, as_of=None):
     aliases = provider_aliases(aliases, provider)
     aliases = {mid: canonical for mid, canonical in aliases.items() if mid not in excluded_model_ids(provider)}
     records = []
@@ -148,7 +177,7 @@ def reviewed_quotes(provider, payload, aliases):
             if mid not in UPSTAGE_VERSIONS:
                 raise ValueError("Unreviewed Upstage served version")
             source, legacy_alias, published_id, published_alias = UPSTAGE_VERSIONS[mid]
-            rates = upstage_rates(document(payload, source), mid, legacy_alias, published_id, published_alias, payload)
+            rates = upstage_rates(document(payload, source), mid, legacy_alias, published_id, published_alias, payload, as_of)
             records.append(quote(provider, mid, rates, source,
                 "Published Upstage Console API list rates. A separate review is required for promotional scheduling "
                 "and applicability. Contributor, prepaid bonus credits, taxes and Studio subscriptions are separate. "

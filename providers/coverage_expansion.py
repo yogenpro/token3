@@ -6,11 +6,15 @@ does not make a discovered model or a price-card label comparable automatically.
 import hashlib
 import json
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 
-from .common import Collection, fetch_text, safe_error
-from .coverage_quotes import UPSTAGE_COMPATIBILITY
+from .common import Collection, fetch_text, provider_aliases, safe_error
+from .coverage_quotes import (
+    REVIEWED_PROVIDERS, UPSTAGE_COMPATIBILITY, UPSTAGE_COMPATIBILITY_REVISED_LINE,
+    UPSTAGE_MINI_ID, UPSTAGE_VERSION_HISTORY, document, reviewed_quotes,
+)
 from .pricing_api import encode_payload
-from .policy import collection_disabled
+from .policy import collection_disabled, excluded_model_ids
 
 
 @dataclass(frozen=True)
@@ -39,15 +43,26 @@ class PublicSource:
                 body = fetch_text(url)
                 payload["documents"].append(dict(source_url=url, body=body))
                 urls.append(url)
-        body = encode_payload(payload)
         records, error = [], None
-        from .coverage_quotes import REVIEWED_PROVIDERS, reviewed_quotes
         reviewed = self.provider in REVIEWED_PROVIDERS
         if reviewed:
             try:
-                records = reviewed_quotes(self.provider, payload, aliases or {})
+                as_of = None
+                if self.provider == "upstage":
+                    as_of = datetime.now(timezone(timedelta(hours=9))).date()
+                    scoped = provider_aliases(aliases or {}, self.provider)
+                    witness = document(payload, UPSTAGE_COMPATIBILITY)
+                    if (UPSTAGE_MINI_ID in scoped and UPSTAGE_MINI_ID not in excluded_model_ids(self.provider)
+                            and UPSTAGE_COMPATIBILITY_REVISED_LINE in witness.splitlines()):
+                        history = fetch_text(UPSTAGE_VERSION_HISTORY)
+                        # This is a lifecycle witness for one exact ID. Keep its bytes
+                        # in the diagnostic capture outside the current pricing tables.
+                        payload["version_history"] = dict(source_url=UPSTAGE_VERSION_HISTORY, body=history)
+                        urls.append(UPSTAGE_VERSION_HISTORY)
+                records = reviewed_quotes(self.provider, payload, aliases or {}, as_of=as_of)
             except Exception as exc:
                 error = safe_error(exc)
+        body = encode_payload(payload)
         return Collection(records, self.SOURCE, hashlib.sha256(body.encode()).hexdigest(),
             source_payload=body, source_urls=urls, source_kind="documentation" if self.adapter == "public_documents" else "api+documentation" if documents else "api",
             inventory_only=not reviewed, parse_error=error)

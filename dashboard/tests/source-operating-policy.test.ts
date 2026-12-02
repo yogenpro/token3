@@ -116,6 +116,34 @@ describe('bounded source operating policies', () => {
     expect(JSON.stringify(data)).toBe(before);
   });
 
+  it('keeps the December 1 exclusions exact and scoped to their billing providers', () => {
+    const excluded = [
+      ['anthropic', ['Claude Sonnet 4.5'], 'bedrock', 1],
+      ['gemini', ['gemini-2.5-pro', 'gemini-2.5-flash'], 'vertex', 3],
+      ['mistral', ['codestral-2508'], 'azure', 1],
+    ] as const;
+    for (const [provider, ids, otherProvider, count] of excluded) {
+      expect(providerPolicies[provider]).toMatchObject({ excluded_model_ids: ids });
+      expect(collectionDisabled(provider)).toBe(false);
+      const retained = data.offerings.filter((o) =>
+        o.provider === provider && ids.some((id) => id === o.provider_model_id));
+      expect(retained).toHaveLength(count);
+      for (const offering of retained) {
+        const id = offering.provider_model_id;
+        expect(comparisonsPaused(provider, id)).toBe(true);
+        expect(comparisonsPaused(provider, `${id}-other`)).toBe(false);
+        expect(comparisonsPaused(otherProvider, id)).toBe(false);
+        const available = { ...data, offerings: [{ ...offering, active: true }] };
+        expect(rankOfferings(available, offering.model_id, defaultWorkload, 'all')).toEqual([]);
+        expect(comparisonProviders(available, new Set([offering.model_id]))).not.toContain(provider);
+        expect(data.prices.some((p) => p.offering_id === offering.id)).toBe(true);
+        expect(data.history.some((p) => p.offering_id === offering.id)).toBe(true);
+      }
+    }
+    expect(comparisonsPaused('gemini', 'gemini-2.5-flash-lite')).toBe(false);
+    expect(comparisonsPaused('nebius', 'deepseek-ai/DeepSeek-V4-Pro-0813')).toBe(false);
+  });
+
   it('retains original prices, availability, history and explicit export policy', () => {
     const excluded = data.offerings.filter((o) => comparisonsPaused(o.provider, o.provider_model_id));
     expect(excluded.filter((o) => o.provider === 'castform')).toHaveLength(11);

@@ -2,6 +2,7 @@ import re
 from .common import fetch_text, markdown_tables, number, observation, parse_or_archive, provider_aliases, snapshot
 from .public_pricing import GEMINI_NAMES, dated_rate, require_models, section
 from .markdoc import table_markdown
+from .policy import excluded_model_ids
 
 SOURCE = "https://ai.google.dev/gemini-api/docs/pricing"
 FETCH_URL = SOURCE + ".md.txt"
@@ -39,6 +40,8 @@ def pro_prompt_rates(cell, storage=False):
 
 def parse(body, aliases, as_of=None):
     aliases = provider_aliases(aliases, "gemini")
+    excluded = excluded_model_ids("gemini")
+    aliases = {mid: canonical for mid, canonical in aliases.items() if mid not in excluded}
     original_body = body
     body = table_markdown(body)
     records = []

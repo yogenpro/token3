@@ -102,9 +102,10 @@ class Issue61And62Tests(unittest.TestCase):
 
     def test_mistral_root_relative_links_preserve_the_six_original_quotes(self):
         old = (FIXTURES / 'issue-59/mistral.html').read_text()
-        expected = mistral.parse_html(old, self.aliases).records
-        self.assertEqual(len(expected), 6)
-        self.assertCountEqual(mistral.parse_html(self.current_mistral, self.aliases).records, expected)
+        with patch.dict(POLICIES, {'mistral': {}}):
+            expected = mistral.parse_html(old, self.aliases).records
+            self.assertEqual(len(expected), 6)
+            self.assertCountEqual(mistral.parse_html(self.current_mistral, self.aliases).records, expected)
 
     def test_mistral_still_rejects_wrong_origin_link_and_duplicate_rendered_rows(self):
         link = '/models/codestral-25-08'
@@ -116,5 +117,6 @@ class Issue61And62Tests(unittest.TestCase):
             self.current_mistral.replace('href="' + link, 'href="//' + link),
             self.current_mistral.replace(row, row + dup, 1),
         ):
-            with self.subTest(source_size=len(body)), self.assertRaisesRegex(ValueError, 'rendered row'):
+            with self.subTest(source_size=len(body)), patch.dict(POLICIES, {'mistral': {}}), \
+                    self.assertRaisesRegex(ValueError, 'rendered row'):
                 mistral.parse_html(body, self.aliases)
