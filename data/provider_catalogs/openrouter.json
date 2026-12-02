@@ -595,9 +595,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000255",
-          "input_cache_read": "0.0000000425",
-          "prompt": "0.0000000765"
+          "completion": "0.0000003",
+          "input_cache_read": "0.00000005",
+          "prompt": "0.00000009"
         },
         "currency": "USD",
         "state": "reported",
@@ -607,21 +607,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000000765",
+          "amount": "0.00000009",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000255",
+          "amount": "0.0000003",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000425",
+          "amount": "0.00000005",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -7570,9 +7570,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000001",
-          "input_cache_read": "0.00000005",
-          "prompt": "0.0000005"
+          "completion": "0.0000005",
+          "input_cache_read": "0.000000025",
+          "prompt": "0.00000025"
         },
         "currency": "USD",
         "state": "reported",
@@ -7582,21 +7582,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000005",
+          "amount": "0.00000025",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000001",
+          "amount": "0.0000005",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000005",
+          "amount": "0.000000025",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -8765,9 +8765,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000125",
-          "input_cache_read": "0.0000000765",
-          "prompt": "0.000000085"
+          "completion": "0.000000122",
+          "input_cache_read": "0.000000074",
+          "prompt": "0.000000083"
         },
         "currency": "USD",
         "state": "reported",
@@ -8777,21 +8777,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000085",
+          "amount": "0.000000083",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000125",
+          "amount": "0.000000122",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000765",
+          "amount": "0.000000074",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -11441,9 +11441,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000089",
-          "input_cache_read": "0.000000035",
-          "prompt": "0.0000001"
+          "completion": "0.0000009",
+          "input_cache_read": "0.000000108",
+          "prompt": "0.00000012"
         },
         "currency": "USD",
         "state": "reported",
@@ -11453,21 +11453,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000001",
+          "amount": "0.00000012",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000089",
+          "amount": "0.0000009",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000035",
+          "amount": "0.000000108",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -11494,7 +11494,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 235929
+          "max_completion_tokens": 65536
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -13229,6 +13229,102 @@
       "comparison_eligible": false
     },
     {
+      "id": "openrouter-4e443650f07bb86902f608d2",
+      "provider": "openrouter",
+      "native_id": "z-ai/glm-5.4",
+      "kind": "model",
+      "label": "Z.ai: GLM 5.4",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.0000044",
+          "input_cache_read": "0.00000026",
+          "prompt": "0.0000014"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.0000014",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.0000044",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000026",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Z.ai: GLM 5.4",
+        "canonical_slug": "z-ai/glm-5.4-20261202",
+        "hugging_face_id": "zai-org/GLM-5.4",
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "context_length": 1048576,
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 943718
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "default_parameters": {
+          "temperature": 1,
+          "top_p": 0.95
+        },
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "openrouter-4f2bf6b04af4061457df6c80",
       "provider": "openrouter",
       "native_id": "microsoft/phi-4",
@@ -13817,9 +13913,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000012",
-          "input_cache_read": "0.00000004",
-          "prompt": "0.0000003"
+          "completion": "0.0000011",
+          "input_cache_read": "0.00000003",
+          "prompt": "0.00000025"
         },
         "currency": "USD",
         "state": "reported",
@@ -13829,21 +13925,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000003",
+          "amount": "0.00000025",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000012",
+          "amount": "0.0000011",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000004",
+          "amount": "0.00000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -13869,7 +13965,7 @@
         "top_provider": {
           "context_length": 131072,
           "is_moderated": false,
-          "max_completion_tokens": 16384
+          "max_completion_tokens": 117964
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -18764,101 +18860,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-7129824de8b0bdd0cf9934d7",
-      "provider": "openrouter",
-      "native_id": "openai/o3-mini:batch",
-      "kind": "model",
-      "label": "OpenAI: o3 Mini (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000022",
-          "input_cache_read": "0.000000275",
-          "prompt": "0.00000055",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.00000055",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000022",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000000275",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: o3 Mini (batch)",
-        "canonical_slug": "openai/o3-mini-2025-01-31",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 200000,
-        "top_provider": {
-          "context_length": 200000,
-          "is_moderated": true,
-          "max_completion_tokens": 100000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "presence_penalty": null,
-          "repetition_penalty": null,
-          "temperature": null,
-          "top_k": null,
-          "top_p": null
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": "2023-10-31"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-71d5c60a3cc475bf070211b5",
       "provider": "openrouter",
       "native_id": "openai/gpt-4o-mini-2024-07-18",
@@ -20679,95 +20680,6 @@
         "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-7eec2ecfc003aa1100becdd3",
-      "provider": "openrouter",
-      "native_id": "openai/o4-mini:batch",
-      "kind": "model",
-      "label": "OpenAI: o4 Mini (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000022",
-          "input_cache_read": "0.0000001375",
-          "prompt": "0.00000055",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.00000055",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000022",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000001375",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: o4 Mini (batch)",
-        "canonical_slug": "openai/o4-mini-2025-04-16",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "image",
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 200000,
-        "top_provider": {
-          "context_length": 200000,
-          "is_moderated": true,
-          "max_completion_tokens": 100000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools"
-        ],
-        "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": "2024-06-30"
       },
       "comparison_eligible": false
     },
@@ -28600,95 +28512,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-a6c4da28fe9b568bf2f85458",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-4.1-nano:batch",
-      "kind": "model",
-      "label": "OpenAI: GPT-4.1 Nano (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000002",
-          "input_cache_read": "0.0000000125",
-          "prompt": "0.00000005",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.00000005",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000000125",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-4.1 Nano (batch)",
-        "canonical_slug": "openai/gpt-4.1-nano-2025-04-14",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "image",
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 1047576,
-        "top_provider": {
-          "context_length": 1047576,
-          "is_moderated": true,
-          "max_completion_tokens": 32768
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "max_tokens",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_p"
-        ],
-        "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": "2024-06-30"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-a6e60fcbedd68f8c37e63fbf",
       "provider": "openrouter",
       "native_id": "openai/gpt-4.1-mini",
@@ -30757,8 +30580,10 @@
           "include_reasoning",
           "logit_bias",
           "logprobs",
+          "max_completion_tokens",
           "max_tokens",
           "min_p",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "reasoning_effort",
@@ -37212,8 +37037,10 @@
           "include_reasoning",
           "logit_bias",
           "logprobs",
+          "max_completion_tokens",
           "max_tokens",
           "min_p",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "reasoning_effort",
@@ -38516,9 +38343,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000132",
-          "input_cache_read": "0.0000000703",
-          "prompt": "0.0000000698"
+          "completion": "0.000002464",
+          "input_cache_read": "0.0000000744",
+          "prompt": "0.0000004"
         },
         "currency": "USD",
         "state": "reported",
@@ -38528,21 +38355,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000000698",
+          "amount": "0.0000004",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000132",
+          "amount": "0.000002464",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000703",
+          "amount": "0.0000000744",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -38554,10 +38381,12 @@
         "hugging_face_id": null,
         "architecture": {
           "input_modalities": [
-            "text"
+            "text",
+            "image",
+            "video"
           ],
           "instruct_type": null,
-          "modality": "text->text",
+          "modality": "text+image+video->text",
           "output_modalities": [
             "text"
           ],
@@ -38577,7 +38406,6 @@
           "logprobs",
           "max_tokens",
           "min_p",
-          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "reasoning_effort",
@@ -42109,92 +41937,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-f39cc7dce06cdd1f6740c622",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-4-turbo:batch",
-      "kind": "model",
-      "label": "OpenAI: GPT-4 Turbo (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000015",
-          "prompt": "0.000005",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000005",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000015",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-4 Turbo (batch)",
-        "canonical_slug": "openai/gpt-4-turbo",
-        "hugging_face_id": null,
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "instruct_type": null,
-          "modality": "text+image->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 128000,
-        "top_provider": {
-          "context_length": 128000,
-          "is_moderated": true,
-          "max_completion_tokens": 4096
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "logit_bias",
-          "logprobs",
-          "max_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": "2023-12-31"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-f3aa1db9cc41546cb4108abd",
       "provider": "openrouter",
       "native_id": "nvidia/nemotron-3.5-lightning",
@@ -44258,14 +44000,14 @@
   "billing_notes": [
     "Public advertised model catalog; prices can be route-dependent. Dynamic -1 prices are unknown, not free. Per-provider endpoint listings and credit-purchase fees are outside this source."
   ],
-  "catalog_sha256": "bbd23c920ee7fd7d35e38c80425b07f6a58be13384226099f224c5c1815dd934",
-  "revision": 80,
-  "changed_at": "2026-12-02T04:44:06Z",
+  "catalog_sha256": "4b25dbbcb3076669f67fedd0636fc277cfb23edbeec16a293368a75375ba27d4",
+  "revision": 81,
+  "changed_at": "2026-12-02T11:44:38Z",
   "source_url": "https://openrouter.ai/api/v1/models",
   "source_urls": [
     "https://openrouter.ai/api/v1/models"
   ],
-  "source_sha256": "62eb3c3b2364592e741e1b7513bf285fa0d3915630bf8058b889223646487a3e",
+  "source_sha256": "e3d6dd0a79b0a635499c3de88798ebc52f54e441fcb6ab84a6b3537d0ef3d903",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
