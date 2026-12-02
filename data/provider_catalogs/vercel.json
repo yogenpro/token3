@@ -44880,6 +44880,105 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-f13df87639045ce4cbd10fc7",
+      "provider": "vercel",
+      "native_id": "zai/glm-5.4",
+      "kind": "model",
+      "label": "GLM 5.4",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.0000014",
+          "input_cache_read": "0.00000014",
+          "output": "0.0000044",
+          "regional": {
+            "us": {
+              "input": "0.0000014",
+              "input_cache_read": "0.00000014",
+              "output": "0.0000044"
+            }
+          },
+          "varies_by_provider": true
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000014",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000044",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000014",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "GLM 5.4",
+        "owned_by": "zai",
+        "type": "language",
+        "context_window": 1048576,
+        "max_tokens": 262144,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": [
+              "none",
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        ],
+        "zdr": "some",
+        "no_training": "some"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-f258097436661266b6b87454",
       "provider": "vercel",
       "native_id": "anthropic/claude-haiku-4.5-batch",
@@ -47516,14 +47615,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "e46b2cc3cd2ba699179c0cec14d089ea7fd3d6e2715c53326d07a508ff6b7dcc",
-  "revision": 62,
-  "changed_at": "2026-12-02T02:30:15Z",
+  "catalog_sha256": "fdaab999d350472b95744f9497bed271e572e31da36693bd5500b74f424c0bbf",
+  "revision": 63,
+  "changed_at": "2026-12-02T04:44:06Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "8afee7dcde144e758efeb12dc9993acaf39b3c29c4ff3b275eb52e47f21de144",
+  "source_sha256": "47575d50e87b0db3068f8a9c4319be06538779d1151db214b80cc24a01552d2b",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
