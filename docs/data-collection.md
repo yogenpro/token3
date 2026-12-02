@@ -59,6 +59,14 @@ estimates and winners exclude them. Promotional schedules and Contributor rates
 remain native evidence. The original offer identities, prices and history remain
 retained. Resumption requires separate source review.
 
+The December 1 approval removes four exact Anthropic, Gemini Developer API and
+Mistral source bindings from current comparisons and quote completeness. Nebius
+still requires its reviewed DeepSeek V4 Pro 0813 flavor. Upstage checks the
+pinned Mini 4 ID against the official version-history notice. That source
+contributes to the capture hash and transient diagnostics while the existing
+pricing documents supply the native catalog. See the
+[December 1 investigation](pricing-sources.md#december-1-collection-investigation-issues-69-and-70).
+
 DeepSeek validates a complete transposed model table, exact model columns, versions and six peak/off-peak token components before accepting a source. Tool-only/partial pages fail closed. Additional native model records preserve the explicit rates, served version, original context strings, UTC peak schedule and Chinese-public-holiday exception; all original document rows remain. These native records are not reviewed quotes, aliases, a holiday calendar or inferred currently applicable rates. A separate reviewed adapter now emits exact served-version quotes for explicitly selected peak/off-peak scenarios; its request uses the canonical trailing-slash pricing URL while the historic native document identity remains unchanged. New records start at their real next collection; no prior change/observation is backfilled.
 
 Records contain:

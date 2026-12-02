@@ -40,7 +40,7 @@ class CoverageReviewTests(unittest.TestCase):
         self.assertEqual(len(added), 58)
         baseline = json.loads((FIXTURES.parent / 'reviewed-bindings-2026-10-26.json').read_text())
         self.assertLessEqual(set(baseline['model_ids']) | added, {m['id'] for m in self.models})
-        with patch.dict(POLICIES, {'xai': {}}):
+        with patch.dict(POLICIES, dict.fromkeys(('anthropic', 'gemini', 'mistral', 'xai'), {})):
             records = [r for p in ('openai', 'anthropic', 'gemini', 'mistral', 'meta', 'moonshot', 'xai', 'zai', 'alibaba', 'deepinfra') for r in self.rows(p)]
         normalized = [normalize(r, self.aliases, TIME, HASH)[0] for r in records]
         self.assertEqual({o['model_id'] for o in normalized} & added, added)
@@ -70,7 +70,8 @@ class CoverageReviewTests(unittest.TestCase):
             with self.assertRaises(ValueError): self.rows('openai', bad)
 
     def test_markdoc_matches_existing_review_and_preserves_original_source_hash(self):
-        parsed = gemini.parse(body('gemini'), self.aliases, as_of=date(2026, 11, 4))
+        with patch.dict(POLICIES, {'gemini': {}}):
+            parsed = gemini.parse(body('gemini'), self.aliases, as_of=date(2026, 11, 4))
         self.assertEqual(parsed.source_sha256, hashlib.sha256(body('gemini').encode()).hexdigest())
         native, _ = normalize_inventory('gemini', body('gemini'), 'documentation')
         self.assertTrue(native['records'])
@@ -93,7 +94,8 @@ class CoverageReviewTests(unittest.TestCase):
         self.assertIsNone(small['cache_read_per_million'])
         self.assertIsNone(small['context_window'])
         for old, new in [('/M Tokens', '/Min'), ('`codestral-2508`', '`unreviewed-latest`'), ('| API name |', '| Endpoint |')]:
-            with self.assertRaises(ValueError): self.rows('mistral', body('mistral').replace(old, new))
+            with patch.dict(POLICIES, {'mistral': {}}), self.assertRaises(ValueError):
+                self.rows('mistral', body('mistral').replace(old, new))
 
     def test_meta_contributor_prices_never_substitute_for_standard(self):
         rows = self.rows('meta')

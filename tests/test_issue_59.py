@@ -2,6 +2,7 @@
 import hashlib
 import json
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -55,9 +56,10 @@ class Issue59PricingTests(unittest.TestCase):
     def test_mistral_current_html_preserves_the_six_standard_quotes(self):
         current = (CAPTURES / 'mistral.html').read_text()
         legacy = (FIXTURES / 'provider-coverage-review/mistral.md').read_text()
-        expected = mistral.parse(legacy, self.aliases).records
-        with patch.object(mistral, 'fetch_text', return_value=current) as fetch:
-            result = mistral.collect(self.aliases)
+        with patch.dict(POLICIES, {'mistral': {}}):
+            expected = mistral.parse(legacy, self.aliases).records
+            with patch.object(mistral, 'fetch_text', return_value=current) as fetch:
+                result = mistral.collect(self.aliases)
         self.assertEqual(len(expected), 6)
         fetch.assert_called_once_with(mistral.SOURCE, headers={'Accept': 'text/html'})
         self.assertEqual(result.source_urls, [mistral.SOURCE])
@@ -80,7 +82,7 @@ class Issue59PricingTests(unittest.TestCase):
         ]:
             self.assertIn(old, current)
             with self.subTest(changed=old):
-                with patch.object(mistral, 'fetch_text', return_value=current.replace(old, new, 1)):
+                with patch.dict(POLICIES, {'mistral': {}}), patch.object(mistral, 'fetch_text', return_value=current.replace(old, new, 1)):
                     result = mistral.collect(self.aliases)
                 self.assertTrue(result.parse_error)
                 self.assertEqual(result.records, [])
@@ -115,7 +117,9 @@ class Issue59PricingTests(unittest.TestCase):
         responses = {doc['source_url']: doc['body'] for doc in original['documents']}
         for filename in ('upstage-pro.md', 'upstage-mini.md', 'upstage-chat.md'):
             responses[urls[filename]['url']] = (CAPTURES / filename).read_text()
-        with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__):
+        with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
+                patch('providers.coverage_expansion.datetime') as clock:
+            clock.now.return_value = datetime(2026, 11, 24)
             result = PUBLIC_SOURCES['upstage'].collect(self.aliases)
         self.assertIsNone(result.parse_error)
         self.assertFalse(result.authoritative_catalog)

@@ -206,6 +206,47 @@ All six reviewed Standard USD quotes preserve their exact IDs, amounts, token
 units and cache-price unknowns. The controls and duplicate-row checks remain in
 effect.
 
+### December 1 collection investigation (issues #69 and #70)
+
+The [November 30 run](https://github.com/yogenpro/token3/actions/runs/46492679306/attempts/1)
+and the [December 1 Pacific time run](https://github.com/yogenpro/token3/actions/runs/46795390263/attempts/1)
+retained their last good reviewed observations when strict collection failed.
+An operator approved these exact current quote exclusions on December 1:
+
+| Billing source | Exact reviewed source ID | Official evidence |
+| --- | --- | --- |
+| Anthropic direct | `Claude Sonnet 4.5` | The direct Claude API retired `claude-sonnet-4-5-20250929` on November 30. Other billing sources have independent lifecycle and pricing evidence. [Anthropic model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) |
+| Gemini Developer API | `gemini-2.5-pro`, `gemini-2.5-flash` | From December 1, Google routes these requests to Gemini 3.8 Flash and Gemini 3.5 Flash-Lite respectively at their own rates. Gemini 2.5 Flash-Lite has a separate binding. [Google Gemini release notes](https://aistudio.google.com/docs/changelog#12-01-2026) |
+| Mistral API | `codestral-2508` | Mistral's current pricing table removed Codestral 25.08. Mistral deprecated it on November 30 and lists retirement for December 31. [Mistral pricing](https://docs.mistral.ai/inference/pricing), [Mistral model lifecycle dates](https://docs.mistral.ai/models) |
+
+The four exclusions apply to current quote collection, completeness and
+comparisons. Original IDs, prices, history, native evidence and availability
+flags remain retained. All other reviewed bindings remain required. Mistral
+continues to verify the active USD/Standard controls and rendered/serialized rate
+agreement for its five reviewed Generalist models. The empty Code table stops
+being a completeness requirement because its sole reviewed binding is excluded.
+
+The [Alibaba Singapore price table](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md)
+now places Qwen 3.5 Flash in an explicit shared thinking/non-thinking column.
+The collector accepts that observed alignment with the same paid USD amounts,
+region, output basis, and prompt band. It still validates all 17 reviewed quotes.
+
+The [Upstage chat guide](https://console.upstage.ai/docs/capabilities/generate/chat)
+continues to witness the legacy Solar Pro 4 snapshot. The
+[official version history](https://console.upstage.ai/docs/models/history#solar-mini-4-260922)
+separately witnesses the exact legacy Solar Mini 4 snapshot `solar-mini4-260922`.
+The unpinned Mini aliases switch to Solar Mini 4.5 on December 3 KST. The
+collector requires the original version evidence and fails closed for the
+pinned Mini quote from December 30 KST, the announced sunset date. Both quotes
+retain their prior USD list-rate scope and remain excluded from estimates and
+winners under the existing quarantine.
+
+The [Nebius public catalog](https://tokenfactory.nebius.com/api/public/models_info)
+reported `error` for the reviewed `deepseek-ai/DeepSeek-V4-Pro-0813` flavor.
+The operator chose to keep this exact binding required. That response retains
+last-good reviewed prices and fails strict collection, with separately
+validated native evidence where available.
+
 ### OpenRouter public catalog availability
 
 The [official Models guide](https://openrouter.ai/docs/guides/overview/models)
