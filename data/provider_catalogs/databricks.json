@@ -389,6 +389,45 @@
       "comparison_eligible": false
     },
     {
+      "id": "databricks-0da2fbaaa542278ac76ace68",
+      "provider": "databricks",
+      "native_id": "9fafab3d0fc1ed1ecc35566d",
+      "kind": "document_row",
+      "label": "Gemini 4 Argon, 4 Carbon ⌖",
+      "scope": {
+        "table": 5,
+        "headings": [
+          "Proprietary Foundation Model Serving DBU rates",
+          "Pay Per Token"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Pay Per Token (DBU Per 1M Tokens)"
+        ],
+        "source_url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving"
+      },
+      "billing": {
+        "cells": [
+          "Gemini 4 Argon, 4 Carbon ⌖",
+          "",
+          "71.429",
+          "357.143",
+          "3.571",
+          "-"
+        ],
+        "columns": [
+          "Model",
+          "Pay Per Token (DBU Per 1M Tokens)"
+        ],
+        "alignment_verified": false,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "databricks-1093f3e10fa93bc59408bfe2",
       "provider": "databricks",
       "native_id": "76283534fdfa5c4c91602c85",
@@ -3356,45 +3395,6 @@
         "columns": [
           "Model",
           "Priority Pay Per Token (DBU Per 1M Tokens)"
-        ],
-        "alignment_verified": false,
-        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
-      },
-      "rates": [],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
-      "id": "databricks-760048cefd7c049795fd2d7e",
-      "provider": "databricks",
-      "native_id": "f25653676408971c213ce197",
-      "kind": "document_row",
-      "label": "Gemini 4 Argon, 4 Carbon \u0000\u0000⌖",
-      "scope": {
-        "table": 5,
-        "headings": [
-          "Proprietary Foundation Model Serving DBU rates",
-          "Pay Per Token"
-        ],
-        "tabs": [],
-        "headers": [
-          "Model",
-          "Pay Per Token (DBU Per 1M Tokens)"
-        ],
-        "source_url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving"
-      },
-      "billing": {
-        "cells": [
-          "Gemini 4 Argon, 4 Carbon \u0000\u0000⌖",
-          "",
-          "71.429",
-          "357.143",
-          "3.571",
-          "-"
-        ],
-        "columns": [
-          "Model",
-          "Pay Per Token (DBU Per 1M Tokens)"
         ],
         "alignment_verified": false,
         "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
@@ -8849,8 +8849,23 @@
   "billing_notes": [
     "Public open and proprietary foundation-model serving tables. DBUs per token and capacity are retained; cloud/region/edition and USD-per-DBU conversions require separate review.",
     "https://www.databricks.com/product/pricing/foundation-model-serving: * Displayed pricing does not guarantee product availability in that region. For product availability see here: AWS , Azure , GCP , SAP 1. Azure Databricks, as a first-party service on Microsoft Azure, offers unified billing and support by Microsoft The Premium tier on Azure Databricks corresponds to the Enterprise tier on AWS and GCP 2. Hourly pricing is charged on a per-minute increment 3. Provisioned Throughput is sold in increments of model units. The amount of throughput per model unit varies by model and request shape (input tokens, output tokens, cache hit rate). Please use the GenAI Calculator to estimate workload-specific throughput and total cost",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: - $6/hr - 2,400 tok/s - $24/hr - 9,500 tok/s - $48/hr - 19,000 tok/s - $72/hr - 28,500 tok/s - and so on",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: Batch Inference determines the scale of Provisioned Throughput to be run at any given point (i.e., how many model units to use) and scales up and down automatically. This allows Batch Inference to complete jobs quickly. You are charged for the model-specific price per hour per model unit times the duration and number of model units used during that period.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: Entry bands are only available for the lowest, entry-level usage. Provisioned Throughput does not scale in these small increments, but rather in the full Scaling band increments. For instance, the available bands for Provisioned Throughput serving of Llama-3.3-70B have hourly price (shown for US East) & throughput (for queries with 3500 input tokens and 300 output tokens) as follows:",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: For certain legacy models, entry bands are the small, lower-cost throughput bands designed to provide a more affordable starting point for customers. These bands provide proportionally reduced throughput compared to scaling bands.This concept is only available for certain models in certain regions. For models where entry bands are available, Provisioned Throughput DBU rates are shown per entry band per hour.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: For certain models on certain clouds, there are different prices for different regions. Our regional prices are based on the regional cost of infrastructure supporting our serverless products. For other models, the price is the same in every region, but in-geo endpoints that meet data residency requirements will be charged a 10% higher DBU rate. For details on which models have regional prices and which have data residency uplifts, please refer to the prices and DBU rate tables above.",
     "https://www.databricks.com/product/pricing/foundation-model-serving: For example, if your SKU price is $0.07 / DBU ( e.g. AWS, US East N. Virginia ) :",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: For most models, you can purchase Provisioned Throughput in increments of 50 model units. The price of Provisioned Throughput is given per 50 model units per hour.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: If ‘scale to zero’ is selected, scale to zero happens automatically after 30 minutes of no requests, at which time the endpoint enters the fully scaled-to-zero (idle) state. You are not charged during this time period. When a new request is made, the endpoint exits this idle state and begins scaling up at which point you begin getting charged",
     "https://www.databricks.com/product/pricing/foundation-model-serving: Pay as you go with a 14-day free trial or contact us for committed-use discounts or custom requirements.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: Priority Pay-Per-Token (PPT) offers enhanced performance with pay-as-you-go flexibility. With Priority PPT, your requests are handled preferentially, resulting in lower latency and greater reliability. Priority PPT is priced in units of DBUs per million tokens.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: Scaling bands represent the standard throughput level increments that can be provisioned for a model. Provisioned Throughput capacity scales up and down in increments (hourly price and maximum token per second throughput) of these scaling bands.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: The capacity of a Provisioned Throughpoint endpoint is measured in model units. Each model unit gives a certain amount of throughput, which depends on the model and workload. You can use the GenAI Calculator to estimate workload-specific throughput per model unit. For Reserved Provisioned Throughput, there is also a calculator conveniently available in the product interface when configuring a new endpoint.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: Usage of these services for most models will appear on your bill under the Serverless Real-time Inference SKU (or under the Model Serving SKU on SAP Databricks). For AWS / GCP customers, usage of the Kimi K3 model will appear on your bill under the Moonshot Model Serving SKU. For Azure customers, if you have an Azure Commit with Databricks, Databricks may make certain models available as an ADI Service that integrates with Azure Databricks; in the ADI service, usage of Kimi, Deepseek, Thinking Machines Lab, and Zhipu AI models will appear on your bill under dedicated SKUs. For each SKU, the price per DBU in the base region (such as us-east-1 for AWS, us-central1 for GCP, and eastus for Azure) is $0.07 / DBU. On the Serverless Real-time Inference SKU, there will be regional variation in price for other regions.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: Where it is available, Function Calling injects tokenized content into the prompt increasing the number of input tokens. Customers will be charged for the additional tokens at Foundation Model Serving rates.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: With On-Demand Provisioned Throughput, you will be charged only for the fraction of the hour the PT endpoint is provisioned. For example, if you have scale-to-zero enabled, you are charged for the duration with active requests coming in plus 30 minutes at which point scale-to-zero kicks in. With Reserved Provisioned Throughput, you will be charged for the duration of your reservation.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: You can purchase incremental provisioned throughput capacity for each model at the prices shown in the table.",
+    "https://www.databricks.com/product/pricing/foundation-model-serving: You can use the Generative AI pricing calculator to estimate the total cost of Pay-Per-Token, Provisioned Throughput, and Batch Inference serving. For Reserved Provisioned Throughput, you can also use the model unit and DBU calculator that is available when configuring a new endpoint.",
     "https://www.databricks.com/product/pricing/foundation-model-serving: Your final input token price for Kimi K3 is: [$0.07 / DBU] × [42.857 DBU / M input tokens] = $3.00 / M input tokens.",
     "https://www.databricks.com/product/pricing/foundation-model-serving: Your final price equals the SKU price ($ per DBU, in the tiles above) multiplied by the DBU rate (DBU per million tokens or hours, from the table below).",
     "https://www.databricks.com/product/pricing/foundation-model-serving: Your one-month Provisioned Throughput price for GLM-5.3 is: [$0.07 / DBU] × [142.857 DBU / hour] = $10.00 / hour.",
@@ -8864,28 +8879,34 @@
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Cache read",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Cache write",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Cache write (1hr)",
+    "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: In the US and EU, we will offer in-geo (regional) endpoints to meet data residency requirements for a 10% higher price for select models. Customers in those regions can select \"in-geo\" or \"global\" endpoints. Customers outside those regions will be required to use global endpoints by selecting the cross-region flag in the product.",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Pay Per Token (DBU Per 1M Tokens)",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Pay as you go with a 14-day free trial or contact us for committed-use discounts or custom requirements.",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Prices for different token modalities (text, image, audio) are shown explicitly only where prices differ for different modalities. If not otherwise specified, prices are equivalent for all supported token modalities.",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Priority Pay Per Token (DBU Per 1M Tokens)",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Standard Pay Per Token (DBU Per 1M Tokens)",
+    "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Usage of these services for AWS and GCP customers will appear on your bill under the Gemini Model Serving SKU. For Azure customers, if you have an Azure Commit with Databricks, Databricks may make this service available as an ADI Service that integrates with Azure Databricks. The ADI Service is sold and invoiced by Databricks. Contact Sales to get access. These SKUs are global.",
+    "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Usage of these services for AWS and GCP customers will appear on your bill under the OpenAI Model Serving SKU. For Azure customers, if you have an Azure Commit with Databricks, Databricks may make this service available as an ADI Service that integrates with Azure Databricks. The ADI Service is sold and invoiced by Databricks. Contact Sales to get access. These SKUs are global.",
+    "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Usage of these services for AWS and GCP customers will appear on your bill under the XAI Model Serving SKU. For Azure customers, if you have an Azure Commit with Databricks, Databricks may make this service available as an ADI Service that integrates with Azure Databricks. The ADI Service is sold and invoiced by Databricks. Contact Sales to get access. These SKUs are global.",
+    "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Usage of these services will appear on your bill under the Anthropic Model Serving SKU. This SKU is global.",
+    "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: Usage of these services will appear on your bill under the TypeSafe Model Serving SKU. For Azure customers, if you have an Azure Commit with Databricks, Databricks may make this service available as an ADI Service that integrates with Azure Databricks. The ADI Service is sold and invoiced by Databricks. Databricks facilitates access to and use of TypeSafe AI Models offered and hosted by TypeSafe AI; access and use is governed solely by TypeSafe’s terms and conditions. This SKU is global.",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving: ⌖ When regional processing (data residency) is enabled, models with the ⌖ label will have a 10% uplift applied (will be charged DBU rates 10% greater than those shown in the table above)."
   ],
-  "catalog_sha256": "7d95582951198b566e56c11dcbe869f20c40ff7309d46bc1c2af4340bad7d15f",
-  "revision": 15,
-  "changed_at": "2026-12-02T02:30:15Z",
+  "catalog_sha256": "e3b6e44603768fda2eb3ad92318d8b4f2ef242a7e2e6cfe70314cbe559220257",
+  "revision": 16,
+  "changed_at": "2026-12-03T07:21:46Z",
   "source_url": "https://www.databricks.com/product/pricing/foundation-model-serving",
   "source_urls": [
     "https://www.databricks.com/product/pricing/foundation-model-serving",
     "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving"
   ],
-  "source_sha256": "69684d680de871b046fb6cbbc669e19432349751a7e77cfe8be80cd012ebefbf",
+  "source_sha256": "dde5c15d7548beadff2d8f56913a8694a12dd64013e2f0132ef66e44c45e7601",
   "archive_reference": {
     "state": "content_mismatch",
     "target_url": "https://www.databricks.com/product/pricing/foundation-model-serving",
     "url": "https://web.archive.org/web/20261027122517/https://www.databricks.com/product/pricing/foundation-model-serving",
     "capture_at": "2026-10-27T12:25:17Z",
-    "checked_at": "2026-12-02T02:30:15Z",
+    "checked_at": "2026-12-03T07:21:46Z",
     "verification": null
   }
 }

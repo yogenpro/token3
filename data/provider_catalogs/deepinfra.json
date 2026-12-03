@@ -8670,6 +8670,66 @@
       "comparison_eligible": false
     },
     {
+      "id": "deepinfra-6f75e423d0c716afc53288ee",
+      "provider": "deepinfra",
+      "native_id": "Lightricks/LTX-Compositing",
+      "kind": "model",
+      "label": "Lightricks/LTX-Compositing",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": "from $0.20 / second",
+          "full": "$0.20 / second of input video up to 720p (short side), $0.40 up to 1080p, $0.80 up to 1440p, $1.60 up to 4K",
+          "table": {
+            "columns": [
+              "input short side",
+              "$ cost per second"
+            ],
+            "rows": [
+              [
+                "up to 720",
+                "$0.20"
+              ],
+              [
+                "up to 1080",
+                "$0.40"
+              ],
+              [
+                "up to 1440",
+                "$0.80"
+              ],
+              [
+                "up to 2176",
+                "$1.60"
+              ]
+            ]
+          },
+          "type": "output_length",
+          "cents_per_output_sec": 20.0
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_output_sec",
+          "amount": "0.2",
+          "currency": "USD",
+          "unit": "output second",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "text-to-video",
+        "max_tokens": null,
+        "quantization": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "deepinfra-70390d87dada2a978b71fa08",
       "provider": "deepinfra",
       "native_id": "Qwen/Qwen2.5-Coder-7B",
@@ -12783,7 +12843,7 @@
       "billing": {
         "state": "reported",
         "rules": {
-          "discount": 0.4,
+          "discount": 0.0,
           "discount_ends_at": null,
           "short": null,
           "full": null,
@@ -19911,14 +19971,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "489ac05973b899b2bf4716311644c0af49e3aa9d8540add7e6ac0f692f6fa3f5",
-  "revision": 41,
-  "changed_at": "2026-11-30T19:14:07Z",
+  "catalog_sha256": "1ce8c0c48a7ddd2a271dcefc4dd2bd7dfc234b2e03c022c247efb833a54316bc",
+  "revision": 42,
+  "changed_at": "2026-12-03T07:21:46Z",
   "source_url": "https://api.deepinfra.com/models/list",
   "source_urls": [
     "https://api.deepinfra.com/models/list"
   ],
-  "source_sha256": "bb3063a04f81e8439aa5a7d756e3f10e34351b8071f2c07051800c33d85d5263",
+  "source_sha256": "694bebffc32b6349c697407129acceff7875f0b2e72f535e94a82fbd1133f95b",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

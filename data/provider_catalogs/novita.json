@@ -5,6 +5,98 @@
   "source_kind": "api",
   "records": [
     {
+      "id": "novita-001fd8b01dbc8aeca61b017d",
+      "provider": "novita",
+      "native_id": "zai-org/glm-5.3-flash-z-ai",
+      "kind": "model",
+      "label": "GLM 5.3 Flash Z Ai",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "rules": {
+            "prompt": {
+              "origin_price_per_m": 1500,
+              "price_per_m": 1500,
+              "origin_price_per_m_decimal": "0.15",
+              "price_per_m_decimal": "0.15"
+            },
+            "completion": {
+              "origin_price_per_m": 5000,
+              "price_per_m": 5000,
+              "origin_price_per_m_decimal": "0.5",
+              "price_per_m_decimal": "0.5"
+            },
+            "input_cache_read": {
+              "origin_price_per_m": 300,
+              "price_per_m": 300,
+              "origin_price_per_m_decimal": "0.03",
+              "price_per_m_decimal": "0.03"
+            }
+          },
+          "native_input_billing_units": 1500,
+          "native_output_billing_units": 5000,
+          "tiered_billing": false,
+          "tiered_billing_configs": []
+        }
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.15",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.5",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.03",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        }
+      ],
+      "metadata": {
+        "model_type": "chat",
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_size": 1048576,
+        "max_output_tokens": 131072,
+        "status": 1,
+        "features": [
+          "function-calling",
+          "structured-outputs",
+          "reasoning",
+          "serverless"
+        ],
+        "endpoints": [
+          "chat/completions",
+          "anthropic",
+          "responses"
+        ]
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "novita-015bb00b272711567b9d63cc",
       "provider": "novita",
       "native_id": "zai-org/glm-4.5-air",
@@ -4408,14 +4500,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "b57e24ef12e4b3075c0df49ed756d83ceb04027e3a9d31df6f1036a86dcee812",
-  "revision": 27,
-  "changed_at": "2026-11-30T19:14:07Z",
+  "catalog_sha256": "e52e7683585fa436762c5c433da93864c745c2821d782fa100ca1c2f7fdb5433",
+  "revision": 28,
+  "changed_at": "2026-12-03T07:21:46Z",
   "source_url": "https://api.novita.ai/v3/openai/models",
   "source_urls": [
     "https://api.novita.ai/v3/openai/models"
   ],
-  "source_sha256": "fc635171e97d4f1867d4697761de854d9b247c9ff103df0a3c6bf4475869d3e2",
+  "source_sha256": "1596e00d81c1e8c615892c5ace53421c6bc2987a2d734c33def8ed9f97065eb7",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

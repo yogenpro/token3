@@ -2544,6 +2544,94 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-0d7e89743e74f4650e413dc1",
+      "provider": "vercel",
+      "native_id": "subquadratic/subq-savant-1.4",
+      "kind": "model",
+      "label": "SubQ Savant 1.4",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.0000001",
+          "input_cache_read": "0.00000001",
+          "output": "0.0000005"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000001",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000005",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000001",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "SubQ Savant 1.4",
+        "owned_by": "subquadratic",
+        "type": "language",
+        "context_window": 4194304,
+        "max_tokens": 4194304,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "high",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-0ebad557464f1d5b312adacf",
       "provider": "vercel",
       "native_id": "openai/gpt-5.3-codex",
@@ -8512,7 +8600,7 @@
             "output": "0.0000024"
           },
           "input": "0.0000003",
-          "input_cache_read": "0.000000006",
+          "input_cache_read": "0.000000007",
           "output": "0.0000012",
           "regional": {
             "us": {
@@ -8545,7 +8633,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000006",
+          "amount": "0.000000007",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -8556,7 +8644,7 @@
         "owned_by": "deepseek",
         "type": "language",
         "context_window": 1048576,
-        "max_tokens": 1048576,
+        "max_tokens": 32768,
         "supported_parameters": [
           "max_tokens",
           "temperature",
@@ -16932,84 +17020,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-55c917fdbe501a4626e9133c",
-      "provider": "vercel",
-      "native_id": "recursive/flint-v1.0",
-      "kind": "model",
-      "label": "Flint",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0",
-          "output": "0"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Flint",
-        "owned_by": "recursive",
-        "type": "language",
-        "context_window": 262144,
-        "max_tokens": 262144,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": [
-              "low",
-              "medium",
-              "high"
-            ]
-          }
-        ],
-        "zdr": "none",
-        "no_training": "none"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-5619ad2a81446266bb5764d9",
       "provider": "vercel",
       "native_id": "nvidia/nemotron-3.5-lightning",
@@ -23191,6 +23201,84 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-7931aae5aa62e888eb4983a8",
+      "provider": "vercel",
+      "native_id": "recursive/flint-v1.1",
+      "kind": "model",
+      "label": "Flint v1.1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "output": "0"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Flint v1.1",
+        "owned_by": "recursive",
+        "type": "language",
+        "context_window": 262144,
+        "max_tokens": 262144,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-79b7c15ae9f09e2cc8326d79",
       "provider": "vercel",
       "native_id": "voyage/voyage-finance-2",
@@ -25153,6 +25241,62 @@
             "text",
             "image",
             "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-8582cff151942839701933dd",
+      "provider": "vercel",
+      "native_id": "subquadratic/subq-snap-1.2",
+      "kind": "model",
+      "label": "SubQ Snap 1.2",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.00000004",
+          "output": "0"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.00000004",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "SubQ Snap 1.2",
+        "owned_by": "subquadratic",
+        "type": "evaluation",
+        "context_window": 393216,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
           ],
           "output": [
             "text"
@@ -31896,6 +32040,11 @@
           "input_cache_read": "0.00000014",
           "output": "0.0000044",
           "regional": {
+            "au": {
+              "input": "0.000002",
+              "input_cache_read": "0.0000004",
+              "output": "0.000005"
+            },
             "eu": {
               "input": "0.00000154",
               "input_cache_read": "0.000000154",
@@ -32484,9 +32633,6 @@
               "medium",
               "high"
             ]
-          },
-          {
-            "type": "budget_tokens"
           }
         ],
         "zdr": "some",
@@ -36190,6 +36336,60 @@
         ],
         "zdr": "none",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-bb6e76b0d021310a4e626a1c",
+      "provider": "vercel",
+      "native_id": "fish-audio/s3-pro-free",
+      "kind": "model",
+      "label": "S3 Pro Free",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "speech_input_character_cost": "0"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "speech_input_character_cost",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input character",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "S3 Pro Free",
+        "owned_by": "fish-audio",
+        "type": "speech",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -42227,6 +42427,60 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-e061009b225167a1b3c7c19d",
+      "provider": "vercel",
+      "native_id": "fish-audio/transcribe-2-pro",
+      "kind": "model",
+      "label": "Transcribe 2 Pro",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "transcription_duration_cost_per_second": "0"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Transcribe 2 Pro",
+        "owned_by": "fish-audio",
+        "type": "transcription",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-e2458dcfe7f6f44db22f338c",
       "provider": "vercel",
       "native_id": "openai/gpt-image-2.5-flare",
@@ -42429,6 +42683,60 @@
         },
         "zdr": "none",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-e33a489355f4290459cff6c4",
+      "provider": "vercel",
+      "native_id": "fish-audio/s3-pro",
+      "kind": "model",
+      "label": "S3 Pro",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "speech_input_character_cost": "0"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "speech_input_character_cost",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input character",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "S3 Pro",
+        "owned_by": "fish-audio",
+        "type": "speech",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -44916,6 +45224,16 @@
           "input_cache_read": "0.00000014",
           "output": "0.0000044",
           "regional": {
+            "au": {
+              "input": "0.0000028",
+              "input_cache_read": "0.00000052",
+              "output": "0.0000088"
+            },
+            "eu": {
+              "input": "0.00000154",
+              "input_cache_read": "0.000000154",
+              "output": "0.00000484"
+            },
             "us": {
               "input": "0.0000014",
               "input_cache_read": "0.00000014",
@@ -45111,7 +45429,8 @@
               "input_cache_write": "0.000001375",
               "output": "0.0000033"
             }
-          }
+          },
+          "varies_by_provider": true
         },
         "currency": "USD",
         "state": "reported",
@@ -45190,8 +45509,8 @@
             ]
           }
         ],
-        "zdr": "all",
-        "no_training": "all"
+        "zdr": "some",
+        "no_training": "some"
       },
       "comparison_eligible": false
     },
@@ -47635,14 +47954,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "ba886c802e18ee29e371411cd1a14c0aacd62bdaf033cd4a8d0278235b79a6a6",
-  "revision": 64,
-  "changed_at": "2026-12-02T11:44:38Z",
+  "catalog_sha256": "d99b7a24ca3f32f953aaf856fc27d0beb480506a0bcedae7bddc23af01cfaeff",
+  "revision": 65,
+  "changed_at": "2026-12-03T07:21:46Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "b3b2f63abb3bfa3f4c028f52de43403ff9981d018c358e141819d1037b36aaee",
+  "source_sha256": "1976b162601aaf99e2f9cf1857d5fc80729b9f8134b90ae8fad83ef397e8214f",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
