@@ -18,6 +18,20 @@ PROVIDERS = frozenset(("openrouter", "alibaba", "huggingface", "snowflake", "clo
 NOTES = "Selected text-token list rates. Tools, storage, cache writes, subscriptions, account fees, tax and negotiated discounts are excluded from workload estimates. "
 OVHCLOUD_EUR_CARDS = 'https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/catalog/'
 OVHCLOUD_LEGACY_CARDS = 'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/'
+MINIMAX_LEGACY_PANEL = re.compile(r"^> \[accordion\] Legacy Models\n(?:>[^\n]*(?:\n|$))*", re.M)
+
+
+def minimax_legacy_markdown(panel):
+    """Restore the headings and tables of MiniMax's nested Legacy Models panel."""
+    lines = ["### Legacy Models"]
+    for line in panel[0].splitlines()[1:]:
+        if line.startswith("> > [tab] "):
+            lines.append("#### " + line.removeprefix("> > [tab] "))
+        elif line.startswith("> > "):
+            lines.append(line.removeprefix("> > "))
+        else:
+            lines.append("" if line in (">", "> >") else line)
+    return "\n".join(lines) + "\n"
 
 
 def quote(provider, mid, rates, source, unit="USD", **metadata):
@@ -165,9 +179,16 @@ def document_quotes(provider, payload, aliases, source):
             raise ValueError("Incomplete xAI prompt schedule")
     elif provider == "minimax":
         llm = section(body, "LLM")
-        # Mintlify tabs quote their contents; normalize presentation only.
-        llm = re.sub(r"(?m)^> ?", "", llm)
-        llm = re.sub(r"(?m)^\[tab\] (Standard|Priority)(\\\*)?$",
+        panels = list(MINIMAX_LEGACY_PANEL.finditer(llm))
+        if len(panels) > 1:
+            raise ValueError("MiniMax tier boundary changed")
+        if panels:
+            llm = minimax_legacy_markdown(panels[0])
+            tier_label = "####"
+        else:
+            llm = re.sub(r"(?m)^> ?", "", llm)
+            tier_label = r"\[tab\]"
+        llm = re.sub(rf"(?m)^{tier_label} (Standard|Priority)(\\\*)?$",
                      lambda m: "**" + m[1] + "**" + (m[2] or ""), llm)
         headers_expected = ["**Model**", "**Input** \\$ / M tokens", "**Output** \\$ / M tokens", "**Prompt caching Read** \\$ / M tokens"]
         for tier, start, stop in (("standard", "**Standard**", "**Priority**"), ("priority", "**Priority**", "\\* Priority provides")):
