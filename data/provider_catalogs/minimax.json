@@ -4424,6 +4424,81 @@
       "comparison_eligible": false
     },
     {
+      "id": "minimax-f168e1af8647d4162e491ea6",
+      "provider": "minimax",
+      "native_id": "c3c654346f4bae4a5729a1b3",
+      "kind": "document_row",
+      "label": "**MiniMax-M4**",
+      "scope": {
+        "table": 0,
+        "headings": [
+          "Pricing Overview",
+          "LLM"
+        ],
+        "tabs": [],
+        "headers": [
+          "**Model**",
+          "**Input** \\$ / M tokens",
+          "**Output** \\$ / M tokens",
+          "**Prompt caching Read** \\$ / M tokens"
+        ],
+        "source_url": "https://platform.minimax.io/docs/guides/pricing-paygo.md"
+      },
+      "billing": {
+        "cells": [
+          "**MiniMax-M4**",
+          "\\$0.80",
+          "\\$3.10",
+          "\\$0.05"
+        ],
+        "columns": [
+          "**Model**",
+          "**Input** \\$ / M tokens",
+          "**Output** \\$ / M tokens",
+          "**Prompt caching Read** \\$ / M tokens"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "**Input** \\$ / M tokens:0",
+          "amount": "0.8",
+          "currency": "USD",
+          "unit": null,
+          "conditions": {
+            "source_expression": "\\$0.80",
+            "unit_verified": false,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "**Output** \\$ / M tokens:0",
+          "amount": "3.1",
+          "currency": "USD",
+          "unit": null,
+          "conditions": {
+            "source_expression": "\\$3.10",
+            "unit_verified": false,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "**Prompt caching Read** \\$ / M tokens:0",
+          "amount": "0.05",
+          "currency": "USD",
+          "unit": null,
+          "conditions": {
+            "source_expression": "\\$0.05",
+            "unit_verified": false,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "minimax-f2a666ea076a2b8184de5508",
       "provider": "minimax",
       "native_id": "902a8e6994ca81b4c8d369e1",
@@ -4504,6 +4579,12 @@
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > $0.06069",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > 1. The billing item is token count; the token-to-character ratio varies slightly depending on the usage scenario, subject to actual consumption",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > 2. Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens",
+    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > > \\* Priority provides priority admission for faster response times and improved request reliability. Set `service_tier` to `priority` to enable it. Pricing is 1.5x standard.",
+    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > > | **MiniMax-M3** > 512k input tokens Permanent 50% off | ~~$1.80~~ $0.90 | ~~$7.20~~ $3.60 | ~~$0.36~~ $0.18 |",
+    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > > | **MiniMax-M3** > 512k input tokens\\* Permanent 50% off | ~~$1.20~~ $0.60 | ~~$4.80~~ $2.40 | ~~$0.24~~ $0.12 |",
+    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > > | **MiniMax-M3** ≤ 512k input tokens Permanent 50% off | ~~$0.60~~ $0.30 | ~~$2.40~~ $1.20 | ~~$0.12~~ $0.06 |",
+    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > > | **MiniMax-M3** ≤ 512k input tokens Permanent 50% off | ~~$0.90~~ $0.45 | ~~$3.60~~ $1.80 | ~~$0.18~~ $0.09 |",
+    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > > | **Model** | **Input** $ / M tokens | **Output** $ / M tokens | **Prompt caching Read** $ / M tokens |",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > Billing Guides",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > For each billing item, multiply actual usage by the applicable unit price. First, convert usage to the unit listed in the pricing table. For example, if a price is listed per million tokens, divide the token count by 1,000,000 before multiplying by the price. If a request includes multiple billing items, add their costs together.",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > H3 video output and input media are billed separately. Images beyond the free allowance incur an additional charge. Input video is billed based on its duration and the output resolution. If you regenerate a video, the input media from the original task is billed again. See the video pricing tables for the applicable rates.",
@@ -4517,12 +4598,6 @@
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > [accordion] Does video output pricing include charges for input media?",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > [accordion] How do I add funds and check usage and charges?",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > [accordion] Pricing navigation",
-    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > \\* Priority provides priority admission for faster response times and improved request reliability. Set `service_tier` to `priority` to enable it. Pricing is 1.5x standard.",
-    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > | **MiniMax-M3** > 512k input tokens Permanent 50% off | ~~$1.80~~ $0.90 | ~~$7.20~~ $3.60 | ~~$0.36~~ $0.18 |",
-    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > | **MiniMax-M3** > 512k input tokens\\* Permanent 50% off | ~~$1.20~~ $0.60 | ~~$4.80~~ $2.40 | ~~$0.24~~ $0.12 |",
-    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > | **MiniMax-M3** ≤ 512k input tokens Permanent 50% off | ~~$0.60~~ $0.30 | ~~$2.40~~ $1.20 | ~~$0.12~~ $0.06 |",
-    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > | **MiniMax-M3** ≤ 512k input tokens Permanent 50% off | ~~$0.90~~ $0.45 | ~~$3.60~~ $1.80 | ~~$0.18~~ $0.09 |",
-    "https://platform.minimax.io/docs/guides/pricing-paygo.md: > | **Model** | **Input** $ / M tokens | **Output** $ / M tokens | **Prompt caching Read** $ / M tokens |",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > | **Model** | **Price** |",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > | **T2A** | speech-2.6-hd / speech-02-hd | $100/M characters |",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: > | **T2A** | speech-2.6-turbo / speech-02-turbo | $60/M characters |",
@@ -4572,20 +4647,17 @@
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: per image\\",
     "https://platform.minimax.io/docs/guides/pricing-paygo.md: per second"
   ],
-  "catalog_sha256": "c3cd65d9b04d03fc4799d23c0ef475398ee7ca95c1ac876221d970ff46f9df37",
-  "revision": 18,
-  "changed_at": "2026-11-23T18:10:07Z",
+  "catalog_sha256": "e80bee71c972839382205ec9f144bef2d9743cf491943e09e156357c6d510ce4",
+  "revision": 19,
+  "changed_at": "2026-12-04T14:52:24Z",
   "source_url": "https://platform.minimax.io/docs/guides/pricing-paygo.md",
   "source_urls": [
     "https://platform.minimax.io/docs/guides/pricing-paygo.md"
   ],
-  "source_sha256": "14a9001bd07b38347e566e48c1b892fe5ea7d772e57759c5b03a88d7865c68a1",
+  "source_sha256": "148d43bc284eef9fc96fc184f639c92903347e9d79fb91f02b94d3a07c27b015",
   "archive_reference": {
-    "state": "content_mismatch",
+    "state": "unavailable",
     "target_url": "https://platform.minimax.io/docs/guides/pricing-paygo.md",
-    "url": "https://web.archive.org/web/20261014072929/https://platform.minimax.io/docs/guides/pricing-paygo.md",
-    "capture_at": "2026-10-14T07:29:29Z",
-    "checked_at": "2026-11-23T18:10:07Z",
-    "verification": null
+    "checked_at": "2026-12-04T14:52:24Z"
   }
 }

@@ -18077,6 +18077,106 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-59da651de4e2c6a610a7115d",
+      "provider": "vercel",
+      "native_id": "alibaba/qwen4-35b-a3b",
+      "kind": "model",
+      "label": "Qwen 4 35B A3B",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.00000006",
+          "input_cache_read": "0.000000003",
+          "input_cache_write": "0.000000075",
+          "output": "0.00000036"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.00000006",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.00000036",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000003",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.000000075",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Qwen 4 35B A3B",
+        "owned_by": "alibaba",
+        "type": "language",
+        "context_window": 1000000,
+        "max_tokens": 262144,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": [
+              "none",
+              "low",
+              "high",
+              "xhigh"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-5a4c43abc6cfffef8c3f7596",
       "provider": "vercel",
       "native_id": "bytedance/seedance-v1.0-pro-fast",
@@ -26661,15 +26761,11 @@
           {
             "type": "effort",
             "values": [
+              "none",
               "low",
               "high",
               "xhigh"
             ]
-          },
-          {
-            "max": 262144,
-            "min": 0,
-            "type": "budget_tokens"
           }
         ],
         "zdr": "all",
@@ -36130,6 +36226,102 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-baad839451bb7da49aecf9b7",
+      "provider": "vercel",
+      "native_id": "bfl/flux-3.1-image",
+      "kind": "model",
+      "label": "FLUX 3.1 Image",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "image": "0.015",
+          "image_dimension_quality_pricing": [
+            {
+              "cost": "0.015",
+              "size": "1024x1024"
+            },
+            {
+              "cost": "0.021",
+              "size": "1536x1536"
+            },
+            {
+              "cost": "0.03",
+              "size": "2048x2048"
+            },
+            {
+              "cost": "0.065",
+              "size": "2560x2560"
+            },
+            {
+              "cost": "0.1015",
+              "size": "3584x3584"
+            },
+            {
+              "cost": "0.14",
+              "size": "4096x4096"
+            },
+            {
+              "cost": "0.0075",
+              "quality": "fast",
+              "size": "1024x1024"
+            },
+            {
+              "cost": "0.012",
+              "quality": "fast",
+              "size": "1536x1536"
+            },
+            {
+              "cost": "0.02",
+              "quality": "fast",
+              "size": "2048x2048"
+            },
+            {
+              "cost": "0.033",
+              "quality": "fast",
+              "size": "2560x2560"
+            },
+            {
+              "cost": "0.0445",
+              "quality": "fast",
+              "size": "3584x3584"
+            },
+            {
+              "cost": "0.055",
+              "quality": "fast",
+              "size": "4096x4096"
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "FLUX 3.1 Image",
+        "owned_by": "bfl",
+        "type": "image",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-bb6039e0627417f90223c6c0",
       "provider": "vercel",
       "native_id": "mistral/mistral-small",
@@ -40284,7 +40476,15 @@
       "billing": {
         "rules": {
           "audio_input_token_cost": "0.0000065",
-          "input": "0.0000002"
+          "input": "0.0000002",
+          "regional": {
+            "eu": {
+              "input": "0.00000022"
+            },
+            "us": {
+              "input": "0.00000022"
+            }
+          }
         },
         "currency": "USD",
         "state": "reported",
@@ -40326,7 +40526,7 @@
             "text"
           ]
         },
-        "zdr": "none",
+        "zdr": "some",
         "no_training": "all"
       },
       "comparison_eligible": false
@@ -45225,9 +45425,9 @@
           "output": "0.0000044",
           "regional": {
             "au": {
-              "input": "0.0000028",
-              "input_cache_read": "0.00000052",
-              "output": "0.0000088"
+              "input": "0.0000021",
+              "input_cache_read": "0.00000039",
+              "output": "0.0000066"
             },
             "eu": {
               "input": "0.00000154",
@@ -45675,6 +45875,61 @@
             ]
           }
         ],
+        "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-f416d2ab58ef4cec6f3e03fa",
+      "provider": "vercel",
+      "native_id": "microsoft/mai-transcribe-2.5",
+      "kind": "model",
+      "label": "MAI-Transcribe-2.5",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "transcription_duration_cost_per_second": "0.00002778"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0.00002778",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "MAI-Transcribe-2.5",
+        "owned_by": "microsoft",
+        "type": "transcription",
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
         "zdr": "all",
         "no_training": "all"
       },
@@ -47949,19 +48204,108 @@
         "no_training": "none"
       },
       "comparison_eligible": false
+    },
+    {
+      "id": "vercel-ffde99991de230c780f4dcff",
+      "provider": "vercel",
+      "native_id": "minimax/minimax-m4",
+      "kind": "model",
+      "label": "MiniMax M4",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.0000008",
+          "input_cache_read": "0.00000005",
+          "output": "0.0000031"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000008",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000031",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000005",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "MiniMax M4",
+        "owned_by": "minimax",
+        "type": "language",
+        "context_window": 1000000,
+        "max_tokens": 262144,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
     }
   ],
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "d99b7a24ca3f32f953aaf856fc27d0beb480506a0bcedae7bddc23af01cfaeff",
-  "revision": 65,
-  "changed_at": "2026-12-03T07:21:46Z",
+  "catalog_sha256": "b85a10cae616d41dab86830b76733262ce7bbbb09cc7c0c352dc1737d4cc99f7",
+  "revision": 66,
+  "changed_at": "2026-12-04T14:52:24Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "1976b162601aaf99e2f9cf1857d5fc80729b9f8134b90ae8fad83ef397e8214f",
+  "source_sha256": "4eaf7d9da16687d016e369004949e3f3ca2fdae67ca69541a1dcfce405b964b4",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

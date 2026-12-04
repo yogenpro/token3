@@ -9042,6 +9042,48 @@
       "comparison_eligible": false
     },
     {
+      "id": "deepinfra-745b88562c7d12337052c477",
+      "provider": "deepinfra",
+      "native_id": "inclusionAI/Ming-Image-0.2-Design",
+      "kind": "model",
+      "label": "inclusionAI/Ming-Image-0.2-Design",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": null,
+          "full": null,
+          "table": null,
+          "type": "image_units",
+          "cents_per_image_unit": 1.0,
+          "default_width": 1024,
+          "default_height": 1024,
+          "default_iterations": 12,
+          "default_price_cents": null,
+          "usage_from_cost": false
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_image_unit",
+          "amount": "0.01",
+          "currency": "USD",
+          "unit": "provider image unit",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "text-to-image",
+        "max_tokens": null,
+        "quantization": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "deepinfra-755f3b040717a77c4dcdbc13",
       "provider": "deepinfra",
       "native_id": "Lightricks/LTX-Upscale",
@@ -13613,7 +13655,7 @@
       "metadata": {
         "type": "text-generation",
         "max_tokens": 1048576,
-        "quantization": "fp4"
+        "quantization": "fp8"
       },
       "comparison_eligible": false
     },
@@ -14417,7 +14459,7 @@
       "metadata": {
         "type": "text-generation",
         "max_tokens": 1048576,
-        "quantization": "fp4"
+        "quantization": "fp8"
       },
       "comparison_eligible": false
     },
@@ -19971,14 +20013,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "1ce8c0c48a7ddd2a271dcefc4dd2bd7dfc234b2e03c022c247efb833a54316bc",
-  "revision": 42,
-  "changed_at": "2026-12-03T07:21:46Z",
+  "catalog_sha256": "59c1f382caeab65e8dca1866f00543a5f7ed9300d2d9ccd7578f4ab90fcfbe3c",
+  "revision": 43,
+  "changed_at": "2026-12-04T14:52:24Z",
   "source_url": "https://api.deepinfra.com/models/list",
   "source_urls": [
     "https://api.deepinfra.com/models/list"
   ],
-  "source_sha256": "694bebffc32b6349c697407129acceff7875f0b2e72f535e94a82fbd1133f95b",
+  "source_sha256": "6d6c9ad0c9aa725db4e214fef699bf21a7649f098809def6f2b3150c0b3a7e92",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

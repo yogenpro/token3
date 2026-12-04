@@ -299,6 +299,77 @@
       "comparison_eligible": false
     },
     {
+      "id": "together-10248660c70a373a29ca4d42",
+      "provider": "together",
+      "native_id": "320558b077c594dea63ef56a",
+      "kind": "document_row",
+      "label": "StepFun",
+      "scope": {
+        "table": 3,
+        "headings": [
+          "Available models",
+          "Vision models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Organization",
+          "Model name",
+          "API model string",
+          "Context length",
+          "Input pricing (per 1M tokens)",
+          "Output pricing (per 1M tokens)"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "StepFun",
+          "StepFun Step 5",
+          "stepfun-ai/Step-5",
+          "1048576",
+          "$1.00",
+          "$2.70"
+        ],
+        "columns": [
+          "Organization",
+          "Model name",
+          "API model string",
+          "Context length",
+          "Input pricing (per 1M tokens)",
+          "Output pricing (per 1M tokens)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Input pricing (per 1M tokens):0",
+          "amount": "1",
+          "currency": "USD",
+          "unit": "per 1M tokens",
+          "conditions": {
+            "source_expression": "$1.00",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Output pricing (per 1M tokens):0",
+          "amount": "2.7",
+          "currency": "USD",
+          "unit": "per 1M tokens",
+          "conditions": {
+            "source_expression": "$2.70",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {
+        "source_model_id": "stepfun-ai/Step-5"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "together-10b44cd1bb80d25e12b6523a",
       "provider": "together",
       "native_id": "66f8026fbef42643d06b5cc8",
@@ -6247,6 +6318,100 @@
       "comparison_eligible": false
     },
     {
+      "id": "together-b5e58a78dc5ade37aec1b96b",
+      "provider": "together",
+      "native_id": "c3fef9933451156720253b20",
+      "kind": "document_row",
+      "label": "StepFun",
+      "scope": {
+        "table": 0,
+        "headings": [
+          "Available models",
+          "Chat models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Organization",
+          "Model name",
+          "API model string",
+          "Context length",
+          "Input pricing (per 1M tokens)",
+          "Cached input pricing (per 1M tokens)",
+          "Output pricing (per 1M tokens)",
+          "Quantization",
+          "Function calling",
+          "Structured outputs"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "StepFun",
+          "StepFun Step 5",
+          "stepfun-ai/Step-5",
+          "1048576",
+          "$1.00",
+          "$0.10",
+          "$2.70",
+          "NVFP4",
+          "Yes",
+          "-"
+        ],
+        "columns": [
+          "Organization",
+          "Model name",
+          "API model string",
+          "Context length",
+          "Input pricing (per 1M tokens)",
+          "Cached input pricing (per 1M tokens)",
+          "Output pricing (per 1M tokens)",
+          "Quantization",
+          "Function calling",
+          "Structured outputs"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Input pricing (per 1M tokens):0",
+          "amount": "1",
+          "currency": "USD",
+          "unit": "per 1M tokens",
+          "conditions": {
+            "source_expression": "$1.00",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Cached input pricing (per 1M tokens):0",
+          "amount": "0.1",
+          "currency": "USD",
+          "unit": "per 1M tokens",
+          "conditions": {
+            "source_expression": "$0.10",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Output pricing (per 1M tokens):0",
+          "amount": "2.7",
+          "currency": "USD",
+          "unit": "per 1M tokens",
+          "conditions": {
+            "source_expression": "$2.70",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {
+        "source_model_id": "stepfun-ai/Step-5"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "together-b7e80303e5ce77b4c9366eba",
       "provider": "together",
       "native_id": "d20243140abefca5b0893310",
@@ -9138,13 +9303,13 @@
     "This applies only to models whose **Unit** column reads `megapixel`. It does not describe how the others are billed.",
     "[Geo-specific inference](https://docs.together.ai/docs/serverless/geo-specific-inference.md) keeps inference processing in the United States for requests sent to `us-api.together.ai`. These requests cost 25% more than the standard rates in the [chat models](#chat-models) table. All prices are in USD per 1M tokens."
   ],
-  "catalog_sha256": "6eadce0101d475349d4ed137f833946190595c0976721df0175f26ae8e583efd",
-  "revision": 32,
-  "changed_at": "2026-12-03T07:21:46Z",
+  "catalog_sha256": "c4f8b1dcc78f247dc469b6e67df52d9d6e4360ff510925b25e8fc67f91189aeb",
+  "revision": 33,
+  "changed_at": "2026-12-04T14:52:24Z",
   "source_url": "https://docs.together.ai/docs/serverless-models",
   "source_urls": [
     "https://docs.together.ai/docs/serverless-models.md"
   ],
-  "source_sha256": "b1241fac1ab0095b2bfd10dde5a3a50354d18f1f8657f36336c8ed4802596395",
+  "source_sha256": "287d8502b322650c6ba0c280a7077e15f084bc8b30db90cade0314c909322d7d",
   "archive_reference": null
 }
