@@ -247,6 +247,25 @@ The operator chose to keep this exact binding required. That response retains
 last-good reviewed prices and fails strict collection, with separately
 validated native evidence where available.
 
+### December 4 collection investigation (issue 74)
+
+The former MiniMax pay-as-you-go URL redirects to the [international pricing
+overview](https://platform.minimax.io/docs/pricing/overview.md#models/text).
+MiniMax placed the M3 Standard and Priority tables inside its Legacy Models
+accordion. The collector reads both nested tabs, preserving all four reviewed
+USD-per-million-token quotes, their full-prompt bands, and their published 50%
+discount. The native inventory retains the legacy tier labels and captures the
+separately listed MiniMax M4 and M3.1 Flash rates as evidence.
+
+The [Upstage chat guide](https://console.upstage.ai/docs/capabilities/generate/chat)
+now confirms the legacy Solar Pro 4 IDs separately. The [Solar Mini 4 model
+page](https://console.upstage.ai/docs/models/solar-mini-4) lists the dated
+`solar-mini-4-260922` heading without the redirected alias, and the [version
+history](https://console.upstage.ai/docs/models/history#solar-mini-4-260922)
+confirms the exact legacy `solar-mini4-260922` binding and its December 30 KST
+sunset. The collector requires both documents for that snapshot and retains
+the existing list rates and workload quarantine for both Upstage offers.
+
 ### OpenRouter public catalog availability
 
 The [official Models guide](https://openrouter.ai/docs/guides/overview/models)
