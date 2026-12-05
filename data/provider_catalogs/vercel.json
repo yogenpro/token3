@@ -18169,6 +18169,9 @@
               "high",
               "xhigh"
             ]
+          },
+          {
+            "type": "budget_tokens"
           }
         ],
         "zdr": "none",
@@ -26766,6 +26769,9 @@
               "high",
               "xhigh"
             ]
+          },
+          {
+            "type": "budget_tokens"
           }
         ],
         "zdr": "all",
@@ -38156,6 +38162,84 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-c6849fdaf473634be31e3a59",
+      "provider": "vercel",
+      "native_id": "stealth/tinsel-alpha",
+      "kind": "model",
+      "label": "Tinsel Alpha",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "output": "0"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Tinsel Alpha",
+        "owned_by": "stealth",
+        "type": "language",
+        "context_window": 1048576,
+        "max_tokens": 1048576,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-c6904e67de35ab536e01fc27",
       "provider": "vercel",
       "native_id": "anthropic/claude-fable-5-batch",
@@ -45421,7 +45505,7 @@
       "billing": {
         "rules": {
           "input": "0.0000014",
-          "input_cache_read": "0.00000014",
+          "input_cache_read": "0.00000018",
           "output": "0.0000044",
           "regional": {
             "au": {
@@ -45436,7 +45520,7 @@
             },
             "us": {
               "input": "0.0000014",
-              "input_cache_read": "0.00000014",
+              "input_cache_read": "0.00000018",
               "output": "0.0000044"
             }
           },
@@ -45464,7 +45548,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000014",
+          "amount": "0.00000018",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -48298,14 +48382,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "b85a10cae616d41dab86830b76733262ce7bbbb09cc7c0c352dc1737d4cc99f7",
-  "revision": 66,
-  "changed_at": "2026-12-04T14:52:24Z",
+  "catalog_sha256": "fcbdbab32ce029ba9068d793415b93f3c9c6a5fac93e02b9aac81eddca540235",
+  "revision": 67,
+  "changed_at": "2026-12-05T15:39:01Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "4eaf7d9da16687d016e369004949e3f3ca2fdae67ca69541a1dcfce405b964b4",
+  "source_sha256": "9dbaad45c0a03f693246b32853a0dfb38de12fb5e07d95090c9b2dd0161c8659",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

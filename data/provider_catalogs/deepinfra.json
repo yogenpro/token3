@@ -19237,6 +19237,58 @@
       "comparison_eligible": false
     },
     {
+      "id": "deepinfra-f39414a5ea6595442f661815",
+      "provider": "deepinfra",
+      "native_id": "Lightricks/LTX-Shot-Edit",
+      "kind": "model",
+      "label": "Lightricks/LTX-Shot-Edit",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": "from $0.12 / second",
+          "full": "$0.12 / second of input video up to 720p (short side), $0.17 up to 1080p",
+          "table": {
+            "columns": [
+              "input short side",
+              "$ cost per second"
+            ],
+            "rows": [
+              [
+                "up to 720",
+                "$0.12"
+              ],
+              [
+                "up to 1080",
+                "$0.17"
+              ]
+            ]
+          },
+          "type": "output_length",
+          "cents_per_output_sec": 12.0
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_output_sec",
+          "amount": "0.12",
+          "currency": "USD",
+          "unit": "output second",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "text-to-video",
+        "max_tokens": null,
+        "quantization": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "deepinfra-f3c05c28b5b52d5103a5bbcd",
       "provider": "deepinfra",
       "native_id": "nvidia/Nemotron-3-Nano-30B-A3B",
@@ -20013,14 +20065,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "59c1f382caeab65e8dca1866f00543a5f7ed9300d2d9ccd7578f4ab90fcfbe3c",
-  "revision": 43,
-  "changed_at": "2026-12-04T14:52:24Z",
+  "catalog_sha256": "05a1e68cc0b832efa4bf3ee1f5aacbf7a52d573eca9e4587925e1f5b1166aada",
+  "revision": 44,
+  "changed_at": "2026-12-05T15:39:01Z",
   "source_url": "https://api.deepinfra.com/models/list",
   "source_urls": [
     "https://api.deepinfra.com/models/list"
   ],
-  "source_sha256": "6d6c9ad0c9aa725db4e214fef699bf21a7649f098809def6f2b3150c0b3a7e92",
+  "source_sha256": "b47b95469ba7554cbc96a69fed186bb402c312d67cdef0abbc3deac1a699ff70",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
