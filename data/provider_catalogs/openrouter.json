@@ -2233,83 +2233,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-0e6a3828f1a4e22aeb22e7da",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-3.5-turbo-0613",
-      "kind": "model",
-      "label": "OpenAI: GPT-3.5 Turbo (older v0613)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000002",
-          "prompt": "0.000001"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000001",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000002",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
-        "canonical_slug": "openai/gpt-3.5-turbo-0613",
-        "hugging_face_id": null,
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 4095,
-        "top_provider": {
-          "context_length": 4095,
-          "is_moderated": false,
-          "max_completion_tokens": 3685
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "logit_bias",
-          "logprobs",
-          "max_completion_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": "2021-09-30"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-0e8dc1ea239260caeea9deec",
       "provider": "openrouter",
       "native_id": "qwen/qwen3.5-397b-a17b",
@@ -3483,91 +3406,6 @@
         "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-16f48153db9b6579f0aa8bb0",
-      "provider": "openrouter",
-      "native_id": "mistralai/mistral-saba",
-      "kind": "model",
-      "label": "Mistral: Saba",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000006",
-          "input_cache_read": "0.00000002",
-          "prompt": "0.0000002"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000006",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000002",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Mistral: Saba",
-        "canonical_slug": "mistralai/mistral-saba-2502",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Mistral"
-        },
-        "context_length": 32768,
-        "top_provider": {
-          "context_length": 32768,
-          "is_moderated": false,
-          "max_completion_tokens": 26214
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "max_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.3
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": "2024-09-30"
       },
       "comparison_eligible": false
     },
@@ -6074,9 +5912,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000036",
-          "input_cache_read": "0.00000009",
-          "prompt": "0.00000017"
+          "completion": "0.00000013",
+          "input_cache_read": "0.00000003",
+          "prompt": "0.00000003"
         },
         "currency": "USD",
         "state": "reported",
@@ -6086,21 +5924,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000017",
+          "amount": "0.00000003",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000036",
+          "amount": "0.00000013",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000009",
+          "amount": "0.00000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -6125,7 +5963,7 @@
         "top_provider": {
           "context_length": 131072,
           "is_moderated": false,
-          "max_completion_tokens": 65536
+          "max_completion_tokens": 117964
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -7067,82 +6905,6 @@
         },
         "expiration_date": null,
         "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-2dbac44b2cf257d81cd407b7",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-4",
-      "kind": "model",
-      "label": "OpenAI: GPT-4",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.00006",
-          "prompt": "0.00003"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.00003",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.00006",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-4",
-        "canonical_slug": "openai/gpt-4",
-        "hugging_face_id": null,
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 8191,
-        "top_provider": {
-          "context_length": 8191,
-          "is_moderated": false,
-          "max_completion_tokens": 4096
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "logit_bias",
-          "logprobs",
-          "max_completion_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": "2021-09-30"
       },
       "comparison_eligible": false
     },
@@ -8540,9 +8302,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000122",
-          "input_cache_read": "0.000000075",
-          "prompt": "0.000000083"
+          "completion": "0.000000125",
+          "input_cache_read": "0.0000000765",
+          "prompt": "0.000000085"
         },
         "currency": "USD",
         "state": "reported",
@@ -8552,21 +8314,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000083",
+          "amount": "0.000000085",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000122",
+          "amount": "0.000000125",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000075",
+          "amount": "0.0000000765",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -9936,91 +9698,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-37728fc35dabaa6e7b903e27",
-      "provider": "openrouter",
-      "native_id": "mistralai/mistral-large-2407",
-      "kind": "model",
-      "label": "Mistral Large 2407",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000006",
-          "input_cache_read": "0.0000002",
-          "prompt": "0.000002"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000002",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000006",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Mistral Large 2407",
-        "canonical_slug": "mistralai/mistral-large-2407",
-        "hugging_face_id": "mistralai/Mistral-Large-Instruct-2407",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Mistral"
-        },
-        "context_length": 131072,
-        "top_provider": {
-          "context_length": 131072,
-          "is_moderated": false,
-          "max_completion_tokens": 104857
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "max_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.3
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": "2024-03-31"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-3774d8d6fb8878b6720f3d5c",
       "provider": "openrouter",
       "native_id": "qwen/qwen4-max",
@@ -11203,9 +10880,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000765",
-          "input_cache_read": "0.000000092",
-          "prompt": "0.000000102"
+          "completion": "0.0000009",
+          "input_cache_read": "0.000000108",
+          "prompt": "0.00000012"
         },
         "currency": "USD",
         "state": "reported",
@@ -11215,21 +10892,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000102",
+          "amount": "0.00000012",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000765",
+          "amount": "0.0000009",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000092",
+          "amount": "0.000000108",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -16996,8 +16673,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000010287",
-          "prompt": "0.0000002574"
+          "completion": "0.00000089",
+          "prompt": "0.00000032"
         },
         "currency": "USD",
         "state": "reported",
@@ -17007,14 +16684,14 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000002574",
+          "amount": "0.00000032",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000010287",
+          "amount": "0.00000089",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
@@ -17037,9 +16714,9 @@
         },
         "context_length": 163840,
         "top_provider": {
-          "context_length": 128000,
+          "context_length": 163840,
           "is_moderated": false,
-          "max_completion_tokens": 16000
+          "max_completion_tokens": 16384
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -19004,91 +18681,6 @@
         "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": "2023-10-31"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-7455055f67335ecb469ed35c",
-      "provider": "openrouter",
-      "native_id": "mistralai/mixtral-8x22b-instruct",
-      "kind": "model",
-      "label": "Mistral: Mixtral 8x22B Instruct",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000006",
-          "input_cache_read": "0.0000002",
-          "prompt": "0.000002"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000002",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000006",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Mistral: Mixtral 8x22B Instruct",
-        "canonical_slug": "mistralai/mixtral-8x22b-instruct",
-        "hugging_face_id": "mistralai/Mixtral-8x22B-Instruct-v0.1",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "instruct_type": "mistral",
-          "modality": "text+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Mistral"
-        },
-        "context_length": 65536,
-        "top_provider": {
-          "context_length": 65536,
-          "is_moderated": false,
-          "max_completion_tokens": 52428
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "max_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.3
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": "2024-01-31"
       },
       "comparison_eligible": false
     },
@@ -21532,9 +21124,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000027",
-          "input_cache_read": "0.000000035",
-          "prompt": "0.0000000458"
+          "completion": "0.00000018",
+          "input_cache_read": "0.000000015",
+          "prompt": "0.00000006"
         },
         "currency": "USD",
         "state": "reported",
@@ -21544,21 +21136,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000000458",
+          "amount": "0.00000006",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000027",
+          "amount": "0.00000018",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000035",
+          "amount": "0.000000015",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -21583,7 +21175,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 384000
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -24796,10 +24388,8 @@
           "include_reasoning",
           "logprobs",
           "max_tokens",
-          "min_p",
           "presence_penalty",
           "reasoning",
-          "repetition_penalty",
           "response_format",
           "seed",
           "stop",
@@ -28352,7 +27942,7 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000088",
+          "completion": "0.0000081",
           "input_cache_read": "0.00000018",
           "prompt": "0.000000253"
         },
@@ -28371,7 +27961,7 @@
         },
         {
           "dimension": "completion",
-          "amount": "0.0000088",
+          "amount": "0.0000081",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
@@ -33680,91 +33270,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-c182313198f0f77dbf0c90d7",
-      "provider": "openrouter",
-      "native_id": "mistralai/mistral-large",
-      "kind": "model",
-      "label": "Mistral Large",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000006",
-          "input_cache_read": "0.0000002",
-          "prompt": "0.000002"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000002",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000006",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Mistral Large",
-        "canonical_slug": "mistralai/mistral-large",
-        "hugging_face_id": null,
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Mistral"
-        },
-        "context_length": 128000,
-        "top_provider": {
-          "context_length": 128000,
-          "is_moderated": false,
-          "max_completion_tokens": 102400
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "max_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_p"
-        ],
-        "default_parameters": {
-          "temperature": 0.3
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": "2024-11-30"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-c2b77a94752853590835e3c7",
       "provider": "openrouter",
       "native_id": "aion-labs/aion-3.0-mini",
@@ -38517,93 +38022,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-db61e5e7ea9f0d2ae1904780",
-      "provider": "openrouter",
-      "native_id": "mistralai/devstral-2512",
-      "kind": "model",
-      "label": "Mistral: Devstral 2 2512",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000002",
-          "input_cache_read": "0.00000004",
-          "prompt": "0.0000004"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.0000004",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000002",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000004",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Mistral: Devstral 2 2512",
-        "canonical_slug": "mistralai/devstral-2512",
-        "hugging_face_id": "mistralai/Devstral-2-123B-Instruct-2512",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Mistral"
-        },
-        "context_length": 262144,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 209715
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "max_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_p"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "temperature": 0.3,
-          "top_p": null
-        },
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-dbf592c3358513761b37c5ae",
       "provider": "openrouter",
       "native_id": "qwen/qwen3.5-27b",
@@ -39367,83 +38785,6 @@
         "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-e0bb640f2a7fbe7d5e6153d0",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-3.5-turbo-16k",
-      "kind": "model",
-      "label": "OpenAI: GPT-3.5 Turbo 16k",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000004",
-          "prompt": "0.000003"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000003",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000004",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-3.5 Turbo 16k",
-        "canonical_slug": "openai/gpt-3.5-turbo-16k",
-        "hugging_face_id": null,
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 16385,
-        "top_provider": {
-          "context_length": 16385,
-          "is_moderated": false,
-          "max_completion_tokens": 4096
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "logit_bias",
-          "logprobs",
-          "max_completion_tokens",
-          "presence_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": "2021-09-30"
       },
       "comparison_eligible": false
     },
@@ -44536,14 +43877,14 @@
   "billing_notes": [
     "Public advertised model catalog; prices can be route-dependent. Dynamic -1 prices are unknown, not free. Per-provider endpoint listings and credit-purchase fees are outside this source."
   ],
-  "catalog_sha256": "6a68634a5b54f83234f129c05f497ae4a840464a310c39d25de787e10d68262b",
-  "revision": 84,
-  "changed_at": "2026-12-05T15:39:01Z",
+  "catalog_sha256": "8a95e182d1782435a7c28c38377e46d94d5df19e9d7a8027513a26f0835f5f17",
+  "revision": 85,
+  "changed_at": "2026-12-06T15:41:23Z",
   "source_url": "https://openrouter.ai/api/v1/models",
   "source_urls": [
     "https://openrouter.ai/api/v1/models"
   ],
-  "source_sha256": "8d0961ebcef54ce054a98ac803bb5b8a80f60d24eb73edb1387d93a9d6a34ef1",
+  "source_sha256": "0ad6ae9a89c8198494dc792bdabcce3d6ab7b5eadd5459f1d13159ad30b77af7",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
