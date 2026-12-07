@@ -318,17 +318,31 @@ class RecoveryWorkflowTests(unittest.TestCase):
         for job in ('repair', 'review'):
             self.assertTrue(all(v == 'read' for v in workflow['jobs'][job]['permissions'].values()))
             steps = workflow['jobs'][job]['steps']
-            agent = next(s for s in steps if s.get('uses', '').startswith('openai/codex-action@'))
-            self.assertEqual(agent['with']['sandbox'], 'read-only')
-            self.assertEqual(agent['with']['safety-strategy'], 'drop-sudo')
-            self.assertNotIn('*', agent['with'].get('allow-users', ''))
-            self.assertNotIn('GH_TOKEN', json.dumps(steps))
+            engine = next(s for s in steps if s.get('with', {}).get('repository') == 'yogenpro/self-heal')
+            self.assertRegex(engine['with']['ref'], r'^[a-f0-9]{40}$')
+            self.assertEqual(engine['with']['persist-credentials'], 'false')
+            step_dump = json.dumps(steps)
+            self.assertIn('chmod -R a-w .', step_dump)
+            self.assertIn('rm -f /etc/sudoers.d/*', step_dump)
+            self.assertIn('rm -rf .git', step_dump)
+            self.assertIn('python3 -m healer run-backend', step_dump)
+            self.assertNotIn('GH_TOKEN', step_dump)
+        self.assertIn('--avoid-provider-from', json.dumps(workflow['jobs']['review']['steps']))
         for job in workflow['jobs'].values():
             for step in job['steps']:
                 if 'uses' in step:
                     self.assertRegex(step['uses'], r'@[a-f0-9]{40}$')
         self.assertNotIn('FIREWORKS_API_KEY', json.dumps(workflow))
         self.assertNotIn('GOOGLE_CLOUD_BILLING_API_KEY', json.dumps(workflow))
+        policy = json.loads((ROOT / '.github/self-heal/policy.json').read_text())
+        self.assertEqual(policy['service'], 'token3')
+        self.assertEqual(policy['autonomy_mode'], 'bounded-auto-merge')
+        self.assertEqual(policy['ast_guards']['mode'], 'pure_parser')
+        self.assertTrue(policy['prefer_distinct_reviewer_provider'])
+        self.assertEqual(heal.validate_backend_chain('agy_remote,deepseek:deepseek-reasoner'), 'agy_remote,deepseek:deepseek-reasoner')
+        for bad_chain in ('', 'unknown_provider:m', 'deepseek:m; rm -rf /', 'a,b,c,d,e,f,g'):
+            with self.subTest(bad_chain=bad_chain), self.assertRaises(ValueError):
+                heal.validate_backend_chain(bad_chain)
 
     def test_recovery_ci_is_secret_free_and_uses_explicit_dispatch_and_replay(self):
         workflow = yaml.load((ROOT / '.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)

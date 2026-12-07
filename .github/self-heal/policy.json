@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "service": "token3",
+  "autonomy_mode": "bounded-auto-merge",
+  "max_files": 6,
+  "max_file_bytes": 131072,
+  "max_proposal_bytes": 524288,
+  "allowed_paths": [
+    "providers/deepinfra.py",
+    "providers/novita.py",
+    "providers/together.py",
+    "providers/fireworks.py",
+    "providers/groq.py",
+    "providers/openai.py",
+    "providers/anthropic.py",
+    "providers/gemini.py",
+    "providers/vertex.py",
+    "providers/bedrock.py",
+    "providers/azure.py",
+    "tests/test_recovery_*.py",
+    "tests/fixtures/recovery-*"
+  ],
+  "forbidden_paths": [
+    "providers/common.py",
+    "scripts/**",
+    "data/**",
+    "catalog/**",
+    "src/**",
+    "docs/**"
+  ],
+  "require_new_test_patterns": [
+    "tests/test_recovery_*.py"
+  ],
+  "immutable_existing_patterns": [
+    "tests/**"
+  ],
+  "ast_guards": {
+    "mode": "pure_parser",
+    "target_paths": [
+      "providers/*.py"
+    ],
+    "editable_functions": [
+      "parse"
+    ],
+    "helper_prefix": "_recovery_",
+    "allowed_added_imports": [
+      "re",
+      "json",
+      "csv",
+      "decimal",
+      "datetime",
+      "html",
+      "unicodedata",
+      "math"
+    ],
+    "protected_calls": [
+      "require_models",
+      "unique_records",
+      "snapshot"
+    ],
+    "preserve_raises": true,
+    "allowed_test_imports": [
+      "unittest",
+      "json",
+      "datetime",
+      "decimal",
+      "hashlib",
+      "pathlib",
+      "providers",
+      "scripts.normalize"
+    ]
+  },
+  "non_code_error_patterns": [
+    {
+      "name": "auth_or_billing",
+      "pattern": "HTTP 40[13]|API key|billing|quota exceeded|insufficient balance",
+      "reason": "Credential or billing issue requires maintainer intervention."
+    },
+    {
+      "name": "upstream_outage",
+      "pattern": "HTTP 50[234]|ConnectionError|ReadTimeout|NameResolutionError",
+      "reason": "Transient upstream outage; retry collection rather than patching parser."
+    }
+  ],
+  "verify_workflow": "ci.yml",
+  "verify_required_jobs": [
+    "check"
+  ],
+  "deploy_adapter": "github-actions",
+  "replacement_workflow": "collect.yml",
+  "cooldown_hours": 168,
+  "max_attempts_per_fingerprint": 1,
+  "prefer_distinct_reviewer_provider": true,
+  "repair_chain": [
+    "agy_remote",
+    "deepseek:deepseek-reasoner"
+  ],
+  "review_chain": [
+    "deepseek:deepseek-reasoner",
+    "agy_remote"
+  ]
+}

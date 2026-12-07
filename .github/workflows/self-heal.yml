@@ -34,8 +34,8 @@ jobs:
       mode: ${{ steps.prepare.outputs.mode }}
       issue: ${{ steps.prepare.outputs.issue }}
       base_sha: ${{ steps.prepare.outputs.base_sha }}
-      repair_model: ${{ steps.prepare.outputs.repair_model }}
-      review_model: ${{ steps.prepare.outputs.review_model }}
+      repair_chain: ${{ steps.prepare.outputs.repair_chain }}
+      review_chain: ${{ steps.prepare.outputs.review_chain }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,8 +50,8 @@ jobs:
         id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
-          SELF_HEAL_REPAIR_MODEL: ${{ vars.SELF_HEAL_REPAIR_MODEL }}
-          SELF_HEAL_REVIEW_MODEL: ${{ vars.SELF_HEAL_REVIEW_MODEL }}
+          SELF_HEAL_REPAIR_CHAIN: ${{ vars.SELF_HEAL_REPAIR_CHAIN }}
+          SELF_HEAL_REVIEW_CHAIN: ${{ vars.SELF_HEAL_REVIEW_CHAIN }}
         run: python -m scripts.self_heal prepare --directory .recovery
       - name: Retain bounded recovery evidence temporarily
         if: always()
@@ -66,7 +66,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.mode == 'repair'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: read
@@ -75,37 +75,60 @@ jobs:
         with:
           ref: ${{ needs.prepare.outputs.base_sha }}
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yogenpro/self-heal
+          ref: 419c9b85f5146c8e8fe5f64c22627ee1f48f5c40
+          path: /tmp/self-heal-engine
+          persist-credentials: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: self-heal-input
           path: .recovery
-      - name: Require dedicated OpenAI configuration
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: |
-          if [ -z "$OPENAI_API_KEY" ]; then
-            echo '::error::Configure a dedicated OPENAI_API_KEY with a project spending limit before enabling self-healing.'
-            exit 1
-          fi
-      - name: Propose a patch without repository writes or collector secrets
-        uses: openai/codex-action@bdf19a4a223ec2549a3e2274a0cf61556bc07675 # v1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          codex-version: '0.161.0'
-          model: ${{ needs.prepare.outputs.repair_model }}
-          effort: ${{ needs.prepare.outputs.repair_model == 'gpt-6.1-sol' && 'high' || 'medium' }}
-          sandbox: read-only
-          safety-strategy: drop-sudo
-          allow-bot-users: github-actions[bot]
-          prompt-file: .github/self-heal/repair.md
-          output-schema-file: .github/self-heal/proposal.schema.json
-          output-file: .recovery/proposal.json
-      - name: Retain the proposed patch temporarily
+          python-version: '3.12'
+      - name: Drop sudo and enforce read-only checkout before AI invocation
+        run: |
+          if command -v sudo >/dev/null 2>&1; then
+            sudo -n sh -c 'rm -f /etc/sudoers.d/* && chmod 0440 /etc/sudoers && sed -i "/^runner/d" /etc/sudoers' 2>/dev/null || true
+            if sudo -n true 2>/dev/null; then
+              echo '::error::Failed to drop passwordless sudo before read-only repair step.'
+              exit 1
+            fi
+          fi
+          rm -rf .git
+          chmod -R a-w .
+      - name: Propose a patch via pluggable read-only fallback chain without repo write or collector secrets
+        env:
+          PYTHONPATH: /tmp/self-heal-engine
+          REPAIR_CHAIN: ${{ needs.prepare.outputs.repair_chain }}
+          AGY_WORKER_URL: ${{ secrets.AGY_WORKER_URL }}
+          AGY_WORKER_SECRET: ${{ secrets.AGY_WORKER_SECRET }}
+          AGY_CF_ACCESS_CLIENT_ID: ${{ secrets.AGY_CF_ACCESS_CLIENT_ID }}
+          AGY_CF_ACCESS_CLIENT_SECRET: ${{ secrets.AGY_CF_ACCESS_CLIENT_SECRET }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          mkdir -p /tmp/self-heal-out
+          python3 -m healer run-backend \
+            --chain "$REPAIR_CHAIN" \
+            --repo-root . \
+            --prompt-file .github/self-heal/repair.md \
+            --schema .github/self-heal/proposal.schema.json \
+            --output-file /tmp/self-heal-out/proposal.json \
+            --telemetry-file /tmp/self-heal-out/repair_telemetry.json \
+            --timeout 360
+      - name: Retain the proposed patch and backend telemetry temporarily
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: self-heal-proposal
-          path: .recovery/proposal.json
+          path: |
+            /tmp/self-heal-out/proposal.json
+            /tmp/self-heal-out/repair_telemetry.json
           retention-days: 7
           if-no-files-found: ignore
 
@@ -154,7 +177,7 @@ jobs:
     needs: [prepare, publish]
     if: needs.publish.outputs.ci_ok == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     permissions:
       contents: read
       actions: read
@@ -162,6 +185,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.base_sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yogenpro/self-heal
+          ref: 419c9b85f5146c8e8fe5f64c22627ee1f48f5c40
+          path: /tmp/self-heal-engine
           persist-credentials: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
@@ -175,25 +204,55 @@ jobs:
         with:
           name: self-heal-candidate
           path: .recovery
-      - name: Independently review without executing candidate code or writing to GitHub
-        uses: openai/codex-action@bdf19a4a223ec2549a3e2274a0cf61556bc07675 # v1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          codex-version: '0.161.0'
-          model: ${{ needs.prepare.outputs.review_model }}
-          effort: high
-          sandbox: read-only
-          safety-strategy: drop-sudo
-          allow-bot-users: github-actions[bot]
-          prompt-file: .github/self-heal/review.md
-          output-schema-file: .github/self-heal/review.schema.json
-          output-file: .recovery/review.json
+          python-version: '3.12'
+      - name: Drop sudo and enforce read-only checkout before independent review
+        run: |
+          if command -v sudo >/dev/null 2>&1; then
+            sudo -n sh -c 'rm -f /etc/sudoers.d/* && chmod 0440 /etc/sudoers && sed -i "/^runner/d" /etc/sudoers' 2>/dev/null || true
+            if sudo -n true 2>/dev/null; then
+              echo '::error::Failed to drop passwordless sudo before read-only review step.'
+              exit 1
+            fi
+          fi
+          rm -rf .git
+          chmod -R a-w .
+      - name: Independently review without executing candidate code or writing to GitHub
+        env:
+          PYTHONPATH: /tmp/self-heal-engine
+          REVIEW_CHAIN: ${{ needs.prepare.outputs.review_chain }}
+          AGY_WORKER_URL: ${{ secrets.AGY_WORKER_URL }}
+          AGY_WORKER_SECRET: ${{ secrets.AGY_WORKER_SECRET }}
+          AGY_CF_ACCESS_CLIENT_ID: ${{ secrets.AGY_CF_ACCESS_CLIENT_ID }}
+          AGY_CF_ACCESS_CLIENT_SECRET: ${{ secrets.AGY_CF_ACCESS_CLIENT_SECRET }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          mkdir -p /tmp/self-heal-out
+          EXTRA_ARGS=()
+          if [ -f .recovery/repair_telemetry.json ]; then
+            EXTRA_ARGS+=(--avoid-provider-from .recovery/repair_telemetry.json)
+          fi
+          python3 -m healer run-backend \
+            --chain "$REVIEW_CHAIN" \
+            --repo-root . \
+            --prompt-file .github/self-heal/review.md \
+            --schema .github/self-heal/review.schema.json \
+            --output-file /tmp/self-heal-out/review.json \
+            --telemetry-file /tmp/self-heal-out/review_telemetry.json \
+            --timeout 300 \
+            "${EXTRA_ARGS[@]}"
       - name: Retain the independent review temporarily
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: self-heal-review
-          path: .recovery/review.json
+          path: |
+            /tmp/self-heal-out/review.json
+            /tmp/self-heal-out/review_telemetry.json
           retention-days: 7
           if-no-files-found: ignore
 
