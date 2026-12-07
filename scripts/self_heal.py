@@ -23,9 +23,24 @@ from scripts.self_heal_policy import (
 
 ROOT = Path(__file__).resolve().parent.parent
 BOT = 'github-actions[bot]'
-REPAIR_MODELS = {'gpt-6-luna', 'gpt-6.1-sol'}
-REVIEW_MODELS = {'gpt-6.1-sol'}
+DEFAULT_REPAIR_CHAIN = 'agy_remote,deepseek:deepseek-reasoner'
+DEFAULT_REVIEW_CHAIN = 'deepseek:deepseek-reasoner,agy_remote'
+ALLOWED_BACKEND_PROVIDERS = {'agy_remote', 'agy', 'deepseek', 'gemini_api', 'gemini', 'openai_compat', 'openai', 'codex', 'claude'}
+AI_SECRET_ENV_KEYS = (
+    'OPENAI_API_KEY', 'DEEPSEEK_API_KEY', 'GEMINI_API_KEY', 'ANTHROPIC_API_KEY',
+    'OPENAI_COMPAT_API_KEY', 'AGY_WORKER_SECRET', 'AGY_CF_ACCESS_CLIENT_SECRET',
+)
 MAX_EVIDENCE_BYTES = 8 * 1024 * 1024
+
+
+def validate_backend_chain(value):
+    entries = [part.strip() for part in str(value or '').split(',') if part.strip()]
+    require(1 <= len(entries) <= 6, 'Invalid backend chain length')
+    for entry in entries:
+        require(re.fullmatch(r'[A-Za-z0-9._:/ -]{2,160}', entry) is not None, 'Unsafe backend chain entry')
+        provider = entry.split(':', 1)[0].strip().lower()
+        require(provider in ALLOWED_BACKEND_PROVIDERS, 'Unapproved recovery backend provider: ' + provider)
+    return ','.join(entries)
 
 
 def load(path):
@@ -181,7 +196,7 @@ def prepare(args):
         minimal['reason'] = 'Not a single reviewed-provider parser-layout failure. Outages, credentials, inventory-only sources and shared infrastructure require human review.'
         save(args.directory / 'evidence.json', minimal); output(mode='manual'); return
     provider = failed[0]['id']
-    require(all(not os.environ.get(k) for k in ('TOGETHER_API_KEY', 'FIREWORKS_API_KEY', 'GOOGLE_CLOUD_BILLING_API_KEY', 'OPENAI_API_KEY')), 'Collector/AI credentials must not be present during evidence capture')
+    require(all(not os.environ.get(k) for k in ('TOGETHER_API_KEY', 'FIREWORKS_API_KEY', 'GOOGLE_CLOUD_BILLING_API_KEY') + AI_SECRET_ENV_KEYS), 'Collector/AI credentials must not be present during evidence capture')
     from scripts.collect import PROVIDERS
     from scripts.normalize import catalog
     _, aliases = catalog()
@@ -205,12 +220,11 @@ def prepare(args):
                 'Source pricing/scope changed; human review required')
         minimal.update(mode='retry', reason='Current trusted parser succeeds with unchanged reviewed quotes. Retry collection without a code change.')
     else:
-        repair_model = os.environ.get('SELF_HEAL_REPAIR_MODEL') or 'gpt-6-luna'
-        review_model = os.environ.get('SELF_HEAL_REVIEW_MODEL') or 'gpt-6.1-sol'
-        require(repair_model in REPAIR_MODELS and review_model in REVIEW_MODELS, 'Unapproved recovery model')
+        repair_chain = validate_backend_chain(os.environ.get('SELF_HEAL_REPAIR_CHAIN') or DEFAULT_REPAIR_CHAIN)
+        review_chain = validate_backend_chain(os.environ.get('SELF_HEAL_REVIEW_CHAIN') or DEFAULT_REVIEW_CHAIN)
         minimal.update(mode='repair', reason='Public-source parser failure reproduced; reviewed rates and scope must remain unchanged.',
-                       repair_model=repair_model, review_model=review_model)
-        output(repair_model=repair_model, review_model=review_model)
+                       repair_chain=repair_chain, review_chain=review_chain)
+        output(repair_chain=repair_chain, review_chain=review_chain)
     save(args.directory / 'evidence.json', minimal)
     output(mode=minimal['mode'])
 
@@ -305,8 +319,8 @@ def ci_context(args):
 
 
 def probe(args):
-    """CI-only: candidate code runs without collector, OpenAI or write credentials."""
-    require(all(not os.environ.get(k) for k in ('OPENAI_API_KEY', 'TOGETHER_API_KEY', 'FIREWORKS_API_KEY', 'GOOGLE_CLOUD_BILLING_API_KEY', 'GH_TOKEN')), 'Replay requires a secret-free test environment')
+    """CI-only: candidate code runs without collector, AI or write credentials."""
+    require(all(not os.environ.get(k) for k in ('TOGETHER_API_KEY', 'FIREWORKS_API_KEY', 'GOOGLE_CLOUD_BILLING_API_KEY', 'GH_TOKEN') + AI_SECRET_ENV_KEYS), 'Replay requires a secret-free test environment')
     evidence = load(args.directory / 'evidence.json')
     provider = evidence['provider']
     module = importlib.import_module('providers.' + provider)
@@ -440,7 +454,7 @@ def main():
         # Agent/source output is never evaluated or expanded. Only a bounded,
         # JSON-escaped diagnostic is exposed in Actions logs/issue comments.
         message = str(exc)[:1000]
-        for key in ('GH_TOKEN', 'GITHUB_TOKEN', 'OPENAI_API_KEY'):
+        for key in ('GH_TOKEN', 'GITHUB_TOKEN') + AI_SECRET_ENV_KEYS:
             if os.environ.get(key):
                 message = message.replace(os.environ[key], '[redacted]')
         if args.command in ('prepare', 'finish') and (args.directory / 'evidence.json').exists():
