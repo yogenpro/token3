@@ -78,8 +78,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: yogenpro/self-heal
-          ref: 419c9b85f5146c8e8fe5f64c22627ee1f48f5c40
-          path: /tmp/self-heal-engine
+          ref: 36782587dd386ad9d4f94895467d780584f237fd
+          path: .self-heal-engine
           persist-credentials: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
@@ -97,7 +97,8 @@ jobs:
               exit 1
             fi
           fi
-          rm -rf .git
+          rm -rf .git /tmp/self-heal-engine
+          mv .self-heal-engine /tmp/self-heal-engine
           chmod -R a-w .
       - name: Propose a patch via pluggable read-only fallback chain without repo write or collector secrets
         env:
@@ -189,8 +190,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: yogenpro/self-heal
-          ref: 419c9b85f5146c8e8fe5f64c22627ee1f48f5c40
-          path: /tmp/self-heal-engine
+          ref: 36782587dd386ad9d4f94895467d780584f237fd
+          path: .self-heal-engine
           persist-credentials: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
@@ -216,7 +217,8 @@ jobs:
               exit 1
             fi
           fi
-          rm -rf .git
+          rm -rf .git /tmp/self-heal-engine
+          mv .self-heal-engine /tmp/self-heal-engine
           chmod -R a-w .
       - name: Independently review without executing candidate code or writing to GitHub
         env:
