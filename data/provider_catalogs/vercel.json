@@ -2552,9 +2552,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.0000001",
-          "input_cache_read": "0.00000001",
-          "output": "0.0000005"
+          "input": "0",
+          "output": "0"
         },
         "currency": "USD",
         "state": "reported",
@@ -2564,23 +2563,16 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.0000001",
+          "amount": "0",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.0000005",
+          "amount": "0",
           "currency": "USD",
           "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000001",
-          "currency": "USD",
-          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -4617,7 +4609,8 @@
         "rules": {
           "input": "0.0000001",
           "input_cache_read": "0.000000002",
-          "output": "0.0000002"
+          "output": "0.0000002",
+          "web_search": "2.5"
         },
         "currency": "USD",
         "state": "reported",
@@ -8691,6 +8684,90 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-2f2baf9e579044dfe6e185e6",
+      "provider": "vercel",
+      "native_id": "meta/muse-ember-1.1",
+      "kind": "model",
+      "label": "Muse Ember 1.1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "output": "0",
+          "web_search": "2.5"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Muse Ember 1.1",
+        "owned_by": "meta",
+        "type": "language",
+        "context_window": 1048576,
+        "max_tokens": 1048576,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-3019d7cefd3f15777e2c6e7d",
       "provider": "vercel",
       "native_id": "anthropic/claude-haiku-5.5",
@@ -10702,9 +10779,7 @@
           "tools",
           "tool_choice",
           "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
+          "include_reasoning"
         ],
         "supported_specifications": [
           "v2",
@@ -24016,7 +24091,8 @@
         "rules": {
           "input": "0.0000001",
           "input_cache_read": "0.000000002",
-          "output": "0.0000002"
+          "output": "0.0000002",
+          "web_search": "2.5"
         },
         "currency": "USD",
         "state": "reported",
@@ -27629,7 +27705,8 @@
         "rules": {
           "input": "0.0000001",
           "input_cache_read": "0.000000004",
-          "output": "0.0000005"
+          "output": "0.0000005",
+          "web_search": "2.5"
         },
         "currency": "USD",
         "state": "reported",
@@ -29595,7 +29672,8 @@
         "rules": {
           "input": "0.00000125",
           "input_cache_read": "0.00000015",
-          "output": "0.00000425"
+          "output": "0.00000425",
+          "web_search": "2.5"
         },
         "currency": "USD",
         "state": "reported",
@@ -31653,7 +31731,8 @@
         "rules": {
           "input": "0.000004",
           "input_cache_read": "0.0000002",
-          "output": "0.00002"
+          "output": "0.00002",
+          "web_search": "2.5"
         },
         "currency": "USD",
         "state": "reported",
@@ -33074,7 +33153,8 @@
         "rules": {
           "input": "0.00000125",
           "input_cache_read": "0.00000015",
-          "output": "0.00000425"
+          "output": "0.00000425",
+          "web_search": "2.5"
         },
         "currency": "USD",
         "state": "reported",
@@ -34673,8 +34753,7 @@
         "rules": {
           "input": "0.000001",
           "input_cache_read": "0.00000017",
-          "output": "0.00000405",
-          "varies_by_provider": true
+          "output": "0.00000405"
         },
         "currency": "USD",
         "state": "reported",
@@ -38169,84 +38248,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-c6849fdaf473634be31e3a59",
-      "provider": "vercel",
-      "native_id": "stealth/tinsel-alpha",
-      "kind": "model",
-      "label": "Tinsel Alpha",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0",
-          "output": "0"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Tinsel Alpha",
-        "owned_by": "stealth",
-        "type": "language",
-        "context_window": 1048576,
-        "max_tokens": 1048576,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": [
-              "max"
-            ]
-          }
-        ],
-        "zdr": "none",
-        "no_training": "none"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-c6904e67de35ab536e01fc27",
       "provider": "vercel",
       "native_id": "anthropic/claude-fable-5-batch",
@@ -39172,9 +39173,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.00000006",
-          "input_cache_read": "0.000000059",
-          "output": "0.00000196",
+          "input": "0.0000005",
+          "input_cache_read": "0.0000001",
+          "output": "0.000003",
           "varies_by_provider": true
         },
         "currency": "USD",
@@ -39185,21 +39186,21 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.00000006",
+          "amount": "0.0000005",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.00000196",
+          "amount": "0.000003",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000059",
+          "amount": "0.0000001",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -41123,9 +41124,9 @@
           "output": "0.00001",
           "regional": {
             "us": {
-              "input": "0.0000018",
-              "input_cache_read": "0.00000018",
-              "output": "0.000009"
+              "input": "0.000002",
+              "input_cache_read": "0.0000002",
+              "output": "0.00001"
             }
           },
           "varies_by_provider": true
@@ -41272,7 +41273,8 @@
         "rules": {
           "input": "0.00000125",
           "input_cache_read": "0.00000015",
-          "output": "0.00000425"
+          "output": "0.00000425",
+          "web_search": "2.5"
         },
         "currency": "USD",
         "state": "reported",
@@ -45530,9 +45532,9 @@
           "output": "0.0000044",
           "regional": {
             "au": {
-              "input": "0.0000021",
-              "input_cache_read": "0.00000039",
-              "output": "0.0000066"
+              "input": "0.00000154",
+              "input_cache_read": "0.0000003",
+              "output": "0.00000484"
             },
             "eu": {
               "input": "0.00000154",
@@ -48403,14 +48405,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "4ab37c241a6796f88df5314584f615f131a1f3b0f7cc637f1dbc6836fe67aa1b",
-  "revision": 68,
-  "changed_at": "2026-12-06T15:41:23Z",
+  "catalog_sha256": "2f69c00a7c7ba4f30262c15f00765ee2b0a8c9af091c2bc73d3c40571acbcd86",
+  "revision": 69,
+  "changed_at": "2026-12-08T18:27:11Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "70350db3318aef33de6e834871c4c754427fcc205b1db2ff8c596f13134705ad",
+  "source_sha256": "e357d3b58e126c919c2c13ec07f53691c04f4e9360c86b812b6962c62a7cbff5",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
