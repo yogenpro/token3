@@ -286,6 +286,15 @@ def normalize_extended(provider, payload):
             from .public_inventory import unquote_tabs
             body = unquote_tabs(body)
         docs, prose = _document(provider, _mixed_document(body), html_parser=_MixedHTML, identity_builder=_document_identity)
+        if provider == "minimax":
+            from providers.comparison_expansion import MINIMAX_LEGACY_PANEL, minimax_legacy_markdown
+            from providers.public_pricing import section
+            if MINIMAX_LEGACY_PANEL.search(body):
+                for panel in MINIMAX_LEGACY_PANEL.finditer(section(body, "LLM")):
+                    # Number tables within the panel so existing document row IDs stay stable.
+                    nested, _ = _document(provider, "## LLM\n" + minimax_legacy_markdown(panel),
+                                          identity_builder=_document_identity)
+                    docs.extend(nested)
         public_document = adapter in ("public_documents", "cerebras", "castform")
         if public_document:
             from .public_inventory import document_page

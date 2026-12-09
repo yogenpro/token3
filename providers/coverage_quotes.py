@@ -25,6 +25,11 @@ UPSTAGE_COMPATIBILITY_REVISED_LINE = (
     "> `solar-pro4` and `solar-mini4`, along with the snapshot `solar-pro4-260806`, are the previous "
     "names of `solar-pro-4` and `solar-mini-4`. They continue to work, so existing integrations need no changes."
 )
+UPSTAGE_PRO_COMPATIBILITY_LINE = (
+    "> `solar-pro4` and its snapshot `solar-pro4-260806` are the previous names of `solar-pro-4` "
+    "and `solar-pro-4-260806`. They continue to work, so existing integrations need no changes."
+)
+UPSTAGE_MINI_HISTORY_WITNESSES = (UPSTAGE_COMPATIBILITY_REVISED_LINE, UPSTAGE_PRO_COMPATIBILITY_LINE)
 UPSTAGE_VERSION_HISTORY = "https://console.upstage.ai/docs/models/history.md"
 UPSTAGE_MINI_ID = "solar-mini4-260922"
 UPSTAGE_MINI_SUNSET = date(2026, 12, 30)
@@ -61,18 +66,25 @@ def upstage_rates(body, mid, legacy_alias, published_id, published_alias, payloa
     headings = section(body, "Versions").splitlines()
     legacy = f"### {mid} (Alias: {legacy_alias})"
     current = f"### {published_id} (Alias: {published_alias})"
-    if headings.count(legacy) + headings.count(current) != 1:
+    pinned = f"### {published_id}"
+    mini = mid == UPSTAGE_MINI_ID
+    expected_headings = (legacy, current, pinned) if mini else (legacy, current)
+    selected = [line for line in headings if line in expected_headings]
+    if len(selected) != 1:
         raise ValueError("Upstage current version/alias binding changed")
+    heading = selected[0]
     current_capture = any(d.get("source_url") == UPSTAGE_COMPATIBILITY for d in payload.get("documents", []))
-    if mid == UPSTAGE_MINI_ID and as_of is not None and as_of >= UPSTAGE_MINI_SUNSET:
+    if mini and as_of is not None and as_of >= UPSTAGE_MINI_SUNSET:
         raise ValueError("Upstage Solar Mini 4 snapshot reached its announced sunset; source review required")
-    if current in headings or current_capture:
-        witness = document(payload, UPSTAGE_COMPATIBILITY).splitlines()
-        legacy_count = witness.count(UPSTAGE_COMPATIBILITY_LINE)
-        revised_count = witness.count(UPSTAGE_COMPATIBILITY_REVISED_LINE)
-        if (legacy_count, revised_count) not in ((1, 0), (0, 1)):
+    if heading != legacy or current_capture:
+        compatibility = [line for line in document(payload, UPSTAGE_COMPATIBILITY).splitlines()
+                         if line in (UPSTAGE_COMPATIBILITY_LINE, *UPSTAGE_MINI_HISTORY_WITNESSES)]
+        if len(compatibility) != 1:
             raise ValueError("Upstage legacy ID compatibility needs a current source witness")
-        if revised_count and mid == UPSTAGE_MINI_ID:
+        witness_line = compatibility[0]
+        if mini and (heading == pinned) != (witness_line == UPSTAGE_PRO_COMPATIBILITY_LINE):
+            raise ValueError("Upstage Solar Mini 4 version heading disagrees with alias compatibility")
+        if mini and witness_line in UPSTAGE_MINI_HISTORY_WITNESSES:
             witness = payload.get("version_history")
             if (not isinstance(witness, dict) or witness.get("source_url") != UPSTAGE_VERSION_HISTORY
                     or not isinstance(witness.get("body"), str)):
@@ -92,7 +104,7 @@ def upstage_rates(body, mid, legacy_alias, published_id, published_alias, payloa
     summary = [rates[k] for k in ("Input Token", "Output Token", "Cached Token")]
 
     list_sections = body.splitlines().count("## List price")
-    if legacy in headings and not current_capture and not list_sections:
+    if heading == legacy and not current_capture and not list_sections:
         # Original public layout put the list amounts in the summary fields.
         return summary
     list_price = re.fullmatch(
