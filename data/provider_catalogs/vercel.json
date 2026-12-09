@@ -34832,8 +34832,8 @@
             ]
           }
         ],
-        "zdr": "some",
-        "no_training": "some"
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -35165,6 +35165,114 @@
           }
         ],
         "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-b48aef12ce3100fb1518bad0",
+      "provider": "vercel",
+      "native_id": "google/gemini-nano-banana-3",
+      "kind": "model",
+      "label": "Gemini Nano Banana 3",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "image_dimension_quality_pricing": [
+            {
+              "cost": "0.0336",
+              "size": "512"
+            },
+            {
+              "cost": "0.0336",
+              "size": "1K"
+            },
+            {
+              "cost": "0.0504",
+              "size": "2K"
+            },
+            {
+              "cost": "0.1134",
+              "size": "4K"
+            },
+            {
+              "cost": "0.0336",
+              "size": "default"
+            }
+          ],
+          "input": "0.0000015",
+          "input_cache_read": "0.00000015",
+          "maps_search": "14",
+          "output": "0.0000075",
+          "web_search": "14"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000015",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000075",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000015",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Gemini Nano Banana 3",
+        "owned_by": "google",
+        "type": "language",
+        "context_window": 131072,
+        "max_tokens": 65536,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "reasoning",
+          "include_reasoning"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text",
+            "image"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "minimal",
+              "medium",
+              "high"
+            ]
+          }
+        ],
+        "zdr": "some",
         "no_training": "all"
       },
       "comparison_eligible": false
@@ -48405,14 +48513,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "2f69c00a7c7ba4f30262c15f00765ee2b0a8c9af091c2bc73d3c40571acbcd86",
-  "revision": 69,
-  "changed_at": "2026-12-08T18:27:11Z",
+  "catalog_sha256": "d7fc28014f8d9dcec86d0094f9e8cdcb8c110cc610c2fe5adc7fd4f564164324",
+  "revision": 70,
+  "changed_at": "2026-12-09T20:59:36Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "e357d3b58e126c919c2c13ec07f53691c04f4e9360c86b812b6962c62a7cbff5",
+  "source_sha256": "2cf0c1ab648771a3799f8c6b46c5cb932973fff9b61f2641164beb8a2c2e29cc",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

@@ -278,17 +278,17 @@
         "state": "reported",
         "rules": [
           {
-            "amount": "0.003",
+            "amount": "0.0015",
             "sku": "LLM input tokens (cached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "0.15",
+            "amount": "0.075",
             "sku": "LLM input tokens (uncached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "0.6",
+            "amount": "0.3",
             "sku": "LLM output tokens",
             "unit": "1M tokens"
           }
@@ -297,21 +297,21 @@
       "rates": [
         {
           "dimension": "LLM input tokens (cached)",
-          "amount": "0.003",
+          "amount": "0.0015",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM input tokens (uncached)",
-          "amount": "0.15",
+          "amount": "0.075",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM output tokens",
-          "amount": "0.6",
+          "amount": "0.3",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
@@ -346,17 +346,17 @@
         "state": "reported",
         "rules": [
           {
-            "amount": "0.13",
+            "amount": "0.065",
             "sku": "LLM input tokens (cached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "0.7",
+            "amount": "0.35",
             "sku": "LLM input tokens (uncached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "2.2",
+            "amount": "1.1",
             "sku": "LLM output tokens",
             "unit": "1M tokens"
           }
@@ -365,21 +365,21 @@
       "rates": [
         {
           "dimension": "LLM input tokens (cached)",
-          "amount": "0.13",
+          "amount": "0.065",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM input tokens (uncached)",
-          "amount": "0.7",
+          "amount": "0.35",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM output tokens",
-          "amount": "2.2",
+          "amount": "1.1",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
@@ -440,6 +440,72 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-26fa5fa143d78605d5cc0414",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/kimi-k3p1-pro",
+      "kind": "model",
+      "label": "Kimi K3.1 Pro",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.125",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1.25",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "6.25",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.125",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "1.25",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "6.25",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/kimi-k3p1-pro-us-spot",
+        "service_tier": "spot"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-398f4e4e149fd359e22ccfe5",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/kimi-k3",
@@ -452,18 +518,18 @@
         "state": "reported",
         "rules": [
           {
-            "amount": "0.21",
+            "amount": "0.15",
             "sku": "LLM input tokens (cached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "10.5",
-            "sku": "LLM output tokens",
+            "amount": "1.5",
+            "sku": "LLM input tokens (uncached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "2.1",
-            "sku": "LLM input tokens (uncached)",
+            "amount": "7.5",
+            "sku": "LLM output tokens",
             "unit": "1M tokens"
           }
         ]
@@ -471,21 +537,21 @@
       "rates": [
         {
           "dimension": "LLM input tokens (cached)",
-          "amount": "0.21",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "LLM output tokens",
-          "amount": "10.5",
+          "amount": "0.15",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM input tokens (uncached)",
-          "amount": "2.1",
+          "amount": "1.5",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "7.5",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
@@ -504,6 +570,72 @@
         "use_cases": [
           "coding"
         ]
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-411a327b85c5e2fa4d4355ae",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/ember-1",
+      "kind": "model",
+      "label": "Ember-1",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.15",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1.5",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "7.5",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.15",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "1.5",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "7.5",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/ember-1-spot",
+        "service_tier": "spot"
       },
       "comparison_eligible": false
     },
@@ -1293,6 +1425,70 @@
         ],
         "context_length": 1048576,
         "usage_identifier": "accounts/fireworks/routers/spot-deepseek-v4-flash"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-75757882005c61a5def1f238",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p3",
+      "kind": "model",
+      "label": "GLM-5.3",
+      "scope": {
+        "serving_mode": "flex-spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.065",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.35",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1.1",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.065",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.35",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "1.1",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/glm-5p3-flex-spot"
       },
       "comparison_eligible": false
     },
@@ -3314,14 +3510,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "5a6da2a4772426044b8d01cc468e09e04c9230f7692237baa1437a7097f71b32",
-  "revision": 26,
-  "changed_at": "2026-11-30T19:14:07Z",
+  "catalog_sha256": "cd504c9e87abac0620a93c159cbf094927d4bd31c349bdf64eadb198d0eba624",
+  "revision": 27,
+  "changed_at": "2026-12-09T20:59:36Z",
   "source_url": "https://api.fireworks.ai/v1/serverless/models",
   "source_urls": [
     "https://api.fireworks.ai/v1/serverless/models"
   ],
-  "source_sha256": "312f05f7425bfe35b35549690aac3fe79306fc544cdeaa9196d5c606d0e5abb7",
+  "source_sha256": "fad360b342bead959c9961341cb9e740b208fd634d1d6cf5c118cf99020d94bd",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
