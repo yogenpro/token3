@@ -40864,6 +40864,76 @@
       "comparison_eligible": false
     },
     {
+      "id": "alibaba-9aab97c62bcfcaccb75f90d8",
+      "provider": "alibaba",
+      "native_id": "0ead21d2528558dde50ae20b",
+      "kind": "document_row",
+      "label": "qwen4-35b-a3b > [Context cache](/en/model-studio/context-cache) enjoys discounts",
+      "scope": {
+        "table": 58,
+        "headings": [
+          "Model invocation price",
+          "Text Generation-Qwen-Open Source Edition <span id=\"bf0cd1659fhye\" />",
+          "Qwen4 <span id=\"qwen4-open-source\" />"
+        ],
+        "tabs": [
+          "China (Beijing)"
+        ],
+        "headers": [
+          "Model ID",
+          "Mode",
+          "Number of input tokens per request",
+          "Input unit price (per million tokens)",
+          "Output unit price (per million tokens) > Chain-of-thought + response"
+        ],
+        "source_url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md"
+      },
+      "billing": {
+        "cells": [
+          "qwen4-35b-a3b > [Context cache](/en/model-studio/context-cache) enjoys discounts",
+          "Non-thinking and thinking modes",
+          "0<Token≤1M",
+          "\\$0.057",
+          "\\$0.339"
+        ],
+        "columns": [
+          "Model ID",
+          "Mode",
+          "Number of input tokens per request",
+          "Input unit price (per million tokens)",
+          "Output unit price (per million tokens) > Chain-of-thought + response"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Input unit price (per million tokens):0",
+          "amount": "0.057",
+          "currency": "USD",
+          "unit": "per million tokens",
+          "conditions": {
+            "source_expression": "\\$0.057",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Output unit price (per million tokens) > Chain-of-thought + response:0",
+          "amount": "0.339",
+          "currency": "USD",
+          "unit": "per million tokens",
+          "conditions": {
+            "source_expression": "\\$0.339",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "alibaba-9ad5f91c5b89313b88d7d3f7",
       "provider": "alibaba",
       "native_id": "3db2df35d6743da03baec4bd",
@@ -50149,76 +50219,6 @@
           "conditions": {
             "source_expression": "\\$0.000035/s",
             "unit_verified": false,
-            "active_rate_not_inferred": true
-          }
-        }
-      ],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
-      "id": "alibaba-c0c1665b7bcd623742588745",
-      "provider": "alibaba",
-      "native_id": "816db26d5992277fd4d4f459",
-      "kind": "document_row",
-      "label": "qwen4-35b-a3b > [Batch calls](/en/model-studio/batch-interfaces-compatible-with-openai) at half price > [Context cache](/en/model-studio/context-cache) enjoys discounts",
-      "scope": {
-        "table": 58,
-        "headings": [
-          "Model invocation price",
-          "Text Generation-Qwen-Open Source Edition <span id=\"bf0cd1659fhye\" />",
-          "Qwen4 <span id=\"qwen4-open-source\" />"
-        ],
-        "tabs": [
-          "China (Beijing)"
-        ],
-        "headers": [
-          "Model ID",
-          "Mode",
-          "Number of input tokens per request",
-          "Input unit price (per million tokens)",
-          "Output unit price (per million tokens) > Chain-of-thought + response"
-        ],
-        "source_url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md"
-      },
-      "billing": {
-        "cells": [
-          "qwen4-35b-a3b > [Batch calls](/en/model-studio/batch-interfaces-compatible-with-openai) at half price > [Context cache](/en/model-studio/context-cache) enjoys discounts",
-          "Non-thinking and thinking modes",
-          "0<Token≤1M",
-          "\\$0.057",
-          "\\$0.339"
-        ],
-        "columns": [
-          "Model ID",
-          "Mode",
-          "Number of input tokens per request",
-          "Input unit price (per million tokens)",
-          "Output unit price (per million tokens) > Chain-of-thought + response"
-        ],
-        "alignment_verified": true,
-        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
-      },
-      "rates": [
-        {
-          "dimension": "Input unit price (per million tokens):0",
-          "amount": "0.057",
-          "currency": "USD",
-          "unit": "per million tokens",
-          "conditions": {
-            "source_expression": "\\$0.057",
-            "unit_verified": true,
-            "active_rate_not_inferred": true
-          }
-        },
-        {
-          "dimension": "Output unit price (per million tokens) > Chain-of-thought + response:0",
-          "amount": "0.339",
-          "currency": "USD",
-          "unit": "per million tokens",
-          "conditions": {
-            "source_expression": "\\$0.339",
-            "unit_verified": true,
             "active_rate_not_inferred": true
           }
         }
@@ -71892,18 +71892,17 @@
     "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md: When only text is output, fees are charged at the text output unit price; when both text and audio are output, output fees are charged only for the audio, and the accompanying text is not charged additional output fees.",
     "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md: When resources are tight, individual wan3.0-video-prime tasks may be downgraded to wan3.0-video for inference. The system automatically identifies such tasks and bills them at the unit price of wan3.0-video. The model that actually serves the request is determined by the served\\_model field in the usage object of the API response."
   ],
-  "catalog_sha256": "5330d88c1a8ea6be282d17be32c24d23ef98a64367ca6f3ea5a167f21606c44c",
-  "revision": 35,
-  "changed_at": "2026-12-09T20:59:36Z",
+  "catalog_sha256": "65f093b290f14eda7747208e9c667a02c3539b0c6283ff372d4379c4c3a80bff",
+  "revision": 36,
+  "changed_at": "2026-12-10T22:46:01Z",
   "source_url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
   "source_urls": [
     "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md"
   ],
-  "source_sha256": "704c93222234fa9cb25e62b5ac81ffc39893a9ad749f847d5c3854d918560692",
+  "source_sha256": "92738c29041f767e4685517e069db03e9f9e7f33b6333b91682bb0962ed4880e",
   "archive_reference": {
     "state": "unavailable",
     "target_url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
-    "checked_at": "2026-12-09T20:59:36Z",
-    "reason": "TimeoutError: The read operation timed out"
+    "checked_at": "2026-12-10T22:46:01Z"
   }
 }

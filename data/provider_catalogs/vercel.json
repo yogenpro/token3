@@ -1037,6 +1037,79 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-047bb7b0f8e5c226a09675d9",
+      "provider": "vercel",
+      "native_id": "google/gemini-transcribe-1",
+      "kind": "model",
+      "label": "Gemini Transcribe 1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "audio_input_token_cost": "0.00000125",
+          "input": "0.00000125",
+          "output": "0.0000075"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.00000125",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000075",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "audio_input_token_cost",
+          "amount": "0.00000125",
+          "currency": "USD",
+          "unit": "audio input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Gemini Transcribe 1",
+        "owned_by": "google",
+        "type": "transcription",
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-055d59749f3c4fba4751b312",
       "provider": "vercel",
       "native_id": "zai/glm-4.7-flash",
@@ -12427,6 +12500,82 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-4022c46ab1f06022fc8eecff",
+      "provider": "vercel",
+      "native_id": "bfl/flux-3.1-video",
+      "kind": "model",
+      "label": "FLUX 3.1 Video",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "video_duration_pricing": [
+            {
+              "cost_per_second": "0.06",
+              "resolution": "720p"
+            },
+            {
+              "cost_per_second": "0.11",
+              "resolution": "1080p"
+            },
+            {
+              "cost_per_second": "0.14",
+              "resolution": "2k"
+            },
+            {
+              "cost_per_second": "0.205",
+              "resolution": "4k"
+            },
+            {
+              "cost_per_second": "0.065",
+              "resolution": "720p"
+            },
+            {
+              "cost_per_second": "0.115",
+              "resolution": "1080p"
+            },
+            {
+              "cost_per_second": "0.15",
+              "resolution": "2k"
+            },
+            {
+              "cost_per_second": "0.22",
+              "resolution": "4k"
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "FLUX 3.1 Video",
+        "owned_by": "bfl",
+        "type": "video",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "audio",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-40a619b654c376f5fd0040be",
       "provider": "vercel",
       "native_id": "spacexai/grok-imagine-video-1.5",
@@ -14285,6 +14434,65 @@
           ],
           "output": [
             "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-4766feff2b4d1824dcea15db",
+      "provider": "vercel",
+      "native_id": "alibaba/happywan",
+      "kind": "model",
+      "label": "HappyWan",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "video_duration_pricing": [
+            {
+              "cost_per_second": "0.05",
+              "resolution": "480p"
+            },
+            {
+              "cost_per_second": "0.1",
+              "resolution": "720p"
+            },
+            {
+              "cost_per_second": "0.2",
+              "resolution": "1080p"
+            },
+            {
+              "cost_per_second": "0.2"
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "HappyWan",
+        "owned_by": "alibaba",
+        "type": "video",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "audio",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
           ]
         },
         "zdr": "none",
@@ -37224,6 +37432,71 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-c013c70d17a6f46f0adc03f2",
+      "provider": "vercel",
+      "native_id": "google/gemini-transcribe-live-1",
+      "kind": "model",
+      "label": "Gemini Transcribe Live 1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.0000000001",
+          "transcription_duration_cost_per_second": "0.0001067"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000000001",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0.0001067",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Gemini Transcribe Live 1",
+        "owned_by": "google",
+        "type": "transcription",
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-c09444cb34e63418b7065dc4",
       "provider": "vercel",
       "native_id": "anthropic/claude-haiku-5.5-batch",
@@ -43053,6 +43326,65 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-e2bee18db4c1368d79a3d7ea",
+      "provider": "vercel",
+      "native_id": "alibaba/happywan-prime",
+      "kind": "model",
+      "label": "HappyWan Prime",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "video_duration_pricing": [
+            {
+              "cost_per_second": "0.068",
+              "resolution": "480p"
+            },
+            {
+              "cost_per_second": "0.14",
+              "resolution": "720p"
+            },
+            {
+              "cost_per_second": "0.28",
+              "resolution": "1080p"
+            },
+            {
+              "cost_per_second": "0.28"
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "HappyWan Prime",
+        "owned_by": "alibaba",
+        "type": "video",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "audio",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-e2cf49de1e2aa0e0c05d884d",
       "provider": "vercel",
       "native_id": "voyage/voyage-3.5",
@@ -48513,14 +48845,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "d7fc28014f8d9dcec86d0094f9e8cdcb8c110cc610c2fe5adc7fd4f564164324",
-  "revision": 70,
-  "changed_at": "2026-12-09T20:59:36Z",
+  "catalog_sha256": "40c78fe4578c5cc6298ca59fb1bd8ccec591a55eae5189c1d52a7ca1122b9fbd",
+  "revision": 71,
+  "changed_at": "2026-12-10T22:46:01Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "2cf0c1ab648771a3799f8c6b46c5cb932973fff9b61f2641164beb8a2c2e29cc",
+  "source_sha256": "335a1cbd08d9761e6ea6f37172a8362d20c33287322f305acfbe02ec8efa60a3",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

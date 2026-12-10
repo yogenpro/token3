@@ -278,17 +278,17 @@
         "state": "reported",
         "rules": [
           {
-            "amount": "0.0015",
+            "amount": "0.003",
             "sku": "LLM input tokens (cached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "0.075",
+            "amount": "0.15",
             "sku": "LLM input tokens (uncached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "0.3",
+            "amount": "0.6",
             "sku": "LLM output tokens",
             "unit": "1M tokens"
           }
@@ -297,21 +297,21 @@
       "rates": [
         {
           "dimension": "LLM input tokens (cached)",
-          "amount": "0.0015",
+          "amount": "0.003",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM input tokens (uncached)",
-          "amount": "0.075",
+          "amount": "0.15",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM output tokens",
-          "amount": "0.3",
+          "amount": "0.6",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
@@ -334,6 +334,71 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-20cc9654d2b459abffdefff4-1",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "kind": "model",
+      "label": "DeepSeek V4.1 Flash 1017",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0045",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.225",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.9",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0045",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.225",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.9",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-236767860be800fc3dd10a85",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/glm-5p3",
@@ -346,17 +411,17 @@
         "state": "reported",
         "rules": [
           {
-            "amount": "0.065",
+            "amount": "0.13",
             "sku": "LLM input tokens (cached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "0.35",
+            "amount": "0.7",
             "sku": "LLM input tokens (uncached)",
             "unit": "1M tokens"
           },
           {
-            "amount": "1.1",
+            "amount": "2.2",
             "sku": "LLM output tokens",
             "unit": "1M tokens"
           }
@@ -365,21 +430,21 @@
       "rates": [
         {
           "dimension": "LLM input tokens (cached)",
-          "amount": "0.065",
+          "amount": "0.13",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM input tokens (uncached)",
-          "amount": "0.35",
+          "amount": "0.7",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
         },
         {
           "dimension": "LLM output tokens",
-          "amount": "1.1",
+          "amount": "2.2",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {}
@@ -397,6 +462,70 @@
         "use_cases": [
           "coding"
         ]
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-236767860be800fc3dd10a85-1",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p3",
+      "kind": "model",
+      "label": "GLM-5.3",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.195",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1.05",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "3.3",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.195",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "1.05",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "3.3",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/glm-5p3-us-spot"
       },
       "comparison_eligible": false
     },
@@ -506,6 +635,71 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-26fa5fa143d78605d5cc0414-1",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/kimi-k3p1-pro",
+      "kind": "model",
+      "label": "Kimi K3.1 Pro",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.1",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "5",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.1",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "1",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "5",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/kimi-k3p1-pro-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-398f4e4e149fd359e22ccfe5",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/kimi-k3",
@@ -570,6 +764,71 @@
         "use_cases": [
           "coding"
         ]
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-398f4e4e149fd359e22ccfe5-1",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/kimi-k3",
+      "kind": "model",
+      "label": "Kimi K3",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.225",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "11.25",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "2.25",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.225",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "11.25",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "2.25",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/kimi-k3-us-spot"
       },
       "comparison_eligible": false
     },
@@ -706,6 +965,136 @@
         "use_cases": [
           "coding"
         ]
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-433bcba5018e46155872be4b",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "kind": "model",
+      "label": "DeepSeek V4.1 Flash 1017",
+      "scope": {
+        "serving_mode": "flex-spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0015",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.075",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.3",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0015",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.075",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.3",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-4565e77f1e0b7b176e31cd1b",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p3-flash",
+      "kind": "model",
+      "label": "GLM 5.3 Flash",
+      "scope": {
+        "serving_mode": "flex-spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0075",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.0375",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.125",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0075",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.0375",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.125",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/glm-5p3-flash-flex-spot"
       },
       "comparison_eligible": false
     },
@@ -1038,6 +1427,201 @@
         "use_cases": [
           "coding"
         ]
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-50518142097f13f851432d3e",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p3-flash",
+      "kind": "model",
+      "label": "GLM 5.3 Flash",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0225",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.1125",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.375",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0225",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.1125",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.375",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/glm-5p3-flash-us-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-50518142097f13f851432d3e-1",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p3-flash",
+      "kind": "model",
+      "label": "GLM 5.3 Flash",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.015",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.075",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.25",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.015",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.075",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.25",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/glm-5p3-flash-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-584012361d4504fca87c0b68",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/inkling-2-mini",
+      "kind": "model",
+      "label": "Inkling 2 Mini",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0075",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.075",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.25",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0075",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.075",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.25",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/inkling-2-mini-spot"
       },
       "comparison_eligible": false
     },
@@ -1554,6 +2138,70 @@
         ],
         "context_length": 1048576,
         "service_tier": "priority"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-76bddd58632a9314f6781358",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/nemotron-3-ultra-nvfp4",
+      "kind": "model",
+      "label": "NVIDIA Nemotron 3 Ultra NVFP4",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.06",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.3",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1.2",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.06",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.3",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "1.2",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 262144,
+        "usage_identifier": "accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot"
       },
       "comparison_eligible": false
     },
@@ -2706,6 +3354,71 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-d5728cec1406fc5e5cf923ca-1",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "kind": "model",
+      "label": "DeepSeek V4.1 Flash",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0045",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.225",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.9",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0045",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.225",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.9",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/deepseek-v4p1-flash-us-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-d7e8b2be87ff990339a67935",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/glm-5p3-flash",
@@ -2832,6 +3545,71 @@
         ],
         "context_length": 1048576,
         "service_tier": "priority"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-dc04476e9cbeeb507d34ae9b",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/hy4-flash",
+      "kind": "model",
+      "label": "Hy4 flash",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0015",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.035",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.1405",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0015",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.035",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.1405",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 524288,
+        "usage_identifier": "accounts/fireworks/routers/hy4-flash-spot"
       },
       "comparison_eligible": false
     },
@@ -3237,6 +4015,70 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-f00a93ba147b2782623c89ed",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+      "kind": "model",
+      "label": "Nemotron Lightning 3.5 30B A3B",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.005",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.025",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.1",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.005",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.025",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.1",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 262144,
+        "usage_identifier": "accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-f43aa17d90ed538f721f529d",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/minimax-m3",
@@ -3374,6 +4216,71 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-f7fbb3dee5b1eae51aebab0e",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/muse-spark-open",
+      "kind": "model",
+      "label": "Muse Spark Open",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.075",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.625",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "2.125",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.075",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.625",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "2.125",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/muse-spark-open-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-fbfafd057121c8c66915436e",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
@@ -3435,6 +4342,71 @@
         ],
         "context_length": 1048576,
         "service_tier": "priority"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-fec854c985b1948c3a76e983",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/qwen4-max",
+      "kind": "model",
+      "label": "Qwen4 Max",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0375",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.75",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "2.25",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0375",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.75",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "2.25",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 262144,
+        "usage_identifier": "accounts/fireworks/routers/qwen4-max-spot"
       },
       "comparison_eligible": false
     },
@@ -3510,14 +4482,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "cd504c9e87abac0620a93c159cbf094927d4bd31c349bdf64eadb198d0eba624",
-  "revision": 27,
-  "changed_at": "2026-12-09T20:59:36Z",
+  "catalog_sha256": "7e1062bd8a7212554274a48c6c7744e4a879382ef428afd7c05823a0361ee9da",
+  "revision": 28,
+  "changed_at": "2026-12-10T22:46:01Z",
   "source_url": "https://api.fireworks.ai/v1/serverless/models",
   "source_urls": [
     "https://api.fireworks.ai/v1/serverless/models"
   ],
-  "source_sha256": "fad360b342bead959c9961341cb9e740b208fd634d1d6cf5c118cf99020d94bd",
+  "source_sha256": "9bf9a270ae5a6cb42d29547fd5b3aacdd1c8804e5867c7bc9f5c836b00b807be",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
