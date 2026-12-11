@@ -595,9 +595,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000120553",
-          "input_cache_read": "0.000000009225",
-          "prompt": "0.000000032878"
+          "completion": "0.0000002025",
+          "input_cache_read": "0.00000003375",
+          "prompt": "0.0000000675"
         },
         "currency": "USD",
         "state": "reported",
@@ -607,21 +607,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000032878",
+          "amount": "0.0000000675",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000120553",
+          "amount": "0.0000002025",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000009225",
+          "amount": "0.00000003375",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -1902,9 +1902,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000004",
-          "input_cache_read": "0.00000016",
-          "prompt": "0.00000095"
+          "completion": "0.00000341",
+          "input_cache_read": "0.00000015",
+          "prompt": "0.00000065"
         },
         "currency": "USD",
         "state": "reported",
@@ -1914,21 +1914,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000095",
+          "amount": "0.00000065",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000004",
+          "amount": "0.00000341",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000016",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -4422,8 +4422,7 @@
         "rules": {
           "completion": "0.00001",
           "input_cache_read": "0.000000125",
-          "prompt": "0.00000125",
-          "web_search": "0.01"
+          "prompt": "0.00000125"
         },
         "currency": "USD",
         "state": "reported",
@@ -4451,13 +4450,6 @@
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
         }
       ],
       "metadata": {
@@ -4480,14 +4472,13 @@
         "context_length": 400000,
         "top_provider": {
           "context_length": 400000,
-          "is_moderated": true,
+          "is_moderated": false,
           "max_completion_tokens": 128000
         },
         "per_request_limits": null,
         "supported_parameters": [
           "include_reasoning",
           "max_completion_tokens",
-          "max_tokens",
           "reasoning",
           "reasoning_effort",
           "response_format",
@@ -4505,7 +4496,7 @@
           "top_k": null,
           "top_p": null
         },
-        "expiration_date": "2026-12-11",
+        "expiration_date": null,
         "knowledge_cutoff": "2024-09-30"
       },
       "comparison_eligible": false
@@ -6286,87 +6277,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-274dc8714af3d7d738148060",
-      "provider": "openrouter",
-      "native_id": "openai/o3:batch",
-      "kind": "model",
-      "label": "OpenAI: o3 (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000004",
-          "prompt": "0.000001",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000001",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000004",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: o3 (batch)",
-        "canonical_slug": "openai/o3-2025-04-16",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "image",
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 200000,
-        "top_provider": {
-          "context_length": 200000,
-          "is_moderated": true,
-          "max_completion_tokens": 100000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools"
-        ],
-        "default_parameters": {},
-        "expiration_date": "2026-12-11",
-        "knowledge_cutoff": "2024-06-30"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-27d29b3c16acff6617c7b1e4",
       "provider": "openrouter",
       "native_id": "openai/gpt-5.4-mini:batch",
@@ -6644,104 +6554,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-29b843e6ccde6aefb38a6dc9",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-5:batch",
-      "kind": "model",
-      "label": "OpenAI: GPT-5 (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000005",
-          "input_cache_read": "0.0000000625",
-          "prompt": "0.000000625",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000000625",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000005",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000000625",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-5 (batch)",
-        "canonical_slug": "openai/gpt-5-2025-08-07",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 400000,
-        "top_provider": {
-          "context_length": 400000,
-          "is_moderated": true,
-          "max_completion_tokens": 128000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools",
-          "verbosity"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "presence_penalty": null,
-          "repetition_penalty": null,
-          "temperature": null,
-          "top_k": null,
-          "top_p": null
-        },
-        "expiration_date": "2026-12-11",
-        "knowledge_cutoff": "2024-09-30"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-2b38680cc05b0fb95df375af",
       "provider": "openrouter",
       "native_id": "upstage/solar-mini-4-5",
@@ -7015,7 +6827,7 @@
       "billing": {
         "rules": {
           "completion": "0.0000000965",
-          "input_cache_read": "0.000000006989",
+          "input_cache_read": "0.0000000113993",
           "prompt": "0.0000000241"
         },
         "currency": "USD",
@@ -7040,7 +6852,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000006989",
+          "amount": "0.0000000113993",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -9626,9 +9438,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000196",
-          "input_cache_read": "0.000000059",
-          "prompt": "0.00000006"
+          "completion": "0.00000135",
+          "input_cache_read": "0.000000018",
+          "prompt": "0.00000004"
         },
         "currency": "USD",
         "state": "reported",
@@ -9638,21 +9450,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000006",
+          "amount": "0.00000004",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000196",
+          "amount": "0.00000135",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000059",
+          "amount": "0.000000018",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -9679,7 +9491,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 235929
+          "max_completion_tokens": 65536
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -11084,104 +10896,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-40d0d8f91d20884fcdb1f4f0",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-5-mini:batch",
-      "kind": "model",
-      "label": "OpenAI: GPT-5 Mini (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000001",
-          "input_cache_read": "0.0000000125",
-          "prompt": "0.000000125",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000000125",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000001",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000000125",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-5 Mini (batch)",
-        "canonical_slug": "openai/gpt-5-mini-2025-08-07",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 400000,
-        "top_provider": {
-          "context_length": 400000,
-          "is_moderated": true,
-          "max_completion_tokens": 128000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools",
-          "verbosity"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "presence_penalty": null,
-          "repetition_penalty": null,
-          "temperature": null,
-          "top_k": null,
-          "top_p": null
-        },
-        "expiration_date": "2026-12-11",
-        "knowledge_cutoff": "2024-05-31"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-41cd5ddda2989857ff16edd5",
       "provider": "openrouter",
       "native_id": "qwen/qwen3.6-35b-a3b",
@@ -11190,8 +10904,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000867",
-          "input_cache_read": "0.000000104",
+          "completion": "0.000000872",
+          "input_cache_read": "0.000000105",
           "prompt": "0.000000116"
         },
         "currency": "USD",
@@ -11209,14 +10923,14 @@
         },
         {
           "dimension": "completion",
-          "amount": "0.000000867",
+          "amount": "0.000000872",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000104",
+          "amount": "0.000000105",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -11287,9 +11001,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000002501",
-          "input_cache_read": "0.000000042",
-          "prompt": "0.000000834"
+          "completion": "0.0000012505",
+          "input_cache_read": "0.000000021",
+          "prompt": "0.000000417"
         },
         "currency": "USD",
         "state": "reported",
@@ -11299,21 +11013,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000834",
+          "amount": "0.000000417",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000002501",
+          "amount": "0.0000012505",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000042",
+          "amount": "0.000000021",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -11339,7 +11053,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 65536
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -12175,8 +11889,7 @@
       "billing": {
         "rules": {
           "completion": "0.0000011",
-          "input_cache_read": "0.00000007",
-          "prompt": "0.0000001"
+          "prompt": "0.00000009"
         },
         "currency": "USD",
         "state": "reported",
@@ -12186,7 +11899,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000001",
+          "amount": "0.00000009",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -12196,13 +11909,6 @@
           "amount": "0.0000011",
           "currency": "USD",
           "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000007",
-          "currency": "USD",
-          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -12225,7 +11931,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 235929
+          "max_completion_tokens": 16384
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -14223,9 +13929,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000005",
+          "completion": "0.000001",
           "input_cache_read": "0.00000003",
-          "prompt": "0.00000015"
+          "prompt": "0.0000003"
         },
         "currency": "USD",
         "state": "reported",
@@ -14235,14 +13941,14 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000015",
+          "amount": "0.0000003",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000005",
+          "amount": "0.000001",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
@@ -16098,7 +15804,7 @@
       "billing": {
         "rules": {
           "completion": "0.0000015",
-          "input_cache_read": "0.000000018",
+          "input_cache_read": "0.000000045",
           "prompt": "0.00000018"
         },
         "currency": "USD",
@@ -16123,7 +15829,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000018",
+          "amount": "0.000000045",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -17880,7 +17586,7 @@
         "rules": {
           "completion": "0.00000125",
           "input_cache_read": "0.00000001632",
-          "prompt": "0.000000034"
+          "prompt": "0.00000006"
         },
         "currency": "USD",
         "state": "reported",
@@ -17890,7 +17596,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000034",
+          "amount": "0.00000006",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -20052,7 +19758,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 32768
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -21088,8 +20794,8 @@
       "billing": {
         "rules": {
           "completion": "0.0000015157",
-          "input_cache_read": "0.00000022",
-          "prompt": "0.00000060347"
+          "input_cache_read": "0.00000023",
+          "prompt": "0.00000046151"
         },
         "currency": "USD",
         "state": "reported",
@@ -21099,7 +20805,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000060347",
+          "amount": "0.00000046151",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -21113,7 +20819,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000022",
+          "amount": "0.00000023",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -21145,6 +20851,7 @@
           "frequency_penalty",
           "include_reasoning",
           "logit_bias",
+          "logprobs",
           "max_completion_tokens",
           "max_tokens",
           "min_p",
@@ -21160,6 +20867,7 @@
           "tool_choice",
           "tools",
           "top_k",
+          "top_logprobs",
           "top_p"
         ],
         "default_parameters": {
@@ -21180,19 +20888,19 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000033",
-          "input_cache_read": "0.00000055",
-          "input_cache_write": "0.000006875",
+          "completion": "0.00003",
+          "input_cache_read": "0.0000005",
+          "input_cache_write": "0.00000625",
           "overrides": [
             {
-              "completion": "0.0000495",
-              "input_cache_read": "0.0000011",
-              "input_cache_write": "0.00001375",
+              "completion": "0.000045",
+              "input_cache_read": "0.000001",
+              "input_cache_write": "0.0000125",
               "min_prompt_tokens": 272000,
-              "prompt": "0.000011"
+              "prompt": "0.00001"
             }
           ],
-          "prompt": "0.0000055",
+          "prompt": "0.000005",
           "web_search": "0.01"
         },
         "currency": "USD",
@@ -21203,28 +20911,28 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000055",
+          "amount": "0.000005",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000033",
+          "amount": "0.00003",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000055",
+          "amount": "0.0000005",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_write",
-          "amount": "0.000006875",
+          "amount": "0.00000625",
           "currency": "USD",
           "unit": "cache-write token",
           "conditions": {}
@@ -21257,7 +20965,7 @@
         "context_length": 1050000,
         "top_provider": {
           "context_length": 1050000,
-          "is_moderated": false,
+          "is_moderated": true,
           "max_completion_tokens": 128000
         },
         "per_request_limits": null,
@@ -21691,8 +21399,8 @@
       "billing": {
         "rules": {
           "completion": "0.00000048",
-          "input_cache_read": "0.0000000024",
-          "prompt": "0.00000012"
+          "input_cache_read": "0.000000018",
+          "prompt": "0.00000005"
         },
         "currency": "USD",
         "state": "reported",
@@ -21702,7 +21410,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000012",
+          "amount": "0.00000005",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -21716,7 +21424,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000024",
+          "amount": "0.000000018",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -21742,7 +21450,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 393216
+          "max_completion_tokens": 943718
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -22766,7 +22474,7 @@
         "context_length": 1000000,
         "top_provider": {
           "context_length": 1000000,
-          "is_moderated": false,
+          "is_moderated": true,
           "max_completion_tokens": 128000
         },
         "per_request_limits": null,
@@ -23347,6 +23055,115 @@
         "default_parameters": {
           "top_p": 0.95
         },
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "openrouter-8b7292fa5edda03babf33623",
+      "provider": "openrouter",
+      "native_id": "openai/gpt-6.3-astra",
+      "kind": "model",
+      "label": "OpenAI: GPT-6.3 Astra",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.00004",
+          "input_cache_read": "0.0000004",
+          "input_cache_write": "0.00001",
+          "overrides": [
+            {
+              "completion": "0.00006",
+              "input_cache_read": "0.0000008",
+              "input_cache_write": "0.00002",
+              "min_prompt_tokens": 272000,
+              "prompt": "0.000016"
+            }
+          ],
+          "prompt": "0.000008",
+          "web_search": "0.01"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.000008",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.00004",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000004",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.00001",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        },
+        {
+          "dimension": "web_search",
+          "amount": "0.01",
+          "currency": "USD",
+          "unit": "search",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "OpenAI: GPT-6.3 Astra",
+        "canonical_slug": "openai/gpt-6.3-astra-20261211",
+        "hugging_face_id": null,
+        "architecture": {
+          "input_modalities": [
+            "file",
+            "image",
+            "text",
+            "audio"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "GPT"
+        },
+        "context_length": 1050000,
+        "top_provider": {
+          "context_length": 1050000,
+          "is_moderated": true,
+          "max_completion_tokens": 128000
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": null
       },
@@ -24115,95 +23932,6 @@
         },
         "expiration_date": null,
         "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-90154b70b4572303c3e16733",
-      "provider": "openrouter",
-      "native_id": "openai/o3",
-      "kind": "model",
-      "label": "OpenAI: o3",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000008",
-          "input_cache_read": "0.0000005",
-          "prompt": "0.000002",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000002",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000008",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000005",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: o3",
-        "canonical_slug": "openai/o3-2025-04-16",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "image",
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 200000,
-        "top_provider": {
-          "context_length": 200000,
-          "is_moderated": true,
-          "max_completion_tokens": 100000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools"
-        ],
-        "default_parameters": {},
-        "expiration_date": "2026-12-11",
-        "knowledge_cutoff": "2024-06-30"
       },
       "comparison_eligible": false
     },
@@ -25357,93 +25085,6 @@
         "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-967720b22d725cca2b43467c",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-5-pro",
-      "kind": "model",
-      "label": "OpenAI: GPT-5 Pro",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.00012",
-          "prompt": "0.000015",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000015",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.00012",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-5 Pro",
-        "canonical_slug": "openai/gpt-5-pro-2025-10-06",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "image",
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 400000,
-        "top_provider": {
-          "context_length": 400000,
-          "is_moderated": true,
-          "max_completion_tokens": 128000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools",
-          "verbosity"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "temperature": null,
-          "top_p": null
-        },
-        "expiration_date": "2026-12-11",
-        "knowledge_cutoff": "2024-09-30"
       },
       "comparison_eligible": false
     },
@@ -27347,6 +26988,115 @@
       "comparison_eligible": false
     },
     {
+      "id": "openrouter-a029a173104b34c58d7c02c0",
+      "provider": "openrouter",
+      "native_id": "openai/gpt-6.3-astra:batch",
+      "kind": "model",
+      "label": "OpenAI: GPT-6.3 Astra (batch)",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.00002",
+          "input_cache_read": "0.0000002",
+          "input_cache_write": "0.000005",
+          "overrides": [
+            {
+              "completion": "0.00003",
+              "input_cache_read": "0.0000004",
+              "input_cache_write": "0.00001",
+              "min_prompt_tokens": 272000,
+              "prompt": "0.000008"
+            }
+          ],
+          "prompt": "0.000004",
+          "web_search": "0.01"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.000004",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.00002",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000002",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.000005",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        },
+        {
+          "dimension": "web_search",
+          "amount": "0.01",
+          "currency": "USD",
+          "unit": "search",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "OpenAI: GPT-6.3 Astra (batch)",
+        "canonical_slug": "openai/gpt-6.3-astra-20261211",
+        "hugging_face_id": null,
+        "architecture": {
+          "input_modalities": [
+            "file",
+            "image",
+            "text",
+            "audio"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "GPT"
+        },
+        "context_length": 1050000,
+        "top_provider": {
+          "context_length": 1050000,
+          "is_moderated": true,
+          "max_completion_tokens": 128000
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "default_parameters": {},
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "openrouter-a091f5ace67c08c8bf1a265f",
       "provider": "openrouter",
       "native_id": "openai/gpt-6.1-sol-pro",
@@ -28873,104 +28623,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-a77ab81841b072f49ee5d661",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-5-nano:batch",
-      "kind": "model",
-      "label": "OpenAI: GPT-5 Nano (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.0000002",
-          "input_cache_read": "0.0000000025",
-          "prompt": "0.000000025",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000000025",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000000025",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-5 Nano (batch)",
-        "canonical_slug": "openai/gpt-5-nano-2025-08-07",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 400000,
-        "top_provider": {
-          "context_length": 400000,
-          "is_moderated": true,
-          "max_completion_tokens": 128000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools",
-          "verbosity"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "presence_penalty": null,
-          "repetition_penalty": null,
-          "temperature": null,
-          "top_k": null,
-          "top_p": null
-        },
-        "expiration_date": "2026-12-11",
-        "knowledge_cutoff": "2024-05-31"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-a89c49e00403dffc88615512",
       "provider": "openrouter",
       "native_id": "inclusionai/ling-3.0-flash-vl",
@@ -29517,91 +29169,6 @@
         "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-a9a75854a7daed6f67df5d56",
-      "provider": "openrouter",
-      "native_id": "openai/o3-pro",
-      "kind": "model",
-      "label": "OpenAI: o3 Pro",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.00008",
-          "prompt": "0.00002",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.00002",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.00008",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: o3 Pro",
-        "canonical_slug": "openai/o3-pro-2025-06-10",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "file",
-            "image"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 200000,
-        "top_provider": {
-          "context_length": 200000,
-          "is_moderated": true,
-          "max_completion_tokens": 100000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "temperature": null,
-          "top_p": null
-        },
-        "expiration_date": "2026-12-11",
-        "knowledge_cutoff": "2024-06-30"
       },
       "comparison_eligible": false
     },
@@ -30211,93 +29778,6 @@
         },
         "expiration_date": null,
         "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-ab86fd6ad4e8eccef31c22f0",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-5-pro:batch",
-      "kind": "model",
-      "label": "OpenAI: GPT-5 Pro (batch)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.00006",
-          "prompt": "0.0000075",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.0000075",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.00006",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-5 Pro (batch)",
-        "canonical_slug": "openai/gpt-5-pro-2025-10-06",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "image",
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 400000,
-        "top_provider": {
-          "context_length": 400000,
-          "is_moderated": true,
-          "max_completion_tokens": 128000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "tool_choice",
-          "tools",
-          "verbosity"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "temperature": null,
-          "top_p": null
-        },
-        "expiration_date": "2026-12-11",
-        "knowledge_cutoff": "2024-09-30"
       },
       "comparison_eligible": false
     },
@@ -32367,9 +31847,8 @@
       "billing": {
         "rules": {
           "completion": "0.0000004",
-          "input_cache_read": "0.000000005",
-          "prompt": "0.00000005",
-          "web_search": "0.01"
+          "input_cache_read": "0.00000001",
+          "prompt": "0.00000005"
         },
         "currency": "USD",
         "state": "reported",
@@ -32393,16 +31872,9 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000005",
+          "amount": "0.00000001",
           "currency": "USD",
           "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
           "conditions": {}
         }
       ],
@@ -32426,14 +31898,13 @@
         "context_length": 400000,
         "top_provider": {
           "context_length": 400000,
-          "is_moderated": true,
-          "max_completion_tokens": 128000
+          "is_moderated": false,
+          "max_completion_tokens": 360000
         },
         "per_request_limits": null,
         "supported_parameters": [
           "include_reasoning",
           "max_completion_tokens",
-          "max_tokens",
           "reasoning",
           "reasoning_effort",
           "response_format",
@@ -32451,7 +31922,7 @@
           "top_k": null,
           "top_p": null
         },
-        "expiration_date": "2026-12-11",
+        "expiration_date": null,
         "knowledge_cutoff": "2024-05-31"
       },
       "comparison_eligible": false
@@ -33214,9 +32685,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000004158",
-          "input_cache_read": "0.00000000441",
-          "prompt": "0.0000001386"
+          "completion": "0.00000164736",
+          "input_cache_read": "0.000000017472",
+          "prompt": "0.00000054912"
         },
         "currency": "USD",
         "state": "reported",
@@ -33226,21 +32697,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000001386",
+          "amount": "0.00000054912",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000004158",
+          "amount": "0.00000164736",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000000441",
+          "amount": "0.000000017472",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -34556,9 +34027,9 @@
         },
         "context_length": 1048576,
         "top_provider": {
-          "context_length": 1048576,
+          "context_length": 1000000,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 64000
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -35690,9 +35161,8 @@
       "billing": {
         "rules": {
           "completion": "0.000002",
-          "input_cache_read": "0.000000025",
-          "prompt": "0.00000025",
-          "web_search": "0.01"
+          "input_cache_read": "0.00000003",
+          "prompt": "0.00000025"
         },
         "currency": "USD",
         "state": "reported",
@@ -35716,16 +35186,9 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000025",
+          "amount": "0.00000003",
           "currency": "USD",
           "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
           "conditions": {}
         }
       ],
@@ -35749,14 +35212,13 @@
         "context_length": 400000,
         "top_provider": {
           "context_length": 400000,
-          "is_moderated": true,
-          "max_completion_tokens": 128000
+          "is_moderated": false,
+          "max_completion_tokens": 360000
         },
         "per_request_limits": null,
         "supported_parameters": [
           "include_reasoning",
           "max_completion_tokens",
-          "max_tokens",
           "reasoning",
           "reasoning_effort",
           "response_format",
@@ -35774,7 +35236,7 @@
           "top_k": null,
           "top_p": null
         },
-        "expiration_date": "2026-12-11",
+        "expiration_date": null,
         "knowledge_cutoff": "2024-05-31"
       },
       "comparison_eligible": false
@@ -36896,7 +36358,8 @@
               "prompt": "0.000016"
             }
           ],
-          "prompt": "0.000008"
+          "prompt": "0.000008",
+          "web_search": "0.01"
         },
         "currency": "USD",
         "state": "reported",
@@ -36931,6 +36394,13 @@
           "currency": "USD",
           "unit": "cache-write token",
           "conditions": {}
+        },
+        {
+          "dimension": "web_search",
+          "amount": "0.01",
+          "currency": "USD",
+          "unit": "search",
+          "conditions": {}
         }
       ],
       "metadata": {
@@ -36941,10 +36411,11 @@
           "input_modalities": [
             "file",
             "image",
-            "text"
+            "text",
+            "audio"
           ],
           "instruct_type": null,
-          "modality": "text+image+file->text",
+          "modality": "text+image+file+audio->text",
           "output_modalities": [
             "text"
           ],
@@ -36953,13 +36424,12 @@
         "context_length": 1050000,
         "top_provider": {
           "context_length": 1050000,
-          "is_moderated": false,
+          "is_moderated": true,
           "max_completion_tokens": 128000
         },
         "per_request_limits": null,
         "supported_parameters": [
           "include_reasoning",
-          "max_completion_tokens",
           "max_tokens",
           "reasoning",
           "reasoning_effort",
@@ -38293,7 +37763,7 @@
         "top_provider": {
           "context_length": null,
           "is_moderated": false,
-          "max_completion_tokens": null
+          "max_completion_tokens": 128000
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -38301,9 +37771,10 @@
           "include_reasoning",
           "logit_bias",
           "logprobs",
+          "max_completion_tokens",
           "max_tokens",
           "min_p",
-          "prediction",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "reasoning_effort",
@@ -38311,15 +37782,15 @@
           "response_format",
           "seed",
           "stop",
+          "strict_tool_schemas",
           "structured_outputs",
           "temperature",
           "tool_choice",
           "tools",
-          "top_a",
           "top_k",
           "top_logprobs",
           "top_p",
-          "web_search_options"
+          "verbosity"
         ],
         "default_parameters": {},
         "expiration_date": null,
@@ -39965,9 +39436,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000159",
-          "input_cache_read": "0.000000011691",
-          "prompt": "0.0000000433"
+          "completion": "0.000000117",
+          "input_cache_read": "0.00000000864",
+          "prompt": "0.000000032"
         },
         "currency": "USD",
         "state": "reported",
@@ -39977,21 +39448,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000000433",
+          "amount": "0.000000032",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000159",
+          "amount": "0.000000117",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000011691",
+          "amount": "0.00000000864",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -40271,7 +39742,7 @@
           ],
           "tokenizer": "Other"
         },
-        "context_length": 1048576,
+        "context_length": 262144,
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
@@ -40282,7 +39753,6 @@
           "frequency_penalty",
           "include_reasoning",
           "logit_bias",
-          "logprobs",
           "max_tokens",
           "min_p",
           "presence_penalty",
@@ -40296,7 +39766,6 @@
           "tool_choice",
           "tools",
           "top_k",
-          "top_logprobs",
           "top_p"
         ],
         "default_parameters": {},
@@ -40683,9 +40152,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000002",
-          "input_cache_read": "0.000000001",
-          "prompt": "0.00000002"
+          "completion": "0.00000026",
+          "input_cache_read": "0.0000000013",
+          "prompt": "0.000000026"
         },
         "currency": "USD",
         "state": "reported",
@@ -40695,21 +40164,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000002",
+          "amount": "0.000000026",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000002",
+          "amount": "0.00000026",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000001",
+          "amount": "0.0000000013",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -40764,111 +40233,6 @@
           "top_p"
         ],
         "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-e9509d280d6c26191ec960ae",
-      "provider": "openrouter",
-      "native_id": "tencent/hy3",
-      "kind": "model",
-      "label": "Tencent: Hy3",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.00000033",
-          "input_cache_read": "0.000000020625",
-          "overrides": [
-            {
-              "completion": "0.000000528",
-              "input_cache_read": "0.000000033",
-              "prompt": "0.000000132",
-              "utc_end": 1600,
-              "utc_start": 0
-            },
-            {
-              "completion": "0.00000033",
-              "input_cache_read": "0.000000020625",
-              "prompt": "0.0000000825",
-              "utc_end": 0,
-              "utc_start": 1600
-            }
-          ],
-          "prompt": "0.0000000825"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.0000000825",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.00000033",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000000020625",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Tencent: Hy3",
-        "canonical_slug": "tencent/hy3-20260706",
-        "hugging_face_id": "tencent/Hy3",
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 262144,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 128000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_completion_tokens",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "response_format",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "presence_penalty": null,
-          "repetition_penalty": null,
-          "temperature": 0.9,
-          "top_k": null,
-          "top_p": 1
-        },
         "expiration_date": null,
         "knowledge_cutoff": null
       },
@@ -41768,7 +41132,7 @@
       "billing": {
         "rules": {
           "completion": "0.00000295",
-          "input_cache_read": "0.000000141",
+          "input_cache_read": "0.00000017014",
           "prompt": "0.00000094"
         },
         "currency": "USD",
@@ -41793,7 +41157,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000141",
+          "amount": "0.00000017014",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -42815,9 +42179,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000001",
-          "input_cache_read": "0.000000005",
-          "prompt": "0.000000025"
+          "completion": "0.00000016",
+          "input_cache_read": "0.00000001",
+          "prompt": "0.00000005"
         },
         "currency": "USD",
         "state": "reported",
@@ -42827,21 +42191,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000025",
+          "amount": "0.00000005",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000001",
+          "amount": "0.00000016",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000005",
+          "amount": "0.00000001",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -42864,9 +42228,9 @@
         },
         "context_length": 1048576,
         "top_provider": {
-          "context_length": 262144,
+          "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 235929
+          "max_completion_tokens": 943718
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -43339,105 +42703,7 @@
           "top_p"
         ],
         "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-f585d56bd1a66af9a5d2e6f9",
-      "provider": "openrouter",
-      "native_id": "openai/gpt-5-image",
-      "kind": "model",
-      "label": "OpenAI: GPT-5 Image",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.00001",
-          "image_output": "0.00004",
-          "input_cache_read": "0.00000125",
-          "prompt": "0.00001",
-          "web_search": "0.01"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.00001",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.00001",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000125",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "web_search",
-          "amount": "0.01",
-          "currency": "USD",
-          "unit": "search",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "OpenAI: GPT-5 Image",
-        "canonical_slug": "openai/gpt-5-image",
-        "hugging_face_id": "",
-        "architecture": {
-          "input_modalities": [
-            "image",
-            "text",
-            "file"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file->text+image",
-          "output_modalities": [
-            "image",
-            "text"
-          ],
-          "tokenizer": "GPT"
-        },
-        "context_length": 400000,
-        "top_provider": {
-          "context_length": 400000,
-          "is_moderated": true,
-          "max_completion_tokens": 128000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "logprobs",
-          "max_tokens",
-          "reasoning",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "temperature",
-          "top_logprobs",
-          "top_p",
-          "verbosity"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "temperature": null,
-          "top_p": null
-        },
-        "expiration_date": "2026-12-11",
+        "expiration_date": "2027-01-10",
         "knowledge_cutoff": null
       },
       "comparison_eligible": false
@@ -44835,14 +44101,14 @@
   "billing_notes": [
     "Public advertised model catalog; prices can be route-dependent. Dynamic -1 prices are unknown, not free. Per-provider endpoint listings and credit-purchase fees are outside this source."
   ],
-  "catalog_sha256": "a936b2bbf8be61178d1022d4daaaac2d13ea879fc396aa9ce74f5ffe9ea76607",
-  "revision": 88,
-  "changed_at": "2026-12-10T22:46:01Z",
+  "catalog_sha256": "d19ce2fd3721859a35d5b63c01e015ff5e293f6e858e46bad12d4c17546e3370",
+  "revision": 89,
+  "changed_at": "2026-12-11T23:31:19Z",
   "source_url": "https://openrouter.ai/api/v1/models",
   "source_urls": [
     "https://openrouter.ai/api/v1/models"
   ],
-  "source_sha256": "295cad043a262be336b227bcb5e1f4c37c8b0d5e6cb6864437679e6121aa86c5",
+  "source_sha256": "38882304c7619a6cdaa3b89317fdebceec63d56dbb972e8f67d06f36878be60f",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

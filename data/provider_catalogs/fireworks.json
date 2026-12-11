@@ -581,6 +581,71 @@
         "state": "reported",
         "rules": [
           {
+            "amount": "0.1",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "5",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.1",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "1",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "5",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/kimi-k3p1-pro-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-26fa5fa143d78605d5cc0414-1",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/kimi-k3p1-pro",
+      "kind": "model",
+      "label": "Kimi K3.1 Pro",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
             "amount": "0.125",
             "sku": "LLM input tokens (cached)",
             "unit": "1M tokens"
@@ -631,71 +696,6 @@
         "context_length": 1048576,
         "usage_identifier": "accounts/fireworks/routers/kimi-k3p1-pro-us-spot",
         "service_tier": "spot"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "fireworks-26fa5fa143d78605d5cc0414-1",
-      "provider": "fireworks",
-      "native_id": "accounts/fireworks/models/kimi-k3p1-pro",
-      "kind": "model",
-      "label": "Kimi K3.1 Pro",
-      "scope": {
-        "serving_mode": "spot"
-      },
-      "billing": {
-        "state": "reported",
-        "rules": [
-          {
-            "amount": "0.1",
-            "sku": "LLM input tokens (cached)",
-            "unit": "1M tokens"
-          },
-          {
-            "amount": "1",
-            "sku": "LLM input tokens (uncached)",
-            "unit": "1M tokens"
-          },
-          {
-            "amount": "5",
-            "sku": "LLM output tokens",
-            "unit": "1M tokens"
-          }
-        ]
-      },
-      "rates": [
-        {
-          "dimension": "LLM input tokens (cached)",
-          "amount": "0.1",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "LLM input tokens (uncached)",
-          "amount": "1",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "LLM output tokens",
-          "amount": "5",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_length": 1048576,
-        "usage_identifier": "accounts/fireworks/routers/kimi-k3p1-pro-spot"
       },
       "comparison_eligible": false
     },
@@ -1443,71 +1443,6 @@
         "state": "reported",
         "rules": [
           {
-            "amount": "0.0225",
-            "sku": "LLM input tokens (cached)",
-            "unit": "1M tokens"
-          },
-          {
-            "amount": "0.1125",
-            "sku": "LLM input tokens (uncached)",
-            "unit": "1M tokens"
-          },
-          {
-            "amount": "0.375",
-            "sku": "LLM output tokens",
-            "unit": "1M tokens"
-          }
-        ]
-      },
-      "rates": [
-        {
-          "dimension": "LLM input tokens (cached)",
-          "amount": "0.0225",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "LLM input tokens (uncached)",
-          "amount": "0.1125",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {}
-        },
-        {
-          "dimension": "LLM output tokens",
-          "amount": "0.375",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_length": 1048576,
-        "usage_identifier": "accounts/fireworks/routers/glm-5p3-flash-us-spot"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "fireworks-50518142097f13f851432d3e-1",
-      "provider": "fireworks",
-      "native_id": "accounts/fireworks/models/glm-5p3-flash",
-      "kind": "model",
-      "label": "GLM 5.3 Flash",
-      "scope": {
-        "serving_mode": "spot"
-      },
-      "billing": {
-        "state": "reported",
-        "rules": [
-          {
             "amount": "0.015",
             "sku": "LLM input tokens (cached)",
             "unit": "1M tokens"
@@ -1557,6 +1492,71 @@
         ],
         "context_length": 1048576,
         "usage_identifier": "accounts/fireworks/routers/glm-5p3-flash-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-50518142097f13f851432d3e-1",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p3-flash",
+      "kind": "model",
+      "label": "GLM 5.3 Flash",
+      "scope": {
+        "serving_mode": "spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.0225",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.1125",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.375",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.0225",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.1125",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.375",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/glm-5p3-flash-us-spot"
       },
       "comparison_eligible": false
     },
@@ -2504,7 +2504,10 @@
           "text"
         ],
         "context_length": 1048576,
-        "usage_identifier": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast"
+        "usage_identifier": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+        "use_cases": [
+          "coding"
+        ]
       },
       "comparison_eligible": false
     },
@@ -4482,14 +4485,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "7e1062bd8a7212554274a48c6c7744e4a879382ef428afd7c05823a0361ee9da",
-  "revision": 28,
-  "changed_at": "2026-12-10T22:46:01Z",
+  "catalog_sha256": "c869b4dd2cf78dc9f65e0b1f6b4c927dc9bc2ee0589c7bdb452d975bb65b5837",
+  "revision": 29,
+  "changed_at": "2026-12-11T23:31:19Z",
   "source_url": "https://api.fireworks.ai/v1/serverless/models",
   "source_urls": [
     "https://api.fireworks.ai/v1/serverless/models"
   ],
-  "source_sha256": "9bf9a270ae5a6cb42d29547fd5b3aacdd1c8804e5867c7bc9f5c836b00b807be",
+  "source_sha256": "875ee80e7f429bc5bedc92a992c469cf5c8129af981121609757c026c0d9f37d",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
