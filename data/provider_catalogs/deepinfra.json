@@ -4326,7 +4326,7 @@
       "metadata": {
         "type": "text-generation",
         "max_tokens": 1048576,
-        "quantization": null
+        "quantization": "fp4"
       },
       "comparison_eligible": false
     },
@@ -15121,6 +15121,60 @@
       "comparison_eligible": false
     },
     {
+      "id": "deepinfra-ba94516dccf7df8960efca53",
+      "provider": "deepinfra",
+      "native_id": "nace-ai/drex-max-v2",
+      "kind": "model",
+      "label": "nace-ai/drex-max-v2",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": "$0.06 / 1M tokens",
+          "full": null,
+          "table": null,
+          "type": "tokens",
+          "cents_per_input_token": 6e-06,
+          "cents_per_output_token": 0.0,
+          "rate_per_input_token_cached": 1.0,
+          "rate_per_input_token_cache_write": null,
+          "rate_per_service_tier_priority": null,
+          "rate_per_service_tier_flex": null,
+          "service_tier_flex_prices": null,
+          "rate_per_explicit_cache_write_token": null,
+          "explicit_cache_granularity_tokens": null
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_input_token",
+          "amount": "0.00000006",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        },
+        {
+          "dimension": "cents_per_output_token",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "decision",
+        "max_tokens": 262144,
+        "quantization": "fp4"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "deepinfra-bb6621441cc80c0e9b896a6e",
       "provider": "deepinfra",
       "native_id": "mistralai/Devstral-Small-2505",
@@ -20173,14 +20227,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "46c58e5e638f32ef0ad73b5a5e03125bfb37fc1e7443769f4711acc8cf80bbe8",
-  "revision": 48,
-  "changed_at": "2026-12-11T23:31:19Z",
+  "catalog_sha256": "ef11c5151cbc89f548b1cb61e3695c8331093255125314abc361ed06e0c928cc",
+  "revision": 49,
+  "changed_at": "2026-12-12T22:12:00Z",
   "source_url": "https://api.deepinfra.com/models/list",
   "source_urls": [
     "https://api.deepinfra.com/models/list"
   ],
-  "source_sha256": "55a74111b25919991ee3a58e1d1776b66dca76887dd99d49e26f433c6c02ea16",
+  "source_sha256": "d34490b5763b839a0deb4015a2e024db571e4748d028dae6720020c761da4b40",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
