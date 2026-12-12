@@ -315,8 +315,10 @@ class RecoveryWorkflowTests(unittest.TestCase):
         self.assertIn("vars.ENABLE_SELF_HEALING == 'true'", workflow['jobs']['prepare']['if'])
         self.assertIn("event == 'schedule'", workflow['jobs']['prepare']['if'])
         self.assertIn('!cancelled()', workflow['jobs']['finalize']['if'])
+        for job in ('prepare', 'publish', 'finalize'):
+            self.assertNotIn('id-token', workflow['jobs'][job]['permissions'])
         for job in ('repair', 'review'):
-            self.assertTrue(all(v == 'read' for v in workflow['jobs'][job]['permissions'].values()))
+            self.assertEqual(workflow['jobs'][job]['permissions'], {'contents': 'read', 'actions': 'read', 'id-token': 'write'})
             steps = workflow['jobs'][job]['steps']
             engine = next(s for s in steps if s.get('with', {}).get('repository') == 'yogenpro/self-heal')
             self.assertRegex(engine['with']['ref'], r'^[a-f0-9]{40}$')
@@ -325,6 +327,8 @@ class RecoveryWorkflowTests(unittest.TestCase):
             self.assertIn('chmod -R a-w .', step_dump)
             self.assertIn('rm -f /etc/sudoers.d/*', step_dump)
             self.assertIn('rm -rf .git', step_dump)
+            self.assertIn('python3 -m healer fetch-ssm', step_dump)
+            self.assertIn('--clear-aws-env', step_dump)
             self.assertIn('python3 -m healer run-backend', step_dump)
             self.assertNotIn('GH_TOKEN', step_dump)
         self.assertIn('--avoid-provider-from', json.dumps(workflow['jobs']['review']['steps']))
