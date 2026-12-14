@@ -265,6 +265,98 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-022d6cbba56809ce78adf61e",
+      "provider": "vercel",
+      "native_id": "deepseek/deepseek-v4.1-flash-1214",
+      "kind": "model",
+      "label": "DeepSeek V4.1 Flash 1214",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.0000001",
+          "input_cache_read": "0.000000002",
+          "output": "0.0000004",
+          "varies_by_provider": true
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000001",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000004",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000002",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "DeepSeek V4.1 Flash 1214",
+        "owned_by": "deepseek",
+        "type": "language",
+        "context_window": 1048576,
+        "max_tokens": 1048576,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": [
+              "none",
+              "low",
+              "high",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "some",
+        "no_training": "some"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-028d7efe329cb7147cd4e52c",
       "provider": "vercel",
       "native_id": "recraft/recraft-v3",
@@ -2625,8 +2717,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0",
-          "output": "0"
+          "input": "0.0000001",
+          "input_cache_read": "0.00000001",
+          "output": "0.0000005"
         },
         "currency": "USD",
         "state": "reported",
@@ -2636,16 +2729,23 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0",
+          "amount": "0.0000001",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0",
+          "amount": "0.0000005",
           "currency": "USD",
           "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000001",
+          "currency": "USD",
+          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -14486,6 +14586,55 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-492dec6f7ec9bbd26399d6b1",
+      "provider": "vercel",
+      "native_id": "klingai/kling-4.0-flash",
+      "kind": "model",
+      "label": "Kling 4.0 Flash",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "video_duration_pricing": [
+            {
+              "cost_per_second": "0.094",
+              "resolution": "720p"
+            },
+            {
+              "cost_per_second": "0.063",
+              "resolution": "720p"
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Kling 4.0 Flash",
+        "owned_by": "klingai",
+        "type": "video",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-494636a4e6fc9b6f23e350f3",
       "provider": "vercel",
       "native_id": "openai/gpt-oss-20b",
@@ -23961,6 +24110,61 @@
           }
         ],
         "zdr": "some",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-7a41b11d77e8a5b413427bc3",
+      "provider": "vercel",
+      "native_id": "klingai/kling-image-4.0",
+      "kind": "model",
+      "label": "Kling Image 4.0",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "image": "0.063",
+          "image_dimension_quality_pricing": [
+            {
+              "cost": "0.063",
+              "size": "2k"
+            },
+            {
+              "cost": "0.094",
+              "size": "4k"
+            },
+            {
+              "cost": "0.157",
+              "size": "8k"
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Kling Image 4.0",
+        "owned_by": "klingai",
+        "type": "image",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "pdf"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "zdr": "none",
         "no_training": "all"
       },
       "comparison_eligible": false
@@ -45543,6 +45747,71 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-eec5ae0a5aa00abf7b7564f3",
+      "provider": "vercel",
+      "native_id": "klingai/kling-4.0",
+      "kind": "model",
+      "label": "Kling 4.0",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "video_duration_pricing": [
+            {
+              "cost_per_second": "0.157",
+              "resolution": "720p"
+            },
+            {
+              "cost_per_second": "0.235",
+              "resolution": "1080p"
+            },
+            {
+              "cost_per_second": "0.549",
+              "resolution": "4k"
+            },
+            {
+              "cost_per_second": "0.094",
+              "resolution": "720p"
+            },
+            {
+              "cost_per_second": "0.141",
+              "resolution": "1080p"
+            },
+            {
+              "cost_per_second": "0.329",
+              "resolution": "4k"
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Kling 4.0",
+        "owned_by": "klingai",
+        "type": "video",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-efaea6c91a5fd3d225456f02",
       "provider": "vercel",
       "native_id": "google/gemini-4-neon-fast",
@@ -48863,14 +49132,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "53458a7bf23b9a434f46b5b6e91ac041e7ac2937c5f2b4efe28a57b5b654bf9e",
-  "revision": 74,
-  "changed_at": "2026-12-13T21:37:27Z",
+  "catalog_sha256": "eebedf16fabd2a7d991e8da172d5993dc4653ef24d2623e6945a0d40da92551c",
+  "revision": 75,
+  "changed_at": "2026-12-14T18:36:56Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "746bb03b6b9292bb6e4324c516fb77c3e63b5a14c78adaf588086b144b587783",
+  "source_sha256": "4f2a0ed14d7dc7fbe8422eb38cde548c9484da9c62df5b1970e7009b4abfda48",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
