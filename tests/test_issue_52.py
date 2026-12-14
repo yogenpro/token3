@@ -4,7 +4,9 @@ import hashlib
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from providers.comparison_expansion import DEEPSEEK_VERSIONS
 from providers.deepseek_pricing import parse_models
 from providers.expanded import INVENTORY_PROVIDERS
 from providers.reviewed_inventory import reviewed_quotes
@@ -16,6 +18,10 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 class DeepSeekIssue52Tests(unittest.TestCase):
     def setUp(self):
+        # Replay the November 20 capture under its reviewed Flash served version.
+        deepseek = patch.dict(DEEPSEEK_VERSIONS, {"deepseek-flash": "DeepSeek-V4.1-Flash-1017"})
+        deepseek.start()
+        self.addCleanup(deepseek.stop)
         _, self.aliases = catalog()
         self.collector = INVENTORY_PROVIDERS["deepseek"]
         self.source_excerpt = (FIXTURES / "issue-52/deepseek.html").read_bytes()

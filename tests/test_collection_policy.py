@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from providers import together
+from providers.comparison_expansion import DEEPSEEK_VERSIONS
 from providers.deepseek_pricing import parse_models
 from providers.expanded import INVENTORY_PROVIDERS
 from scripts.collect import run
@@ -70,7 +71,9 @@ class DeepSeekCompletenessTests(unittest.TestCase):
     def test_failed_partial_snapshot_retains_last_good_native_catalog_and_history(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
-            with patch('providers.expanded.fetch_text', return_value=BODY):
+            # Replay the historical October capture under its reviewed Flash served version.
+            with patch.dict(DEEPSEEK_VERSIONS, {'deepseek-flash': 'DeepSeek-V4.1-Flash-1017'}), \
+                    patch('providers.expanded.fetch_text', return_value=BODY):
                 self.assertEqual(run(path, ['deepseek'], strict=True), 0)
             before = {name: (path / name).read_bytes() for name in ['provider_catalogs/deepseek.json', 'inventory_history.jsonl']}
             with patch('providers.expanded.fetch_text', return_value=BODY[BODY.index('<h2>Search'):]):

@@ -18,6 +18,7 @@ PROVIDERS = frozenset(("openrouter", "alibaba", "huggingface", "snowflake", "clo
 NOTES = "Selected text-token list rates. Tools, storage, cache writes, subscriptions, account fees, tax and negotiated discounts are excluded from workload estimates. "
 OVHCLOUD_EUR_CARDS = 'https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/catalog/'
 OVHCLOUD_LEGACY_CARDS = 'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/'
+DEEPSEEK_VERSIONS = {"deepseek-flash": "DeepSeek-V4.1-Flash-1214", "deepseek-v4-pro": "DeepSeek-V4-Pro-0813"}
 MINIMAX_LEGACY_PANEL = re.compile(r"^> \[accordion\] Legacy Models\n(?:>[^\n]*(?:\n|$))*", re.M)
 
 
@@ -213,13 +214,12 @@ def document_quotes(provider, payload, aliases, source):
         if len(records) != 4 or {(r['service_tier'],r['min_input_tokens']) for r in records} != {(t,b) for t in ('standard','priority') for b in (0,512001)}:
             raise ValueError("Incomplete MiniMax tier/prompt schedule")
     elif provider == "deepseek":
-        versions = {"deepseek-flash": "DeepSeek-V4.1-Flash-1017", "deepseek-v4-pro": "DeepSeek-V4-Pro-0813"}
         expected_schedule = "Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays. All other hours are off-peak, including weekends and Chinese public holidays in full."
         for row in parse_models(body):
             mid = row['native_id']
             if mid not in aliases:
                 continue
-            if row['version'] != versions[mid] or row['schedule'] != expected_schedule:
+            if row['version'] != DEEPSEEK_VERSIONS[mid] or row['schedule'] != expected_schedule:
                 raise ValueError("DeepSeek served version or billing schedule requires new review")
             for period in ('PEAK','OFF-PEAK'):
                 rates = {r['dimension']:r['amount'] for r in row['rates'] if r['conditions']['time_of_use']==period}
