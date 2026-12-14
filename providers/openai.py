@@ -1,6 +1,7 @@
 import re
 
 from .common import fetch_text, money, observation, parse_or_archive, provider_aliases, snapshot
+from .policy import excluded_model_ids
 from .public_pricing import metadata, require_models, section
 
 SOURCE = "https://developers.openai.com/api/docs/pricing"
@@ -58,6 +59,8 @@ def _tracked_rows(standard, aliases):
 
 def parse(body, aliases):
     aliases = provider_aliases(aliases, "openai")
+    excluded = excluded_model_ids("openai")
+    aliases = {mid: canonical for mid, canonical in aliases.items() if mid not in excluded}
     records = []
     standard = section(body, "Standard pricing data", 3)
     # A denominator in Batch or another later section cannot establish Standard's.

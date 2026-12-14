@@ -68,11 +68,14 @@ permission only to those named sources; another matching native ID is not a quot
   estimates. An advertised Perplexity-hosted prefix identifies the serving source.
 - **Upstage:** two exact dated Solar 4 releases. The compatibility notice, exact
   version headings, model-document list prices and API pricing page's explicit
-  USD setting support the existing offer identities. The November 24 quarantine
+  USD setting support the existing offer identities. The collector also requires
+  the version-history witness for the pinned Mini 4 after the mutable aliases
+  moved to Mini 4.5. The November 24 quarantine
   excludes both offers from workload estimates pending promotion review.
   Promotional schedules, Contributor pricing, older ended service, prepaid
   bonuses, taxes and Studio plans remain separate. See the
-  [November 24 investigation](pricing-sources.md#november-24-collection-investigation-issue-59).
+  [November 24 investigation](pricing-sources.md#november-24-collection-investigation-issue-59)
+  and the [December 4 investigation](pricing-sources.md#december-4-collection-investigation-issue-74).
 
 Weight access was not independently reviewed for these 66 identities. Their
 `open_weight: null` values display **Weights unverified** in Compare and Models.

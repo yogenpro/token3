@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 from .common import Collection, fetch_text, provider_aliases, safe_error
 from .coverage_quotes import (
-    REVIEWED_PROVIDERS, UPSTAGE_COMPATIBILITY, UPSTAGE_COMPATIBILITY_REVISED_LINE,
+    REVIEWED_PROVIDERS, UPSTAGE_COMPATIBILITY, UPSTAGE_MINI_HISTORY_WITNESSES,
     UPSTAGE_MINI_ID, UPSTAGE_VERSION_HISTORY, document, reviewed_quotes,
 )
 from .pricing_api import encode_payload
@@ -51,9 +51,9 @@ class PublicSource:
                 if self.provider == "upstage":
                     as_of = datetime.now(timezone(timedelta(hours=9))).date()
                     scoped = provider_aliases(aliases or {}, self.provider)
-                    witness = document(payload, UPSTAGE_COMPATIBILITY)
+                    witness = document(payload, UPSTAGE_COMPATIBILITY).splitlines()
                     if (UPSTAGE_MINI_ID in scoped and UPSTAGE_MINI_ID not in excluded_model_ids(self.provider)
-                            and UPSTAGE_COMPATIBILITY_REVISED_LINE in witness.splitlines()):
+                            and any(line in UPSTAGE_MINI_HISTORY_WITNESSES for line in witness)):
                         history = fetch_text(UPSTAGE_VERSION_HISTORY)
                         # This is a lifecycle witness for one exact ID. Keep its bytes
                         # in the diagnostic capture outside the current pricing tables.

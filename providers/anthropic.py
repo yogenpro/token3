@@ -7,14 +7,20 @@ FETCH_URL = SOURCE + ".md"
 HEADER = ["model", "base input tokens", "5m cache writes", "1h cache writes", "cache hits and refreshes", "output tokens"]
 ADDITIONAL_LABELS = ("Claude Sonnet 4.5", "Claude Opus 4.5", "Claude Opus 4.7", "Claude Opus 4.8", "Claude Sonnet 5", "Claude Opus 5")
 ADDITIONAL_NAMES = {label: label for label in ADDITIONAL_LABELS}
-ADDITIONAL_NAMES["Claude Mythos 5 ([limited availability](https://support.claude.com/en/articles/14604842))"] = "Claude Mythos 5"
+MYTHOS_LINKS = (
+    "https://support.claude.com/en/articles/14604842",
+    "https://support.claude.com/articles/14604842",
+)
+for _link in MYTHOS_LINKS:
+    ADDITIONAL_NAMES[f"Claude Mythos 5 ([limited availability]({_link}))"] = "Claude Mythos 5"
+MYTHOS_5_1_LABELS = frozenset(f"Claude Mythos 5.1 ([limited availability]({link}))" for link in MYTHOS_LINKS)
 
 
 def parse(body, aliases):
     aliases = provider_aliases(aliases, "anthropic")
     excluded = excluded_model_ids("anthropic")
     aliases = {mid: canonical for mid, canonical in aliases.items() if mid not in excluded}
-    records = []
+    records, seen = [], set()
     for header, cells in markdown_tables(body):
         if [c.lower() for c in header] != HEADER:
             continue
@@ -24,7 +30,7 @@ def parse(body, aliases):
             model, maximum = "claude-haiku-5-5", 100000
         elif label == "Claude Haiku 5.5 (for prompts over 100,000 tokens)":
             model, minimum = "claude-haiku-5-5", 100001
-        elif label == "Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842))":
+        elif label in MYTHOS_5_1_LABELS:
             model = "claude-mythos-5-1"
         else:
             model = {**CLAUDE_NAMES, **ADDITIONAL_NAMES}.get(label)
@@ -32,6 +38,10 @@ def parse(body, aliases):
                 raise ValueError("Haiku 5.5 prompt-band conditions are missing")
         if model is None or model not in aliases:
             continue
+        key = (model, minimum, maximum)
+        if key in seen:
+            raise ValueError("Duplicate Anthropic model pricing row: {}".format(model))
+        seen.add(key)
         rates = [mtok(c) for c in cells[1:]]
         notes = "First-party global pricing. Cache-write quote uses a 5-minute TTL; the separately priced 1-hour TTL is not shown. Cache writes and server-side tool fees are excluded from estimates."
         if model == "claude-haiku-5-5":
