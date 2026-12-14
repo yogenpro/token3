@@ -247,6 +247,79 @@ The operator chose to keep this exact binding required. That response retains
 last-good reviewed prices and fails strict collection, with separately
 validated native evidence where available.
 
+### December 4 collection investigation (issue #74)
+
+The former MiniMax pay-as-you-go URL redirects to the [international pricing
+overview](https://platform.minimax.io/docs/pricing/overview.md#models/text).
+MiniMax placed the M3 Standard and Priority tables inside its Legacy Models
+accordion. The collector reads both nested tabs, preserving all four reviewed
+USD-per-million-token quotes, their full-prompt bands, and their published 50%
+discount. The native inventory retains the legacy tier labels and captures the
+separately listed MiniMax M4 and M3.1 Flash rates as evidence.
+
+The [Upstage chat guide](https://console.upstage.ai/docs/capabilities/generate/chat)
+now confirms the legacy Solar Pro 4 IDs separately. The [Solar Mini 4 model
+page](https://console.upstage.ai/docs/models/solar-mini-4) lists the dated
+`solar-mini-4-260922` heading without the redirected alias, and the [version
+history](https://console.upstage.ai/docs/models/history#solar-mini-4-260922)
+confirms the exact legacy `solar-mini4-260922` binding and its December 30 KST
+sunset. The collector requires both documents for that snapshot and retains
+the existing list rates and workload quarantine for both Upstage offers.
+
+### December 14 collection investigation (issues #72 through #92)
+
+Daily collection runs from December 2 through December 13 (including
+[run 49167015391, attempt 1](https://github.com/yogenpro/token3/actions/runs/49167015391/attempts/1))
+retained all last-good reviewed observations across six failing providers. The
+earlier Nebius error ([issue #72](https://github.com/yogenpro/token3/issues/72))
+resolved on its own; `deepseek-ai/DeepSeek-V4-Pro-0813` remains required and
+live strict dry-run passes all five Nebius quotes.
+
+- **OpenAI API (operator policy approval):** OpenAI's
+  [official deprecations guide](https://developers.openai.com/api/docs/deprecations.md)
+  and individual model pages (`Status: Shut down`) confirm that six tracked
+  models—`gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` and
+  `o3-pro`—were shut down on **December 11, 2026** and removed from
+  [OpenAI pricing](https://developers.openai.com/api/docs/pricing.md). On
+  December 14, the operator approved excluding those exact six direct OpenAI
+  bindings in `config/provider_policies.json`. Original identities, quotes,
+  history, native evidence and availability flags remain retained, and
+  reappearance requires separate source review. All 21 remaining tracked OpenAI
+  models (33 offerings) remain required with unchanged rates.
+- **Alibaba Cloud Model Studio (layout/wording repair):** The
+  [official pricing Markdown](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md)
+  updated English wording (`In billing ranges, K indicates 1,000 and M indicates
+  1,000,000.`, `Number of input tokens per request`, `The current capabilities
+  are equivalent to`, `enjoys discounts`, `Original $... (limited-time 20%
+  discount)`, `No tiered pricing`, and `Mode` on the shared Flash table) and
+  added separate `Global` service deployment-scope rows (routing across all
+  globally available nodes including the Chinese mainland, per
+  [Singapore regional access](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/singapore-regional-access-information.md))
+  under the Singapore tab for `qwen3.7-plus` and `qwen3.8-flash`. Reviewed
+  quotes stay strictly pinned to `Singapore / International` (excluding Chinese
+  mainland) with all 17 amounts, bands and served versions unchanged; `Global`
+  rows remain native-only evidence and cannot substitute for missing
+  `International` rows.
+- **Anthropic API (layout/link repair):** The
+  [official pricing Markdown](https://platform.claude.com/docs/en/about-claude/pricing.md)
+  changed the limited-availability support link on `Claude Mythos 5` and
+  `Claude Mythos 5.1` from `https://support.claude.com/en/articles/14604842` to
+  `https://support.claude.com/articles/14604842`. The parser accepts both exact
+  URLs, rejects duplicate rows, and preserves all 16 active reviewed quotes.
+- **Snowflake Cortex (PDF table layout repair):** Table 6(b) of the
+  [Service Consumption Table PDF](https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf)
+  split `Cache Write` into three columns: `Cache Write`,
+  `Cache Write (5-minute)` and `Cache Write (60-minute)`. The parser validates
+  either the legacy four-column header or the consistent six-column header
+  across all continuation pages and rejects ambiguous or empty cache-write
+  cells. All three reviewed AI Credit quotes (`claude-opus-5-5`, `glm-5.3`,
+  `kimi-k3`) keep identical input, output and cache-read rates with
+  `cache_write_per_million: null`; `claude-opus-5-5` records both excluded
+  cache-write amounts (`2.5` 5-minute and `4.00` 60-minute AI Credits/1M) in
+  its provenance note without choosing a retention tier.
+- **MiniMax and Upstage:** Both fixes from the December 4 investigation above
+  are included and re-verified against live official sources.
+
 ### OpenRouter public catalog availability
 
 The [official Models guide](https://openrouter.ai/docs/guides/overview/models)

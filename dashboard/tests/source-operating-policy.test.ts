@@ -144,6 +144,29 @@ describe('bounded source operating policies', () => {
     expect(comparisonsPaused('nebius', 'deepseek-ai/DeepSeek-V4-Pro-0813')).toBe(false);
   });
 
+  it('keeps the December 14 OpenAI shutdown exclusions exact and preserves remaining models', () => {
+    const ids = ['gpt-5', 'gpt-5-mini', 'gpt-5-nano', 'gpt-5-pro', 'o3', 'o3-pro'];
+    expect(providerPolicies.openai).toMatchObject({ excluded_model_ids: ids });
+    expect(collectionDisabled('openai')).toBe(false);
+    expect(comparisonsPaused('openai')).toBe(false);
+    const retained = data.offerings.filter((o) => o.provider === 'openai' && ids.includes(o.provider_model_id));
+    expect(retained).toHaveLength(6);
+    for (const offering of retained) {
+      const id = offering.provider_model_id;
+      expect(comparisonsPaused('openai', id)).toBe(true);
+      expect(comparisonsPaused('openai', `${id}-other`)).toBe(false);
+      expect(comparisonsPaused('azure', id)).toBe(false);
+      expect(rankOfferings(data, offering.model_id, defaultWorkload, 'all')).toEqual([]);
+      expect(comparisonProviders(data, new Set([offering.model_id]))).not.toContain('openai');
+      expect(data.prices.some((p) => p.offering_id === offering.id)).toBe(true);
+      expect(data.history.some((p) => p.offering_id === offering.id)).toBe(true);
+    }
+    for (const kept of ['gpt-5.4-2026-03-05', 'gpt-5.1', 'gpt-4o', 'gpt-6-astra']) {
+      expect(comparisonsPaused('openai', kept)).toBe(false);
+    }
+    expect(rankOfferings(data, 'openai/gpt-5.4', defaultWorkload).some((r) => r.offering.provider === 'openai')).toBe(true);
+  });
+
   it('retains original prices, availability, history and explicit export policy', () => {
     const excluded = data.offerings.filter((o) => comparisonsPaused(o.provider, o.provider_model_id));
     expect(excluded.filter((o) => o.provider === 'castform')).toHaveLength(11);

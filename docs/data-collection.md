@@ -67,6 +67,14 @@ contributes to the capture hash and transient diagnostics while the existing
 pricing documents supply the native catalog. See the
 [December 1 investigation](pricing-sources.md#december-1-collection-investigation-issues-69-and-70).
 
+The December 14 approval excludes six exact direct OpenAI bindings shut down on
+December 11, 2026 (`gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` and
+`o3-pro`) from current reviewed quotes, completeness checks and comparisons.
+Original identities, prices, history, native evidence and availability flags
+remain retained, and the 21 remaining tracked OpenAI models stay required.
+Reappearance requires separate source review. See the
+[December 14 investigation](pricing-sources.md#december-14-collection-investigation-issues-72-through-92).
+
 DeepSeek validates a complete transposed model table, exact model columns, versions and six peak/off-peak token components before accepting a source. Tool-only/partial pages fail closed. Additional native model records preserve the explicit rates, served version, original context strings, UTC peak schedule and Chinese-public-holiday exception; all original document rows remain. These native records are not reviewed quotes, aliases, a holiday calendar or inferred currently applicable rates. A separate reviewed adapter now emits exact served-version quotes for explicitly selected peak/off-peak scenarios; its request uses the canonical trailing-slash pricing URL while the historic native document identity remains unchanged. New records start at their real next collection; no prior change/observation is backfilled.
 
 Records contain:

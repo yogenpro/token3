@@ -18,6 +18,20 @@ PROVIDERS = frozenset(("openrouter", "alibaba", "huggingface", "snowflake", "clo
 NOTES = "Selected text-token list rates. Tools, storage, cache writes, subscriptions, account fees, tax and negotiated discounts are excluded from workload estimates. "
 OVHCLOUD_EUR_CARDS = 'https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/catalog/'
 OVHCLOUD_LEGACY_CARDS = 'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/'
+MINIMAX_LEGACY_PANEL = re.compile(r"^> \[accordion\] Legacy Models\n(?:>[^\n]*(?:\n|$))*", re.M)
+
+
+def minimax_legacy_markdown(panel):
+    """Restore the headings and tables of MiniMax's nested Legacy Models panel."""
+    lines = ["### Legacy Models"]
+    for line in panel[0].splitlines()[1:]:
+        if line.startswith("> > [tab] "):
+            lines.append("#### " + line.removeprefix("> > [tab] "))
+        elif line.startswith("> > "):
+            lines.append(line.removeprefix("> > "))
+        else:
+            lines.append("" if line in (">", "> >") else line)
+    return "\n".join(lines) + "\n"
 
 
 def quote(provider, mid, rates, source, unit="USD", **metadata):
@@ -165,9 +179,16 @@ def document_quotes(provider, payload, aliases, source):
             raise ValueError("Incomplete xAI prompt schedule")
     elif provider == "minimax":
         llm = section(body, "LLM")
-        # Mintlify tabs quote their contents; normalize presentation only.
-        llm = re.sub(r"(?m)^> ?", "", llm)
-        llm = re.sub(r"(?m)^\[tab\] (Standard|Priority)(\\\*)?$",
+        panels = list(MINIMAX_LEGACY_PANEL.finditer(llm))
+        if len(panels) > 1:
+            raise ValueError("MiniMax tier boundary changed")
+        if panels:
+            llm = minimax_legacy_markdown(panels[0])
+            tier_label = "####"
+        else:
+            llm = re.sub(r"(?m)^> ?", "", llm)
+            tier_label = r"\[tab\]"
+        llm = re.sub(rf"(?m)^{tier_label} (Standard|Priority)(\\\*)?$",
                      lambda m: "**" + m[1] + "**" + (m[2] or ""), llm)
         headers_expected = ["**Model**", "**Input** \\$ / M tokens", "**Output** \\$ / M tokens", "**Prompt caching Read** \\$ / M tokens"]
         for tier, start, stop in (("standard", "**Standard**", "**Priority**"), ("priority", "**Priority**", "\\* Priority provides")):
@@ -248,13 +269,23 @@ def snowflake_quotes(payload, aliases, source):
             table_pages.append(text[match.end():end])
     if captions not in ({heading}, {heading + ', Cortex Sense'}) or not 1 <= len(table_pages) <= 3:
         raise ValueError("Snowflake complete aligned Table 6(b) unavailable")
-    headers = re.compile(r'\s*Model[ \t]+Snowflake-managed compute \(AI Credits per one million Tokens\)'
-                         r'\s*Input[ \t]+Output[ \t]+Cache Write[ \t]+Cache Read[ \t]*\n')
-    if any(not headers.match(page) for page in table_pages):
+    headers_4 = re.compile(r'\s*Model[ \t]+Snowflake-managed compute \(AI Credits per one million Tokens\)'
+                           r'\s*Input[ \t]+Output[ \t]+Cache Write[ \t]+Cache Read[ \t]*\n')
+    headers_6 = re.compile(r'\s*Snowflake-managed compute \(AI Credits per one million Tokens\)[ \t]*\n'
+                           r'[ \t]*Model[ \t]+Cache Write[ \t]+Cache Write[ \t]*\n'
+                           r'[ \t]*Input[ \t]+Output[ \t]+Cache Write[ \t]+\(5-minute\)[ \t]+\(60-minute\)[ \t]+Cache Read[ \t]*\n')
+    if all(headers_4.match(page) for page in table_pages):
+        split_cache_writes = False
+    elif all(headers_6.match(page) for page in table_pages):
+        split_cache_writes = True
+    else:
         raise ValueError("Snowflake credit unit/columns changed")
     text = '\n'.join(table_pages)
     amount = r'[0-9]+(?:\.[0-9]+)?'
-    amounts = rf'({amount})[ \t]+({amount})[ \t]+({amount}|-)[ \t]+({amount})[ \t]*$'
+    if split_cache_writes:
+        amounts = rf'({amount})[ \t]+({amount})[ \t]+({amount}|-)[ \t]+({amount}|-)[ \t]+({amount}|-)[ \t]+({amount})[ \t]*$'
+    else:
+        amounts = rf'({amount})[ \t]+({amount})[ \t]+({amount}|-)[ \t]+({amount})[ \t]*$'
     records = []
     for mid in aliases:
         # The superscript 5 footnote is attached to selected model names in
@@ -264,9 +295,19 @@ def snowflake_quotes(payload, aliases, source):
         matches = re.findall(row + amounts, text, re.M)
         if len(matches) != 1:
             raise ValueError("Missing or ambiguous Snowflake reviewed model row: " + mid)
-        inp,out,write,read = matches[0]
-        records.append(quote('snowflake',mid,[inp,out,read],pdf['source_url'],unit='AI_CREDIT',
-            region="native AI Credit schedule", variant="preview", pricing_notes="Table 6(b), AI Credits per million tokens; distinct from Platform Credits. Footnote 5 marks these models Preview, subject to Snowflake Preview Terms; account/region access is unverified. USD cost depends on global/regional routing and contract discounts. Cache-write amount " + write + " AI Credits/1M is excluded from estimates; retention is unverified."))
+        if split_cache_writes:
+            inp, out, write, write_5m, write_60m, read = matches[0]
+            if write != '-' and write_5m == '-' and write_60m == '-':
+                write_note = "Cache-write amount " + write + " AI Credits/1M is excluded from estimates; retention is unverified."
+            elif write == '-' and write_5m != '-' and write_60m != '-':
+                write_note = "Cache-write amounts " + write_5m + " (5-minute) and " + write_60m + " (60-minute) AI Credits/1M are excluded from estimates."
+            else:
+                raise ValueError("Snowflake cache-write scope requires review: " + mid)
+        else:
+            inp, out, write, read = matches[0]
+            write_note = "Cache-write amount " + write + " AI Credits/1M is excluded from estimates; retention is unverified."
+        records.append(quote('snowflake', mid, [inp, out, read], pdf['source_url'], unit='AI_CREDIT',
+            region="native AI Credit schedule", variant="preview", pricing_notes="Table 6(b), AI Credits per million tokens; distinct from Platform Credits. Footnote 5 marks these models Preview, subject to Snowflake Preview Terms; account/region access is unverified. USD cost depends on global/regional routing and contract discounts. " + write_note))
     return records
 
 
@@ -388,6 +429,7 @@ ALIBABA_HEADER_WORDING = {
     'Service Deployment Scope': 'Deployment scope',
     'Pattern': 'Mode',
     'Input token range per request': 'Input tokens per request',
+    'Number of input tokens per request': 'Input tokens per request',
     'Input unit price (per million tokens)': 'Input price (per 1 million tokens)',
     'Output unit price (per million tokens)': 'Output price (per 1 million tokens)',
     'Output unit price (per million tokens) > Chain-of-thought + response':
@@ -398,26 +440,33 @@ ALIBABA_HEADER_WORDING = {
     'Thinking mode (chain-of-thought + response)': 'Thinking mode (chain of thought + answer)',
 }
 ALIBABA_FLASH_HEADER = [
-    'Model ID', 'Service Deployment Scope', 'Pattern', 'Input token range per request',
-    'Input unit price (per million tokens)', 'Output unit price (per million tokens)',
+    'Model ID', 'Deployment scope', 'Mode', 'Input tokens per request',
+    'Input price (per 1 million tokens)', 'Output price (per 1 million tokens)',
 ]
 
 
-def revised_qwen_label(label, locale):
+def revised_qwen_labels(label):
     # Construct exact alternate labels with the same source IDs and served versions.
-    return (label.replace('Currently equivalent to', 'Current capabilities are equivalent to')
-            .replace('50% [batch inference](/en/model-studio/batch-interfaces-compatible-with-openai) discount',
-                     f'[Batch calls](/{locale}/model-studio/batch-interfaces-compatible-with-openai) at half price')
-            .replace('[context caching discount](/en/model-studio/context-cache)',
-                     f'[Context cache](/{locale}/model-studio/context-cache) enjoys a discount'))
+    variants = set()
+    for locale in ('en', 'zh'):
+        for equiv in ('Current capabilities are equivalent to', 'The current capabilities are equivalent to'):
+            for cache_phrase in ('enjoys a discount', 'enjoys discounts'):
+                variants.add(
+                    label.replace('Currently equivalent to', equiv)
+                         .replace('50% [batch inference](/en/model-studio/batch-interfaces-compatible-with-openai) discount',
+                                  f'[Batch calls](/{locale}/model-studio/batch-interfaces-compatible-with-openai) at half price')
+                         .replace('[context caching discount](/en/model-studio/context-cache)',
+                                  f'[Context cache](/{locale}/model-studio/context-cache) {cache_phrase}')
+                )
+    return variants
 
 
 def alibaba_singapore_tables(body, aliases):
     # Read inert JSX spans and protect escaped inequalities from HTMLParser.
     view = re.sub(r'(rowSpan|colSpan)=\{(\d+)\}', r'\1="\2"', body.replace('\\<', '&lt;'))
-    revised_labels = {revised_qwen_label(label, locale): (mid, label)
+    revised_labels = {variant: (mid, label)
                       for mid, label in QWEN_LABELS.items() if mid in aliases
-                      for locale in ('en', 'zh')}
+                      for variant in revised_qwen_labels(label)}
     for block in re.findall(r'<Tab title="Singapore">(.*?)</Tab>', view, re.S):
         parser = Tables()
         parser.feed(block)
@@ -425,16 +474,18 @@ def alibaba_singapore_tables(body, aliases):
             rows = expand(table)
             if not rows or not rows[0]:
                 continue
-            flash_table = rows[0][:-1] == ALIBABA_FLASH_HEADER
+            normalized_head = [ALIBABA_HEADER_WORDING.get(cell, cell) for cell in rows[0]]
+            flash_table = normalized_head[:-1] == ALIBABA_FLASH_HEADER
             if flash_table:
-                # The shared Flash table adds a mode column. The older 3.5
-                # row puts its original cells before a trailing empty cell.
-                rows[0] = rows[0][:2] + rows[0][3:]
+                # The shared Flash table adds a mode column. Legacy 3.5 rows put
+                # original cells before a trailing empty cell; current rows fill Mode.
+                rows[0] = normalized_head[:2] + normalized_head[3:]
             for index, cells in enumerate(rows):
                 if not cells:
                     continue
                 if cells[0] == 'Model ID':
-                    rows[index] = [ALIBABA_HEADER_WORDING.get(cell, cell) for cell in cells]
+                    if not (flash_table and index == 0):
+                        rows[index] = [ALIBABA_HEADER_WORDING.get(cell, cell) for cell in cells]
                     continue
                 recognized = revised_labels.get(cells[0])
                 if recognized:
@@ -453,7 +504,7 @@ def alibaba_singapore_tables(body, aliases):
                 if (recognized or cells[0] == 'glm-5.3') and len(cells) == 7:
                     if cells[2] == 'Non-thinking and thinking modes':
                         cells[2] = 'Non-Thinking and Thinking modes'
-                    if cells[0] == 'glm-5.3' and cells[3] == 'No tier distinction':
+                    if cells[0] == 'glm-5.3' and cells[3] in ('No tier distinction', 'No tiered pricing'):
                         cells[3] = 'flat-rate pricing'
             yield rows
 
@@ -465,6 +516,7 @@ def alibaba_qwen_quotes(body, tables, aliases, source):
     band_units = (
         'In the pricing tiers, K means 1,000 and M means 1,000,000.',
         'In the billing ranges, K indicates 1,000 and M indicates 1,000,000.',
+        'In billing ranges, K indicates 1,000 and M indicates 1,000,000.',
     )
     if not any(line.startswith(band_units) for line in body.splitlines()):
         raise ValueError('Alibaba token-band multiplier requires review')
@@ -489,6 +541,11 @@ def alibaba_qwen_quotes(body, tables, aliases, source):
                 raise ValueError('Alibaba Qwen token headers changed')
             if modes and rows[1][:-1] != headers[:4] + ['Non-Thinking mode', 'Thinking mode (chain of thought + answer)']:
                 raise ValueError('Alibaba Qwen thinking mode headers changed')
+            if cells[1] == 'Global':
+                # Alibaba's Singapore tab lists Global (including Chinese mainland)
+                # alongside International (excluding Chinese mainland). Reviewed quotes
+                # stay pinned to Singapore / International; Global remains native-only.
+                continue
             offset = 3 if mode_column else 2
             if cells[1] != 'International' or (mode_column and cells[2] != 'Non-Thinking and Thinking modes') or cells[offset] not in bands:
                 raise ValueError('Alibaba Qwen deployment/mode/prompt scope changed')
@@ -501,7 +558,8 @@ def alibaba_qwen_quotes(body, tables, aliases, source):
                 cell = cell.replace('\\', '')
                 if mid == 'qwen3.7-plus':
                     discount = (re.fullmatch(r'List price \$([0-9]+(?:\.[0-9]+)?) \(Limited-time 20% off\)', cell)
-                                or re.fullmatch(r'Original\$([0-9]+(?:\.[0-9]+)?) \(20% off for a limited time\)', cell))
+                                or re.fullmatch(r'Original\$([0-9]+(?:\.[0-9]+)?) \(20% off for a limited time\)', cell)
+                                or re.fullmatch(r'Original \$([0-9]+(?:\.[0-9]+)?) \(limited-time 20% discount\)', cell))
                     if not discount:
                         raise ValueError('Alibaba Qwen discount requires review')
                     rates.append(float(Decimal(discount[1]) * Decimal('0.8')))
