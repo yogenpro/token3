@@ -399,6 +399,15 @@ phrasings and still validates the complete token table, explicit dollar
 amounts and time-of-use schedule. The native model rates and all four reviewed
 quotes match the previous capture. See the [official pricing page](https://api-docs.deepseek.com/quick_start/pricing/).
 
+On **2026-12-14** ([issue #94](https://github.com/yogenpro/token3/issues/94)),
+DeepSeek updated the mutable `deepseek-flash` endpoint's served version from
+`DeepSeek-V4.1-Flash-1017` to `DeepSeek-V4.1-Flash-1214` while keeping the same
+USD/1M peak/off-peak rates and UTC/Chinese-public-holiday schedule
+(`deepseek-v4-pro` remains `DeepSeek-V4-Pro-0813`). Following explicit operator
+review, the collector accepts `DeepSeek-V4.1-Flash-1214` under the existing
+`deepseek/deepseek-v4.1-flash` offering identity and continues to fail closed on
+any unreviewed version or schedule change.
+
 ### Fireworks
 
 The generic [List Models schema](https://docs.fireworks.ai/api-reference/list-models) describes `serverlessModes[].skuInfos`, but explicitly notes that pricing is populated by **ListServerlessModels**, not necessarily the generic management listing. The first-party [FireConnect client](https://github.com/fw-ai/fireconnect/blob/main/packages/setup-cli/lib/fireworks/models.mjs) uses `/v1/serverless/models` and opaque `nextPageToken`/`next_page_token` pagination. It documents flat USD decimal amounts and the `LLM input tokens (uncached)`, `LLM input tokens (cached)` and `LLM output tokens` SKU names.

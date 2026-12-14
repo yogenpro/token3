@@ -67,5 +67,5 @@ test('DeepSeek official evidence stays separate from gateway comparisons', async
   await page.locator('.native-table tbody tr').filter({ has: page.getByText('MODEL VERSION', { exact: true }) }).getByRole('button').click();
   const evidence = page.getByRole('region', { name: 'Selected source record' });
   await evidence.getByText('Original billing expressions', { exact: true }).click();
-  await expect(evidence).toContainText('DeepSeek-V4.1-Flash-1017');
+  await expect(evidence).toContainText('DeepSeek-V4.1-Flash-1214');
 });

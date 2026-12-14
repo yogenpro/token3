@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from providers.comparison_expansion import PROVIDERS
+from providers.comparison_expansion import DEEPSEEK_VERSIONS, PROVIDERS
 from providers.expanded import INVENTORY_PROVIDERS
 from providers.policy import POLICIES
 from providers.reviewed_inventory import reviewed_quotes
@@ -26,10 +26,13 @@ def fixture(provider):
 
 class ProviderComparisonTests(unittest.TestCase):
     def setUp(self):
-        # This fixture suite exercises the historical reviewed route before the pause.
+        # This fixture suite exercises the historical reviewed route and served version.
         policy = patch.dict(POLICIES, {'huggingface': {}})
         policy.start()
         self.addCleanup(policy.stop)
+        deepseek = patch.dict(DEEPSEEK_VERSIONS, {'deepseek-flash': 'DeepSeek-V4.1-Flash-1017'})
+        deepseek.start()
+        self.addCleanup(deepseek.stop)
         _, self.aliases = catalog()
         baseline = json.loads((FIXTURES.parent / 'reviewed-bindings-2026-10-26.json').read_text())
         self.aliases.sources = baseline['sources']
