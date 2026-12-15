@@ -276,6 +276,13 @@
           "input": "0.0000001",
           "input_cache_read": "0.000000002",
           "output": "0.0000004",
+          "regional": {
+            "us": {
+              "input": "0.000000088",
+              "input_cache_read": "0.000000007",
+              "output": "0.000000698"
+            }
+          },
           "varies_by_provider": true
         },
         "currency": "USD",
@@ -2717,9 +2724,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.0000001",
-          "input_cache_read": "0.00000001",
-          "output": "0.0000005"
+          "input": "0",
+          "output": "0"
         },
         "currency": "USD",
         "state": "reported",
@@ -2729,23 +2735,16 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.0000001",
+          "amount": "0",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.0000005",
+          "amount": "0",
           "currency": "USD",
           "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000001",
-          "currency": "USD",
-          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -11229,6 +11228,62 @@
         ],
         "zdr": "some",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-3b83096e86173555f82a110e",
+      "provider": "vercel",
+      "native_id": "subquadratic/subq-snap-1.3",
+      "kind": "model",
+      "label": "SubQ Snap 1.3",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "output": "0"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "SubQ Snap 1.3",
+        "owned_by": "subquadratic",
+        "type": "evaluation",
+        "context_window": 393216,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -25919,62 +25974,6 @@
             "text",
             "image",
             "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "zdr": "none",
-        "no_training": "none"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "vercel-8582cff151942839701933dd",
-      "provider": "vercel",
-      "native_id": "subquadratic/subq-snap-1.2",
-      "kind": "model",
-      "label": "SubQ Snap 1.2",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.00000004",
-          "output": "0"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.00000004",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "SubQ Snap 1.2",
-        "owned_by": "subquadratic",
-        "type": "evaluation",
-        "context_window": 393216,
-        "max_tokens": 0,
-        "supported_specifications": [
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image"
           ],
           "output": [
             "text"
@@ -49193,14 +49192,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "35aa4925f203c0251e6c33bb95a3635a48913a34abea1ce6cfb3a00a62ccfbc9",
-  "revision": 76,
-  "changed_at": "2026-12-14T20:15:53Z",
+  "catalog_sha256": "89a6b79a3684bbe0d2721c9d5944a17034315efc8ae7789b5596141855f96579",
+  "revision": 77,
+  "changed_at": "2026-12-15T01:44:42Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "4e98088848cd32808044b35b5effa4830b390b211f0187e2e3956bd20fd3d381",
+  "source_sha256": "246dfa4ed904eeb9c966c164bb53c344c2593bec9a82f29f5c84b81cdf199a25",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
