@@ -2245,6 +2245,98 @@
       "comparison_eligible": false
     },
     {
+      "id": "novita-8e7b4ecf646c4727f85dfec7",
+      "provider": "novita",
+      "native_id": "zai-org/glm-5.4",
+      "kind": "model",
+      "label": "GLM 5.4",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "rules": {
+            "prompt": {
+              "origin_price_per_m": 14000,
+              "price_per_m": 14000,
+              "origin_price_per_m_decimal": "1.4",
+              "price_per_m_decimal": "1.4"
+            },
+            "completion": {
+              "origin_price_per_m": 44000,
+              "price_per_m": 44000,
+              "origin_price_per_m_decimal": "4.4",
+              "price_per_m_decimal": "4.4"
+            },
+            "input_cache_read": {
+              "origin_price_per_m": 2600,
+              "price_per_m": 2600,
+              "origin_price_per_m_decimal": "0.26",
+              "price_per_m_decimal": "0.26"
+            }
+          },
+          "native_input_billing_units": 14000,
+          "native_output_billing_units": 44000,
+          "tiered_billing": false,
+          "tiered_billing_configs": []
+        }
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "1.4",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        },
+        {
+          "dimension": "completion",
+          "amount": "4.4",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.26",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        }
+      ],
+      "metadata": {
+        "model_type": "chat",
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_size": 1048576,
+        "max_output_tokens": 131072,
+        "status": 1,
+        "features": [
+          "function-calling",
+          "structured-outputs",
+          "reasoning",
+          "serverless"
+        ],
+        "endpoints": [
+          "chat/completions",
+          "anthropic",
+          "responses"
+        ]
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "novita-9441b3b919c443fe5110fce2",
       "provider": "novita",
       "native_id": "stepfun/step-5-preview",
@@ -4586,14 +4678,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "4bb6f3d8ff5c056479787a8a8a72a57e0f1f40ab93d37de86b1b70b580e3002d",
-  "revision": 32,
-  "changed_at": "2026-12-14T20:15:53Z",
+  "catalog_sha256": "442d15a4782c62746dbe09872d3c91e5f6e3f5e5b01697f5a2d7ebae12ae0781",
+  "revision": 33,
+  "changed_at": "2026-12-16T17:15:30Z",
   "source_url": "https://api.novita.ai/v3/openai/models",
   "source_urls": [
     "https://api.novita.ai/v3/openai/models"
   ],
-  "source_sha256": "fb7945084974f3e6bf3a4091d457ef635c34bc0b5da56cbeff19270ea1c8efb1",
+  "source_sha256": "d05cb3bf7289d7b2bd08ab64a7560b5d0c0782ae074ea80f4db49c9063f8db6f",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

@@ -8704,8 +8704,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0",
-          "output": "0",
+          "input": "0.00000007",
+          "input_cache_read": "0.000000002",
+          "output": "0.00000035",
           "web_search": "2.5"
         },
         "currency": "USD",
@@ -8716,16 +8717,23 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0",
+          "amount": "0.00000007",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0",
+          "amount": "0.00000035",
           "currency": "USD",
           "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000002",
+          "currency": "USD",
+          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -49680,14 +49688,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "c0e729ba24b1b22e367182ee568154803889a54f5534e715fdd656893b604b18",
-  "revision": 78,
-  "changed_at": "2026-12-16T02:20:53Z",
+  "catalog_sha256": "b2971376f138bfeee4de687736ab811a1035efd66294e07660a4afdff800d905",
+  "revision": 79,
+  "changed_at": "2026-12-16T17:15:30Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "fa43ba40a851f7577f4abbd9e7efbbf770f80fb94593a41f7cf098be5008432b",
+  "source_sha256": "c1ea64f9507c1a6f973f8f33b6a83c81a4b9d092ee505a325f5d550c27aed71b",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

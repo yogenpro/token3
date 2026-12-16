@@ -12929,6 +12929,48 @@
       "comparison_eligible": false
     },
     {
+      "id": "deepinfra-a28cb419d6122e7edcac47dc",
+      "provider": "deepinfra",
+      "native_id": "PrunaAI/p-image-2",
+      "kind": "model",
+      "label": "PrunaAI/p-image-2",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": 0.3,
+          "discount_ends_at": 1798671599,
+          "short": "$0.001 - $0.07 / image",
+          "full": "Per image, by mode and output size (0.25 / 0.5 / 1 / 2 / 4 / 8 MP): quality (default) $0.005 / $0.0065 / $0.008 / $0.014 / $0.025 / $0.035; speed $0.003 / $0.0045 / $0.006 / $0.009 / $0.015 / $0.025; cost $0.001 / $0.0015 / $0.003 / $0.006 / $0.012 / $0.022; max $0.03 / $0.03 / $0.03 / $0.045 / $0.06 / $0.07. The size is that of the returned image; requests with an input image (edits, style transfer) cost at least the 1 MP price.",
+          "table": null,
+          "type": "image_units",
+          "cents_per_image_unit": 0.8,
+          "default_width": 0,
+          "default_height": 0,
+          "default_iterations": 0,
+          "default_price_cents": null,
+          "usage_from_cost": false
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_image_unit",
+          "amount": "0.008",
+          "currency": "USD",
+          "unit": "provider image unit",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "text-to-image",
+        "max_tokens": null,
+        "quantization": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "deepinfra-a2e0de39dd37359ab57ffe13",
       "provider": "deepinfra",
       "native_id": "Qwen/Qwen3.5-2B",
@@ -20451,14 +20493,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "41cdb05f67c1232a312e703631b1f078c192fc1275c53cb999cdcbb622cafe4e",
-  "revision": 52,
-  "changed_at": "2026-12-16T02:20:53Z",
+  "catalog_sha256": "2f51aa17382ccc03f500c1259813d8cd991443004d812d3370ae4cfff4a592ca",
+  "revision": 53,
+  "changed_at": "2026-12-16T17:15:30Z",
   "source_url": "https://api.deepinfra.com/models/list",
   "source_urls": [
     "https://api.deepinfra.com/models/list"
   ],
-  "source_sha256": "c447bdcdf3b60f5b4c456d7627a1242c6df0b5831270c6c87a6e1cab08b3b338",
+  "source_sha256": "e1d580500a460a9c2ec387976a4908cfdd7e498cfd8909c310642a3c4b5f09e0",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

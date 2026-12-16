@@ -587,9 +587,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000002295",
-          "input_cache_read": "0.00000003825",
-          "prompt": "0.0000000765"
+          "completion": "0.00000027",
+          "input_cache_read": "0.000000045",
+          "prompt": "0.00000009"
         },
         "currency": "USD",
         "state": "reported",
@@ -599,21 +599,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000000765",
+          "amount": "0.00000009",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000002295",
+          "amount": "0.00000027",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000003825",
+          "amount": "0.000000045",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -1548,86 +1548,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-0b6be2be89abe060ec1de96e",
-      "provider": "openrouter",
-      "native_id": "meta/muse-ember-1.1:free",
-      "kind": "model",
-      "label": "Meta: Muse Ember 1.1 (free)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0",
-          "prompt": "0"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Meta: Muse Ember 1.1 (free)",
-        "canonical_slug": "meta/muse-ember-1.1-20261208",
-        "hugging_face_id": null,
-        "architecture": {
-          "input_modalities": [
-            "text",
-            "image",
-            "video",
-            "file",
-            "audio"
-          ],
-          "instruct_type": null,
-          "modality": "text+image+file+audio+video->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 1048576,
-        "top_provider": {
-          "context_length": 1048576,
-          "is_moderated": false,
-          "max_completion_tokens": 524288
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "include_reasoning",
-          "max_tokens",
-          "reasoning",
-          "reasoning_effort",
-          "repetition_penalty",
-          "response_format",
-          "seed",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_p"
-        ],
-        "default_parameters": {},
-        "expiration_date": "2026-12-16",
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-0b8797c13ec4583198f1d5d6",
       "provider": "openrouter",
       "native_id": "gryphe/mythomax-l2-13b",
@@ -1954,6 +1874,7 @@
           "include_reasoning",
           "logit_bias",
           "logprobs",
+          "max_completion_tokens",
           "max_tokens",
           "min_p",
           "parallel_tool_calls",
@@ -2600,8 +2521,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000396",
-          "input_cache_read": "0.000000044",
+          "completion": "0.00000198",
+          "input_cache_read": "0.000000022",
           "overrides": [
             {
               "completion": "0.00000198",
@@ -2683,7 +2604,7 @@
               "utc_start": 1000
             }
           ],
-          "prompt": "0.00000132"
+          "prompt": "0.00000066"
         },
         "currency": "USD",
         "state": "reported",
@@ -2693,21 +2614,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000132",
+          "amount": "0.00000066",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000396",
+          "amount": "0.00000198",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000044",
+          "amount": "0.000000022",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -6864,6 +6785,94 @@
       "comparison_eligible": false
     },
     {
+      "id": "openrouter-2da6279d55c4a978dd98ad3b",
+      "provider": "openrouter",
+      "native_id": "meta/muse-ember-1.1",
+      "kind": "model",
+      "label": "Meta: Muse Ember 1.1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.00000035",
+          "input_cache_read": "0.000000002",
+          "prompt": "0.00000007"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.00000007",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.00000035",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000002",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Meta: Muse Ember 1.1",
+        "canonical_slug": "meta/muse-ember-1.1-20261208",
+        "hugging_face_id": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video",
+            "file",
+            "audio"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "context_length": 1048576,
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": true,
+          "max_completion_tokens": 943718
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "default_parameters": {},
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "openrouter-2dfb24452fe7f631592d231f",
       "provider": "openrouter",
       "native_id": "qwen/qwen3-coder-next",
@@ -8347,9 +8356,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000104",
-          "input_cache_read": "0.000000064",
-          "prompt": "0.000000071"
+          "completion": "0.000000125",
+          "input_cache_read": "0.0000000765",
+          "prompt": "0.000000085"
         },
         "currency": "USD",
         "state": "reported",
@@ -8359,21 +8368,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000071",
+          "amount": "0.000000085",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000104",
+          "amount": "0.000000125",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000064",
+          "amount": "0.0000000765",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -10116,9 +10125,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000005",
-          "input_cache_read": "0.00000001",
-          "prompt": "0.000000036"
+          "completion": "0.00000025",
+          "input_cache_read": "0.0000000025",
+          "prompt": "0.000000045"
         },
         "currency": "USD",
         "state": "reported",
@@ -10128,21 +10137,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000036",
+          "amount": "0.000000045",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000005",
+          "amount": "0.00000025",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000001",
+          "amount": "0.0000000025",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -12114,7 +12123,8 @@
       "billing": {
         "rules": {
           "completion": "0.0000011",
-          "prompt": "0.00000009"
+          "input_cache_read": "0.00000007",
+          "prompt": "0.0000001"
         },
         "currency": "USD",
         "state": "reported",
@@ -12124,7 +12134,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000009",
+          "amount": "0.0000001",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -12134,6 +12144,13 @@
           "amount": "0.0000011",
           "currency": "USD",
           "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000007",
+          "currency": "USD",
+          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -12156,7 +12173,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 16384
+          "max_completion_tokens": 235929
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -12538,9 +12555,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000088",
-          "input_cache_read": "0.00000011",
-          "prompt": "0.0000002"
+          "completion": "0.0000019",
+          "input_cache_read": "0.0000001",
+          "prompt": "0.00000021"
         },
         "currency": "USD",
         "state": "reported",
@@ -12550,21 +12567,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000002",
+          "amount": "0.00000021",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000088",
+          "amount": "0.0000019",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000011",
+          "amount": "0.0000001",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -12588,9 +12605,9 @@
         },
         "context_length": 262144,
         "top_provider": {
-          "context_length": 262144,
+          "context_length": 131072,
           "is_moderated": false,
-          "max_completion_tokens": 16384
+          "max_completion_tokens": 32768
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -15531,6 +15548,7 @@
         "supported_parameters": [
           "frequency_penalty",
           "include_reasoning",
+          "max_completion_tokens",
           "max_tokens",
           "reasoning",
           "response_format",
@@ -21109,9 +21127,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000015451",
-          "input_cache_read": "0.00000022",
-          "prompt": "0.00000056122"
+          "completion": "0.0000015369",
+          "input_cache_read": "0.0000002",
+          "prompt": "0.000000814586"
         },
         "currency": "USD",
         "state": "reported",
@@ -21121,21 +21139,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000056122",
+          "amount": "0.000000814586",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000015451",
+          "amount": "0.0000015369",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000022",
+          "amount": "0.0000002",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -27278,8 +27296,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000006",
-          "input_cache_read": "0.000000015",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075",
           "overrides": [
             {
               "completion": "0.0000003",
@@ -27296,7 +27314,7 @@
               "utc_start": 100
             }
           ],
-          "prompt": "0.00000015"
+          "prompt": "0.000000075"
         },
         "currency": "USD",
         "state": "reported",
@@ -27306,21 +27324,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000015",
+          "amount": "0.000000075",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000006",
+          "amount": "0.0000003",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000015",
+          "amount": "0.0000000075",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -28898,6 +28916,7 @@
           "include_reasoning",
           "logit_bias",
           "logprobs",
+          "max_completion_tokens",
           "max_tokens",
           "min_p",
           "parallel_tool_calls",
@@ -29092,6 +29111,8 @@
           "stop",
           "structured_outputs",
           "temperature",
+          "tool_choice",
+          "tools",
           "top_k",
           "top_p"
         ],
@@ -29447,6 +29468,7 @@
           "include_reasoning",
           "logit_bias",
           "logprobs",
+          "max_completion_tokens",
           "max_tokens",
           "min_p",
           "parallel_tool_calls",
@@ -32018,6 +32040,7 @@
           "include_reasoning",
           "logit_bias",
           "logprobs",
+          "max_completion_tokens",
           "max_tokens",
           "parallel_tool_calls",
           "presence_penalty",
@@ -33169,8 +33192,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000396",
-          "input_cache_read": "0.000000044",
+          "completion": "0.00000198",
+          "input_cache_read": "0.000000022",
           "overrides": [
             {
               "completion": "0.00000198",
@@ -33252,7 +33275,7 @@
               "utc_start": 1000
             }
           ],
-          "prompt": "0.00000132"
+          "prompt": "0.00000066"
         },
         "currency": "USD",
         "state": "reported",
@@ -33262,21 +33285,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000132",
+          "amount": "0.00000066",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000396",
+          "amount": "0.00000198",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000044",
+          "amount": "0.000000022",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -37017,9 +37040,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000001",
-          "input_cache_read": "0.00000005",
-          "prompt": "0.00000015"
+          "completion": "0.00000075",
+          "input_cache_read": "0.0000000325",
+          "prompt": "0.000000065"
         },
         "currency": "USD",
         "state": "reported",
@@ -37029,21 +37052,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000015",
+          "amount": "0.000000065",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000001",
+          "amount": "0.00000075",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000005",
+          "amount": "0.0000000325",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -37070,7 +37093,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 235929
+          "max_completion_tokens": 131072
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -40715,8 +40738,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000012",
-          "input_cache_read": "0.000000006",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000003",
           "overrides": [
             {
               "completion": "0.0000006",
@@ -40798,7 +40821,7 @@
               "utc_start": 1000
             }
           ],
-          "prompt": "0.0000003"
+          "prompt": "0.00000015"
         },
         "currency": "USD",
         "state": "reported",
@@ -40808,21 +40831,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000003",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000012",
+          "amount": "0.0000006",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000006",
+          "amount": "0.000000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -43901,8 +43924,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000012",
-          "input_cache_read": "0.000000006",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000003",
           "overrides": [
             {
               "completion": "0.0000006",
@@ -43984,7 +44007,7 @@
               "utc_start": 1000
             }
           ],
-          "prompt": "0.0000003"
+          "prompt": "0.00000015"
         },
         "currency": "USD",
         "state": "reported",
@@ -43994,21 +44017,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000003",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000012",
+          "amount": "0.0000006",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000006",
+          "amount": "0.000000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -45014,14 +45037,14 @@
   "billing_notes": [
     "Public advertised model catalog; prices can be route-dependent. Dynamic -1 prices are unknown, not free. Per-provider endpoint listings and credit-purchase fees are outside this source."
   ],
-  "catalog_sha256": "7d39e0bb82a85a5ffcd40be0f78e62d7bae883514eb0fcbb1aa99825d343782f",
-  "revision": 95,
-  "changed_at": "2026-12-16T02:20:53Z",
+  "catalog_sha256": "aa11ec4426fa5fd446fbe02c4665515455d8d96146aee7b41d0d44e9ce22d3b4",
+  "revision": 96,
+  "changed_at": "2026-12-16T17:15:30Z",
   "source_url": "https://openrouter.ai/api/v1/models",
   "source_urls": [
     "https://openrouter.ai/api/v1/models"
   ],
-  "source_sha256": "ade40192067e8283b2551d5913a7eef20b628b931f09fae223c72de0a5b07e39",
+  "source_sha256": "2dbd5d37b048bf813d9d9760713313086fbefa4c411b01c9a5705fbb1c16fab9",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
