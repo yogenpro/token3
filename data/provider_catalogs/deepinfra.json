@@ -11670,6 +11670,62 @@
       "comparison_eligible": false
     },
     {
+      "id": "deepinfra-95b5e3adbce3ad7b15ed93eb",
+      "provider": "deepinfra",
+      "native_id": "Lightricks/LTX-Layout-to-Render",
+      "kind": "model",
+      "label": "Lightricks/LTX-Layout-to-Render",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": "from $0.15 / second",
+          "full": "$0.15 / second of output video up to 720p (short side), $0.20 up to 1080p, $0.30 up to 1920 px",
+          "table": {
+            "columns": [
+              "video short side",
+              "$ cost per second"
+            ],
+            "rows": [
+              [
+                "up to 720",
+                "$0.15"
+              ],
+              [
+                "up to 1080",
+                "$0.20"
+              ],
+              [
+                "up to 1920",
+                "$0.30"
+              ]
+            ]
+          },
+          "type": "output_length",
+          "cents_per_output_sec": 15.0
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_output_sec",
+          "amount": "0.15",
+          "currency": "USD",
+          "unit": "output second",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "text-to-video",
+        "max_tokens": null,
+        "quantization": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "deepinfra-95feeb14175b74f093878d36",
       "provider": "deepinfra",
       "native_id": "nace-ai/drex-max",
@@ -15911,6 +15967,60 @@
       "comparison_eligible": false
     },
     {
+      "id": "deepinfra-c5154f5ada64b57509cff2e0",
+      "provider": "deepinfra",
+      "native_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "kind": "model",
+      "label": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": "$0.042 / 1M tokens",
+          "full": null,
+          "table": null,
+          "type": "tokens",
+          "cents_per_input_token": 4.2e-06,
+          "cents_per_output_token": 0.0,
+          "rate_per_input_token_cached": null,
+          "rate_per_input_token_cache_write": null,
+          "rate_per_service_tier_priority": null,
+          "rate_per_service_tier_flex": null,
+          "service_tier_flex_prices": null,
+          "rate_per_explicit_cache_write_token": null,
+          "explicit_cache_granularity_tokens": null
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_input_token",
+          "amount": "0.000000042",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        },
+        {
+          "dimension": "cents_per_output_token",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "decision",
+        "max_tokens": 131072,
+        "quantization": "bfloat16"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "deepinfra-c566a67e351942dddd9d6463",
       "provider": "deepinfra",
       "native_id": "Bria/video_mask_by_prompt",
@@ -17249,8 +17359,8 @@
         "rules": {
           "discount": null,
           "discount_ends_at": null,
-          "short": "from $0.25 / second",
-          "full": "$0.25 / second of input video up to 1080p (short side), $0.50 up to 1440p, $1.00 up to 4K",
+          "short": "from $0.10 / second",
+          "full": "$0.10 / second of input video up to 1080p (short side), $0.25 up to 1440p, $1.00 up to 4K",
           "table": {
             "columns": [
               "input short side",
@@ -17259,11 +17369,11 @@
             "rows": [
               [
                 "up to 1080",
-                "$0.25"
+                "$0.10"
               ],
               [
                 "up to 1440",
-                "$0.50"
+                "$0.25"
               ],
               [
                 "up to 2160",
@@ -17272,13 +17382,13 @@
             ]
           },
           "type": "output_length",
-          "cents_per_output_sec": 25.0
+          "cents_per_output_sec": 10.0
         }
       },
       "rates": [
         {
           "dimension": "cents_per_output_sec",
-          "amount": "0.25",
+          "amount": "0.1",
           "currency": "USD",
           "unit": "output second",
           "conditions": {
@@ -17853,6 +17963,66 @@
       ],
       "metadata": {
         "type": "automatic-speech-recognition",
+        "max_tokens": null,
+        "quantization": null
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "deepinfra-ddfa44f2d245cce0ae4d7ca1",
+      "provider": "deepinfra",
+      "native_id": "Wan-AI/HappyWan",
+      "kind": "model",
+      "label": "Wan-AI/HappyWan",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": "$0.28 / second",
+          "full": "$0.28 / second for 1080P, $0.14 / second for 720P, $0.068 / second for 480P of generated video. Input videos (edit, extend, reference) are billed at $0.168 / $0.084 / $0.0408 per second by output resolution.",
+          "table": {
+            "columns": [
+              "resolution",
+              "$ per generated second",
+              "$ per input video second"
+            ],
+            "rows": [
+              [
+                "480P",
+                "$0.068",
+                "$0.0408"
+              ],
+              [
+                "720P",
+                "$0.14",
+                "$0.084"
+              ],
+              [
+                "1080P",
+                "$0.28",
+                "$0.168"
+              ]
+            ]
+          },
+          "type": "output_length",
+          "cents_per_output_sec": 28.0
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_output_sec",
+          "amount": "0.28",
+          "currency": "USD",
+          "unit": "output second",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "text-to-video",
         "max_tokens": null,
         "quantization": null
       },
@@ -20281,14 +20451,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "29c118b141dea49fddec162e3e80b0d887d29899da286b789cb56b6a8cd1f833",
-  "revision": 51,
-  "changed_at": "2026-12-15T01:44:42Z",
+  "catalog_sha256": "41cdb05f67c1232a312e703631b1f078c192fc1275c53cb999cdcbb622cafe4e",
+  "revision": 52,
+  "changed_at": "2026-12-16T02:20:53Z",
   "source_url": "https://api.deepinfra.com/models/list",
   "source_urls": [
     "https://api.deepinfra.com/models/list"
   ],
-  "source_sha256": "65e05163b1b0c96ea482c9a986693b930965058fd73678998816a7f3a331a102",
+  "source_sha256": "c447bdcdf3b60f5b4c456d7627a1242c6df0b5831270c6c87a6e1cab08b3b338",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
