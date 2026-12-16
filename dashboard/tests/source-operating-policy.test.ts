@@ -116,10 +116,10 @@ describe('bounded source operating policies', () => {
     expect(JSON.stringify(data)).toBe(before);
   });
 
-  it('keeps the December 1 exclusions exact and scoped to their billing providers', () => {
+  it('keeps the December 1 and December 16 exclusions exact and scoped to their billing providers', () => {
     const excluded = [
       ['anthropic', ['Claude Sonnet 4.5'], 'bedrock', 1],
-      ['gemini', ['gemini-2.5-pro', 'gemini-2.5-flash'], 'vertex', 3],
+      ['gemini', ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-4-argon'], 'vertex', 4],
       ['mistral', ['codestral-2508'], 'azure', 1],
     ] as const;
     for (const [provider, ids, otherProvider, count] of excluded) {
@@ -141,6 +141,7 @@ describe('bounded source operating policies', () => {
       }
     }
     expect(comparisonsPaused('gemini', 'gemini-2.5-flash-lite')).toBe(false);
+    expect(comparisonsPaused('gemini', 'gemini-3.8-flash')).toBe(false);
     expect(comparisonsPaused('nebius', 'deepseek-ai/DeepSeek-V4-Pro-0813')).toBe(false);
   });
 

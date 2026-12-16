@@ -74,8 +74,9 @@ permission only to those named sources; another matching native ID is not a quot
   excludes both offers from workload estimates pending promotion review.
   Promotional schedules, Contributor pricing, older ended service, prepaid
   bonuses, taxes and Studio plans remain separate. See the
-  [November 24 investigation](pricing-sources.md#november-24-collection-investigation-issue-59)
-  and the [December 4 investigation](pricing-sources.md#december-4-collection-investigation-issue-74).
+  [November 24 investigation](pricing-sources.md#november-24-collection-investigation-issue-59),
+  the [December 4 investigation](pricing-sources.md#december-4-collection-investigation-issue-74),
+  and the [December 16 investigation](pricing-sources.md#december-16-collection-investigation-issues-96-through-99).
 
 Weight access was not independently reviewed for these 66 identities. Their
 `open_weight: null` values display **Weights unverified** in Compare and Models.

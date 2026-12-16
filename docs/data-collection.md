@@ -75,6 +75,20 @@ remain retained, and the 21 remaining tracked OpenAI models stay required.
 Reappearance requires separate source review. See the
 [December 14 investigation](pricing-sources.md#december-14-collection-investigation-issues-72-through-92).
 
+The December 16 approval excludes exact `gemini-4-argon` from Gemini Developer
+API direct quotes, completeness checks and comparisons after Google deprecated
+it and auto-routed existing projects to `gemini-4-carbon` effective December 15,
+2026. Original identities, prices, history, native evidence and availability
+flags remain retained, and the six remaining tracked Gemini models (11
+offerings) stay required. For Snowflake Cortex, when Table 6(b) rows omit
+legacy superscript `5` Preview markers, the collector validates Cortex
+Inference release stages against Snowflake's official `model-availability.md`
+witness (`claude-opus-5-5` GA, `glm-5.3` and `kimi-k3` Public Preview); that
+witness contributes to the capture hash, `source_urls` and transient
+diagnostics while `pricing.md` and the Consumption PDF continue to supply the
+native catalog. See the
+[December 16 investigation](pricing-sources.md#december-16-collection-investigation-issues-96-through-99).
+
 DeepSeek validates a complete transposed model table, exact model columns, versions and six peak/off-peak token components before accepting a source. Tool-only/partial pages fail closed. Additional native model records preserve the explicit rates, served version, original context strings, UTC peak schedule and Chinese-public-holiday exception; all original document rows remain. These native records are not reviewed quotes, aliases, a holiday calendar or inferred currently applicable rates. A separate reviewed adapter now emits exact served-version quotes for explicitly selected peak/off-peak scenarios; its request uses the canonical trailing-slash pricing URL while the historic native document identity remains unchanged. New records start at their real next collection; no prior change/observation is backfilled.
 
 Records contain:

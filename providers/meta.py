@@ -16,14 +16,21 @@ def parse(body, aliases):
         block = section(section(body, "Model pricing"), title, 3)
         if not all("`" + mid + "`" in block for mid in ids):
             raise ValueError("Meta model group identity changed")
-        if title == "Muse Spark" and "`muse-spark-1.3`, `muse-spark-1.2`, and `muse-spark-1.1` in Standard mode" not in block:
+        spark_bindings = (
+            "`muse-spark-1.3`, `muse-spark-1.2`, and `muse-spark-1.1` in Standard mode",
+            "`muse-spark-1.3`, `muse-spark-1.2`, and `muse-spark-1.1`, in Standard mode.",
+        )
+        if title == "Muse Spark" and not any(binding in block for binding in spark_bindings):
             raise ValueError("Meta Standard model binding changed")
-        if "No long-context premium" not in body:
+        if "**No long-context premium**:" not in body and "**No long-context premium on Muse Wonder, Muse Spark" not in body:
             raise ValueError("Meta prompt pricing scope changed")
         rates = {}
+        allowed_headers = (
+            {"Usage", "Standard mode (per 1M tokens)"},
+            {"Usage", "Standard mode (per 1M tokens)", "Contributor mode (per 1M tokens)"},
+        )
         for header, cells in markdown_tables(block):
-            expected = {"Usage", "Standard mode (per 1M tokens)", "Contributor mode (per 1M tokens)"}
-            if len(header) != len(expected) or set(header) != expected:
+            if len(header) != len(set(header)) or set(header) not in allowed_headers:
                 raise ValueError("Meta billing mode or denominator changed")
             usage = cells[header.index("Usage")]
             if usage not in ("Input", "Output", "Cached input") or usage in rates:

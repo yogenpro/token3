@@ -72,13 +72,13 @@ class CoverageReviewTests(unittest.TestCase):
     def test_markdoc_matches_existing_review_and_preserves_original_source_hash(self):
         with patch.dict(POLICIES, {'gemini': {}}):
             parsed = gemini.parse(body('gemini'), self.aliases, as_of=date(2026, 11, 4))
+            future = self.rows('gemini', as_of=date(2026, 12, 1))
         self.assertEqual(parsed.source_sha256, hashlib.sha256(body('gemini').encode()).hexdigest())
         native, _ = normalize_inventory('gemini', body('gemini'), 'documentation')
         self.assertTrue(native['records'])
         self.assertTrue(all(not r['comparison_eligible'] for r in native['records']))
         argon = next(r for r in parsed.records if r['provider_model_id'] == 'gemini-4-argon')
         self.assertEqual((argon['input_per_million'], argon['output_per_million'], argon['cache_read_per_million']), (2, 10, .1))
-        future = self.rows('gemini', as_of=date(2026, 12, 1))
         argon = next(r for r in future if r['provider_model_id'] == 'gemini-4-argon')
         self.assertEqual((argon['input_per_million'], argon['output_per_million']), (4, 20))
         flash = next(r for r in parsed.records if r['provider_model_id'] == 'gemini-2.5-flash')

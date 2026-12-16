@@ -109,7 +109,8 @@ def upstage_rates(body, mid, legacy_alias, published_id, published_alias, payloa
         return summary
     list_price = re.fullmatch(
         rf"{DOLLAR_AMOUNT} input / {DOLLAR_AMOUNT} output / {DOLLAR_AMOUNT} cached per 1M tokens\."
-        r"( A promotional discount is currently applied\.)?",
+        r"( A promotional discount is currently applied\.|"
+        r" For any active promotional discounts, see \[Pricing\]\(https://www\.upstage\.ai/pricing/api(?:\?[^)\s]+)?\)\.)?",
         section(body, "List price").strip(),
     )
     if list_sections != 1 or not list_price:
