@@ -69,6 +69,9 @@ def parse(body, aliases):
     units = re.findall(unit_pattern, preamble)[-1:] + re.findall(unit_pattern, standard)
     if not units or any(unit.strip() != "Prices per 1M tokens." for unit in units):
         raise ValueError("OpenAI pricing token denominator is missing or changed")
+    boundary_legacy = "Short context: ≤272K input tokens. Long context: >272K input tokens."
+    boundary_current = "Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available."
+    boundary_verified = boundary_legacy in body or boundary_current in preamble or boundary_current in standard
     for model, schema, row in _tracked_rows(standard, aliases):
         if schema == frozenset(UNIFORM_HEADER):
             short = [money(row["Input"], optional=True), money(row["Cached input"], optional=True), None, money(row["Output"], optional=True)]
@@ -87,7 +90,7 @@ def parse(body, aliases):
                 raise ValueError("Known {} long-prompt rates are missing; refusing to extrapolate short pricing".format(model))
             bands = [(short, 0, None, "standard")]
         else:
-            if long[0] is None or long[3] is None or "Short context: ≤272K input tokens. Long context: >272K input tokens." not in body:
+            if long[0] is None or long[3] is None or not boundary_verified:
                 raise ValueError("OpenAI long-context rates or boundary are ambiguous")
             bands = [(short, 0, 272000, "short prompt"), (long, 272001, None, "long prompt")]
         for values, minimum, maximum, variant in bands:

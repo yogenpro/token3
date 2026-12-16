@@ -74,10 +74,10 @@ class CollectionIssues69And70Tests(unittest.TestCase):
             all_quotes = gemini.parse(original, self.aliases, as_of).records
             with self.assertRaisesRegex(ValueError, 'Gemini 2.5 Pro'):
                 gemini.parse(retired, self.aliases, as_of)
-        excluded = {'gemini-2.5-pro', 'gemini-2.5-flash'}
+        excluded = {'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-4-argon'}
         self.assertEqual(excluded_model_ids('gemini'), excluded)
         expected = [q for q in all_quotes if q['provider_model_id'] not in excluded]
-        self.assertEqual(len(all_quotes) - len(expected), 3)
+        self.assertEqual(len(all_quotes) - len(expected), 4)
         self.assertEqual(gemini.parse(retired, self.aliases, as_of).records, expected)
         self.assertEqual(gemini.parse(original, self.aliases, as_of).records, expected)
         with self.assertRaisesRegex(ValueError, 'Gemini 2.5 Flash-Lite'):

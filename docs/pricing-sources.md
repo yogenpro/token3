@@ -320,6 +320,81 @@ live strict dry-run passes all five Nebius quotes.
 - **MiniMax and Upstage:** Both fixes from the December 4 investigation above
   are included and re-verified against live official sources.
 
+### December 16 collection investigation (issues #96 through #99)
+
+The [December 16 02:19 UTC run](https://github.com/yogenpro/token3/actions/runs/49700496151/attempts/1)
+(issues #96 and #97) and the [December 16 17:14 UTC run](https://github.com/yogenpro/token3/actions/runs/49856389407/attempts/1)
+(issues #98 and #99) retained all last-good reviewed observations across five
+failing providers while preserving valid native evidence.
+
+- **Google Gemini API (layout repair + operator policy approval):** Google's
+  [official pricing Markdown](https://ai.google.dev/gemini-api/docs/pricing.md.txt)
+  switched from Markdoc tables/tabs to `{#slug}` heading anchors, plain tier
+  labels (`Standard`, `Batch`, `Flex`, `Priority`) and flat HTML `<table>`
+  blocks. `providers/markdoc.py` converts these embedded HTML tables back into
+  strict pipe tables (failing closed on nested tables, merged cells or pipes in
+  cells) and restores heading/tier scopes for both reviewed quotes and native
+  inventory (`scripts/catalog_inventory.py`). Separately, Google's
+  [deprecations guide](https://ai.google.dev/gemini-api/docs/deprecations.md.txt)
+  and [Gemini 4 Argon model page](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon.md.txt)
+  confirm that `gemini-4-argon` is deprecated, removed from pricing, blocked for
+  new projects, and automatically routed to `gemini-4-carbon` at Carbon rates
+  for existing projects effective **December 15, 2026**. On December 16, the
+  operator approved adding exact `gemini-4-argon` to `config/provider_policies.json`
+  alongside `gemini-2.5-pro` and `gemini-2.5-flash`. Original quotes,
+  identities, history, native evidence and availability flags stay retained; all
+  six remaining tracked Gemini Developer API models (11 offerings) remain
+  required with unchanged rates.
+- **OpenAI API (wording repair):** The
+  [official pricing Markdown](https://developers.openai.com/api/docs/pricing.md)
+  reworded its 272K boundary notice before `### Standard pricing data` from
+  `Short context: ≤272K input tokens. Long context: >272K input tokens.` to
+  `Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available.`
+  Official model pages confirm the same 272,000-input-token boundary and
+  full-request Long billing rule for tracked long-context models. The parser
+  accepts either exact statement (requiring the updated wording in the Standard
+  preamble/section, not later tiers) and preserves all 33 active OpenAI quotes.
+- **Meta Model API (table-layout repair):** Meta removed Contributor mode from
+  Model API on **December 16, 2026** (retaining it only for Muse Code
+  subscriptions), dropping the `Contributor mode (per 1M tokens)` column from
+  the `Muse Wonder` and `Muse Spark` tables in
+  [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits.md) and updating
+  the long-context note to
+  `No long-context premium on Muse Wonder, Muse Spark, and Muse Ember 1.1`
+  alongside unreviewed `Muse Ember 1.0`'s >200K tiers. The parser accepts either
+  the legacy three-column layout or the current two-column Standard-mode table,
+  verifies the Muse Wonder/Muse Spark no-long-context-premium guarantee, keeps
+  Muse Ember native-only, and preserves all four Standard-mode quotes unchanged.
+- **Upstage (list-price link repair):** The
+  [Solar Pro 4 model document](https://console.upstage.ai/docs/models/solar-pro-4.md)
+  replaced `A promotional discount is currently applied.` in `## List price`
+  with `For any active promotional discounts, see [Pricing](https://www.upstage.ai/pricing/api?utm_medium=console&utm_source=docs-models&utm_content=text-link).`
+  Both the document summary rates (`$0.15/$0.60/$0.03`) and the API pricing page
+  confirm the same active 50% discount against unchanged `$0.30/$1.20/$0.06` USD
+  list rates. The parser accepts that exact Upstage pricing link while rejecting
+  unexpected URLs, prose, or summary rates exceeding list rates; both Solar 4
+  quotes remain quarantined (`pricing_scope_unverified: true`) under the
+  November 24 decision.
+- **Snowflake Cortex (PDF footnote removal + operator-approved availability witness):**
+  The **December 16, 2026**
+  [Service Consumption Table PDF](https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf)
+  removed superscript `5` Preview markers from all Table 6 model rows while
+  keeping identical six-column Table 6(b) AI Credit rates for `claude-opus-5-5`
+  (`2.00`/`10.00`/`0.10`), `glm-5.3` (`0.84`/`2.64`/`0.156`) and `kimi-k3`
+  (`1.50`/`7.50`/`0.15`) plus page 26's general Previews clause. Because Table
+  6(b) no longer distinguishes GA from Preview per row, the operator approved
+  fetching and validating Snowflake's official
+  [Model availability for Snowflake Cortex AI](https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability.md)
+  (`Product availability` -> `Cortex Inference` column) whenever tracked Table
+  6(b) rows omit superscript `5`. That witness confirms `claude-opus-5-5` is
+  now **GA** (`variant: "standard"`) while `glm-5.3` and `kimi-k3` remain
+  **Public Preview** (`variant: "preview"`, subject to Snowflake Preview Terms).
+  All three offerings retain their exact existing offering IDs and AI Credit
+  amounts; legacy superscript-`5` PDFs continue to parse without fetching the
+  availability witness, and missing/ambiguous/private-preview/legacy stages fail
+  closed. The availability document is hashed in the capture and recorded in
+  `source_urls` while remaining outside native pricing records.
+
 ### OpenRouter public catalog availability
 
 The [official Models guide](https://openrouter.ai/docs/guides/overview/models)

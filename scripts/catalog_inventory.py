@@ -320,8 +320,9 @@ def _quoted_rates(cells, headers, provider, headings):
 
 
 def _document(provider, body, html_parser=None, identity_builder=None):
+    from providers.markdoc import is_markdown_with_html_tables
     format_, _, _ = _payload_format(body)
-    if format_ == "html":
+    if format_ == "html" and not (provider == "gemini" and html_parser is None and is_markdown_with_html_tables(body)):
         parser = (html_parser or _DocumentHTML)()
         parser.feed(body)
         tables, paragraphs = parser.tables, parser.paragraphs

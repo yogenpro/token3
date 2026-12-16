@@ -7,7 +7,7 @@ import re
 from decimal import Decimal
 from html.parser import HTMLParser
 
-from .common import markdown_tables, money, number, observation
+from .common import HTMLTables, markdown_tables, money, number, observation
 from .deepseek_pricing import Tables, expand, parse_models
 from .openrouter_catalog import complete_model_ids
 from .public_pricing import require_models, section
@@ -18,6 +18,7 @@ PROVIDERS = frozenset(("openrouter", "alibaba", "huggingface", "snowflake", "clo
 NOTES = "Selected text-token list rates. Tools, storage, cache writes, subscriptions, account fees, tax and negotiated discounts are excluded from workload estimates. "
 OVHCLOUD_EUR_CARDS = 'https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/catalog/'
 OVHCLOUD_LEGACY_CARDS = 'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/'
+SNOWFLAKE_MODEL_AVAILABILITY = 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability.md'
 DEEPSEEK_VERSIONS = {"deepseek-flash": "DeepSeek-V4.1-Flash-1214", "deepseek-v4-pro": "DeepSeek-V4-Pro-0813"}
 MINIMAX_LEGACY_PANEL = re.compile(r"^> \[accordion\] Legacy Models\n(?:>[^\n]*(?:\n|$))*", re.M)
 
@@ -249,15 +250,11 @@ def databricks_quotes(payload, aliases, source):
     return records
 
 
-def snowflake_quotes(payload, aliases, source):
-    pdf = payload.get('pdf_document') or {}
-    all_text = '\n'.join(p['text'] for p in pdf.get('pages', []))
-    if not re.search(r'\b5\s+This feature is available as a Preview, subject to the Preview Terms', all_text):
-        raise ValueError("Snowflake model footnote 5 requires new review")
+def snowflake_table_6b_pages(pdf):
     heading = 'Table 6(b): Snowflake AI Features Table, Cortex Inference with Prompt Caching'
     sections = re.compile(r'^[ \t]*Table 6\([a-z]\):[^\n]*', re.M)
     captions, table_pages = set(), []
-    for page in pdf['pages']:
+    for page in pdf.get('pages', []):
         text = page['text']
         matches = list(sections.finditer(text))
         for index, match in enumerate(matches):
@@ -269,6 +266,67 @@ def snowflake_quotes(payload, aliases, source):
             table_pages.append(text[match.end():end])
     if captions not in ({heading}, {heading + ', Cortex Sense'}) or not 1 <= len(table_pages) <= 3:
         raise ValueError("Snowflake complete aligned Table 6(b) unavailable")
+    return table_pages
+
+
+def snowflake_needs_availability(pdf, aliases):
+    if not aliases or not isinstance(pdf, dict) or not pdf.get('pages'):
+        return False
+    try:
+        text = '\n'.join(snowflake_table_6b_pages(pdf))
+    except ValueError:
+        return False
+    return any(not re.search(r'^[ \t]*' + re.escape(mid) + r'5[ \t]+', text, re.M) for mid in aliases)
+
+
+def snowflake_availability_stages(witness, mids):
+    if (not isinstance(witness, dict) or witness.get('source_url') != SNOWFLAKE_MODEL_AVAILABILITY
+            or not isinstance(witness.get('body'), str)):
+        raise ValueError("Snowflake Table 6(b) requires the official model availability witness")
+    body = witness['body']
+    if any(token not in body for token in ('%cm% GA.', '\\* Public preview.', '\\*\\* Private preview')):
+        raise ValueError("Snowflake model availability legend requires review")
+    products = section(body, "Product availability")
+    tables = re.findall(r'<thead\b[^>]*>.*?</thead>\s*<tbody\b[^>]*>.*?</tbody>', products, re.S | re.I)
+    if not tables:
+        raise ValueError("Snowflake model availability tables are missing")
+    stages = {}
+    for table_html in tables:
+        parser = HTMLTables()
+        parser.feed("<table>" + table_html + "</table>")
+        parser.close()
+        if not parser.rows:
+            continue
+        header = parser.rows[0]
+        if not header or header[0] != 'Model' or 'Cortex Inference' not in header:
+            raise ValueError("Snowflake model availability table headers changed")
+        cortex_index = header.index('Cortex Inference')
+        for cells in parser.rows[1:]:
+            if not cells:
+                continue
+            model = cells[0].strip().strip('`')
+            if model not in mids:
+                continue
+            if len(cells) != len(header):
+                raise ValueError("Snowflake model availability row is incomplete: " + model)
+            if model in stages:
+                raise ValueError("Duplicate Snowflake model availability row: " + model)
+            marker = cells[cortex_index].strip()
+            if marker == '%cm%':
+                stages[model] = 'standard'
+            elif marker == '\\*':
+                stages[model] = 'preview'
+            else:
+                raise ValueError("Unsupported Snowflake Cortex Inference release stage: " + model)
+    if set(stages) != set(mids):
+        raise ValueError("Missing Snowflake model availability row: " + ", ".join(sorted(set(mids) - set(stages))))
+    return stages
+
+
+def snowflake_quotes(payload, aliases, source):
+    pdf = payload.get('pdf_document') or {}
+    all_text = '\n'.join(p['text'] for p in pdf.get('pages', []))
+    table_pages = snowflake_table_6b_pages(pdf)
     headers_4 = re.compile(r'\s*Model[ \t]+Snowflake-managed compute \(AI Credits per one million Tokens\)'
                            r'\s*Input[ \t]+Output[ \t]+Cache Write[ \t]+Cache Read[ \t]*\n')
     headers_6 = re.compile(r'\s*Snowflake-managed compute \(AI Credits per one million Tokens\)[ \t]*\n'
@@ -286,17 +344,35 @@ def snowflake_quotes(payload, aliases, source):
         amounts = rf'({amount})[ \t]+({amount})[ \t]+({amount}|-)[ \t]+({amount}|-)[ \t]+({amount}|-)[ \t]+({amount})[ \t]*$'
     else:
         amounts = rf'({amount})[ \t]+({amount})[ \t]+({amount}|-)[ \t]+({amount})[ \t]*$'
+    matched = {}
+    legacy_mids, bare_mids = set(), set()
+    for mid in aliases:
+        # Match either the legacy superscript-5 Preview marker or an exact bare
+        # model ID (when Table 6(b) omits per-row footnotes and release stages
+        # are witnessed by official model-availability docs). Other footnotes
+        # or long-context suffixes still fail review.
+        legacy_matches = re.findall(r'^[ \t]*' + re.escape(mid) + r'5[ \t]+' + amounts, text, re.M)
+        bare_matches = re.findall(r'^[ \t]*' + re.escape(mid) + r'[ \t]+' + amounts, text, re.M)
+        if len(legacy_matches) + len(bare_matches) != 1:
+            raise ValueError("Missing or ambiguous Snowflake reviewed model row: " + mid)
+        if legacy_matches:
+            legacy_mids.add(mid)
+            matched[mid] = legacy_matches[0]
+        else:
+            bare_mids.add(mid)
+            matched[mid] = bare_matches[0]
+    if legacy_mids and not re.search(r'\b5\s+This feature is available as a Preview, subject to the Preview Terms', all_text):
+        raise ValueError("Snowflake model footnote 5 requires new review")
+    stages = {}
+    if bare_mids:
+        if not re.search(r'Service\s+Consumption\s+Table\s+applies\s+to\s+Previews,\s+provided\s+that\s+Previews\s+may\s+be\s+subject\s+to\s+different\s+pricing', all_text):
+            raise ValueError("Snowflake general Previews clause requires new review")
+        stages = snowflake_availability_stages(payload.get('model_availability'), bare_mids)
     records = []
     for mid in aliases:
-        # The superscript 5 footnote is attached to selected model names in
-        # PDF layout extraction. It is explicitly matched, never stripped from
-        # arbitrary IDs. Other footnotes or long-context suffixes fail review.
-        row = r'^[ \t]*' + re.escape(mid) + r'5[ \t]+'
-        matches = re.findall(row + amounts, text, re.M)
-        if len(matches) != 1:
-            raise ValueError("Missing or ambiguous Snowflake reviewed model row: " + mid)
+        values = matched[mid]
         if split_cache_writes:
-            inp, out, write, write_5m, write_60m, read = matches[0]
+            inp, out, write, write_5m, write_60m, read = values
             if write != '-' and write_5m == '-' and write_60m == '-':
                 write_note = "Cache-write amount " + write + " AI Credits/1M is excluded from estimates; retention is unverified."
             elif write == '-' and write_5m != '-' and write_60m != '-':
@@ -304,10 +380,20 @@ def snowflake_quotes(payload, aliases, source):
             else:
                 raise ValueError("Snowflake cache-write scope requires review: " + mid)
         else:
-            inp, out, write, read = matches[0]
+            inp, out, write, read = values
             write_note = "Cache-write amount " + write + " AI Credits/1M is excluded from estimates; retention is unverified."
+        if mid in legacy_mids:
+            variant = "preview"
+            stage_note = "Footnote 5 marks these models Preview, subject to Snowflake Preview Terms; account/region access is unverified."
+        elif stages[mid] == "standard":
+            variant = "standard"
+            stage_note = "Snowflake Cortex model availability lists this model as GA in Cortex Inference; account/region access is unverified."
+        else:
+            variant = "preview"
+            stage_note = "Snowflake Cortex model availability lists this model as Public Preview in Cortex Inference, subject to Snowflake Preview Terms; account/region access is unverified."
         records.append(quote('snowflake', mid, [inp, out, read], pdf['source_url'], unit='AI_CREDIT',
-            region="native AI Credit schedule", variant="preview", pricing_notes="Table 6(b), AI Credits per million tokens; distinct from Platform Credits. Footnote 5 marks these models Preview, subject to Snowflake Preview Terms; account/region access is unverified. USD cost depends on global/regional routing and contract discounts. " + write_note))
+            region="native AI Credit schedule", variant=variant,
+            pricing_notes="Table 6(b), AI Credits per million tokens; distinct from Platform Credits. " + stage_note + " USD cost depends on global/regional routing and contract discounts. " + write_note))
     return records
 
 

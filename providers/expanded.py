@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from urllib.parse import urlencode
 
 from .common import Collection, fetch_bytes, fetch_text, provider_aliases, safe_error
-from .comparison_expansion import OVHCLOUD_EUR_CARDS
+from .comparison_expansion import OVHCLOUD_EUR_CARDS, SNOWFLAKE_MODEL_AVAILABILITY, snowflake_needs_availability
 from .policy import excluded_model_ids
 from .pricing_api import MAX_CATALOG_BYTES, encode_payload
 from .openrouter_catalog import complete_model_ids
@@ -166,12 +166,22 @@ class InventoryCollector:
             except Exception as error:
                 fallback = "Model-rate consumption PDF unavailable; billing-guide coverage only. " + safe_error(error)
                 payload["coverage"] = "billing_guide_only; model rates unavailable"
-        body = encode_payload(payload)
-        kind = "api+documentation" if self.adapter != "documents" and (docs or "reviewed_price_cards" in payload) else "documentation" if self.adapter == "documents" else "api"
         bindings = provider_aliases(aliases or {}, self.provider)
         inventory_only = inventory_only_collection(self.provider, bindings)
         records, parse_error = [], None
-        if not inventory_only:
+        if (self.provider == "snowflake" and not inventory_only and "pdf_document" in payload
+                and snowflake_needs_availability(payload["pdf_document"], bindings)):
+            try:
+                # Release-stage witness for bare Table 6(b) rows; keep outside
+                # the native pricing documents while hashing its exact bytes.
+                payload["model_availability"] = dict(source_url=SNOWFLAKE_MODEL_AVAILABILITY,
+                                                     body=fetch_text(SNOWFLAKE_MODEL_AVAILABILITY))
+                urls.append(SNOWFLAKE_MODEL_AVAILABILITY)
+            except Exception as error:
+                parse_error = safe_error(error)
+        body = encode_payload(payload)
+        kind = "api+documentation" if self.adapter != "documents" and (docs or "reviewed_price_cards" in payload) else "documentation" if self.adapter == "documents" else "api"
+        if not inventory_only and parse_error is None:
             try:
                 records = reviewed_quotes(self.provider, payload, bindings, self.fetch_source or self.SOURCE)
             except Exception as error:
