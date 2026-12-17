@@ -51,7 +51,7 @@ Actions and Codex CLI versions are pinned; upgrades to them, model routing, prom
 
 ## Testing and operations
 
-- `python -m unittest discover -s tests -p test_self_heal.py -v` covers boundaries, reflection/path rejection, secret redaction, exact CI/review binding, replacement-run escalation, merge races, and a real recorded Vertex mixed-column replay/regression.
+- `python -m unittest discover -s tests -p test_self_heal.py -v` covers boundaries, reflection/path rejection, secret redaction, exact CI/review binding, publish/CI failure diagnostics, replacement-run escalation, merge races, a real recorded Vertex mixed-column replay/regression, and a policy-excluded OpenAI boundary replay/regression.
 - `npm run check` and `npm run test:e2e` retain the full existing suites.
 - A real paid AI repair/review requires the dedicated API key and enabling the variable. Offline tests/mocks are not described as successful real AI repair runs.
 - To inspect: open the recovery issue and linked workflow, repair PR, exact-head CI and replacement run. If recovery stops, do not repeatedly relaunch the same run; review the reason, fix configuration/semantics manually, and retry ordinary collection.
