@@ -57,6 +57,22 @@ def _tracked_rows(standard, aliases):
         yield model, schema, dict(zip(header, cells))
 
 
+def _recovery_short_context_boundary(preamble, standard):
+    # The publisher reworded its Short/Long band statement. Every accepted
+    # wording must still name the same 272,000 input-token boundary with Long
+    # above it, and must appear in the document preamble or the Standard
+    # section; a missing, re-scoped or differently bounded statement stays an
+    # error rather than a default.
+    statements = (
+        "Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available.",
+        "For models and service tiers with **Long** rates, use **Short** for requests with up to 272,000 input tokens, including cached input. Above 272,000 input tokens, Long rates apply to all input and output tokens in that request.",
+    )
+    for statement in statements:
+        if statement in preamble or statement in standard:
+            return True
+    return False
+
+
 def parse(body, aliases):
     aliases = provider_aliases(aliases, "openai")
     excluded = excluded_model_ids("openai")
@@ -70,8 +86,9 @@ def parse(body, aliases):
     if not units or any(unit.strip() != "Prices per 1M tokens." for unit in units):
         raise ValueError("OpenAI pricing token denominator is missing or changed")
     boundary_legacy = "Short context: ≤272K input tokens. Long context: >272K input tokens."
-    boundary_current = "Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available."
-    boundary_verified = boundary_legacy in body or boundary_current in preamble or boundary_current in standard
+    # Either recorded wording may establish the boundary, but only when it states
+    # the verified 272,000-token split inside the Standard scope.
+    boundary_verified = boundary_legacy in body or _recovery_short_context_boundary(preamble, standard)
     for model, schema, row in _tracked_rows(standard, aliases):
         if schema == frozenset(UNIFORM_HEADER):
             short = [money(row["Input"], optional=True), money(row["Cached input"], optional=True), None, money(row["Output"], optional=True)]
