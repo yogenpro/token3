@@ -133,6 +133,26 @@ class RecoveryPolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             last_good_quotes('vertex', [], [])
 
+    def test_last_good_quotes_respects_policy_exclusions_without_hiding_active_quotes(self):
+        offerings = [
+            {'id': 'openai:keep', 'provider': 'openai', 'provider_model_id': 'gpt-6-luna', 'active': True,
+             'currency': 'USD', 'region': 'global', 'service_tier': 'standard', 'variant': 'standard'},
+            {'id': 'openai:excluded', 'provider': 'openai', 'provider_model_id': 'gpt-5', 'active': True,
+             'currency': 'USD', 'region': 'global', 'service_tier': 'standard', 'variant': 'standard'},
+            {'id': 'openai:inactive', 'provider': 'openai', 'provider_model_id': 'gpt-old', 'active': False,
+             'currency': 'USD', 'region': 'global', 'service_tier': 'standard', 'variant': 'standard'},
+        ]
+        prices = [
+            {'offering_id': 'openai:keep', 'input_per_million': 0.1, 'output_per_million': 0.5, 'source_url': 'https://example.com'},
+            {'offering_id': 'openai:excluded', 'input_per_million': 1.25, 'output_per_million': 10.0, 'source_url': 'https://example.com'},
+        ]
+        all_active = last_good_quotes('openai', offerings, prices)
+        self.assertCountEqual([q['provider_model_id'] for q in all_active], ['gpt-5', 'gpt-6-luna'])
+        filtered = last_good_quotes('openai', offerings, prices, excluded={'gpt-5'})
+        self.assertEqual([q['provider_model_id'] for q in filtered], ['gpt-6-luna'])
+        with self.assertRaises(ValueError):
+            last_good_quotes('openai', offerings, prices, excluded={'gpt-5', 'gpt-6-luna'})
+
 
 class RecoveryOrchestrationTests(unittest.TestCase):
     def setUp(self):
@@ -185,6 +205,44 @@ class RecoveryOrchestrationTests(unittest.TestCase):
             with patch.object(heal, 'api') as api, self.assertRaises(ValueError):
                 heal.finish(SimpleNamespace(directory=directory))
             api.assert_not_called()
+
+    def test_publish_error_surfaces_ci_failure_without_misleading_missing_candidate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            e = evidence()
+            candidate = {'head_sha': SHA, 'ci_run_id': '456', 'pr': 103, 'ci_conclusion': 'failure',
+                         'ci_url': 'https://github.com/yogenpro/token3/actions/runs/456'}
+            heal.save(directory / 'evidence.json', e)
+            heal.save(directory / 'proposal.json', proposal())
+            heal.save(directory / 'candidate.json', candidate)
+            heal.save(directory / 'publish_error.json', {'error': 'Recovery CI did not pass'})
+            with patch.object(heal, 'api') as api, self.assertRaises(ValueError) as ctx:
+                heal.finish(SimpleNamespace(directory=directory))
+            api.assert_not_called()
+            self.assertIn('Recovery CI did not pass', str(ctx.exception))
+            self.assertIn('PR #103', str(ctx.exception))
+            self.assertIn('actions/runs/456', str(ctx.exception))
+            self.assertNotIn('did not produce candidate.json', str(ctx.exception))
+            (directory / 'candidate.json').unlink()
+            heal.save(directory / 'publish_error.json', {'error': 'Unsafe parser reference: os'})
+            with patch.object(heal, 'api') as api, self.assertRaisesRegex(ValueError, 'Unsafe parser reference: os'):
+                heal.finish(SimpleNamespace(directory=directory))
+            api.assert_not_called()
+
+    def test_publish_cli_failure_writes_redacted_publish_error_without_commenting_early(self):
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            heal.save(directory / 'evidence.json', evidence())
+            with patch.dict(os.environ, {'GH_TOKEN': 'TOPSECRET_GH_TOKEN'}), \
+                    patch('sys.argv', ['self_heal', 'publish', '--directory', str(directory)]), \
+                    patch.object(heal, 'publish', side_effect=ValueError('CI failed with TOPSECRET_GH_TOKEN')), \
+                    patch.object(heal, 'comment') as comment, \
+                    self.assertRaises(SystemExit) as ctx:
+                heal.main()
+            self.assertEqual(ctx.exception.code, 1)
+            comment.assert_not_called()
+            saved = heal.load(directory / 'publish_error.json')
+            self.assertEqual(saved, {'error': 'CI failed with [redacted]'})
 
     def test_replacement_dispatch_is_single_and_failure_does_not_close_issue(self):
         e = evidence()
@@ -283,7 +341,7 @@ class RecoveryOrchestrationTests(unittest.TestCase):
         parsed = vertex.parse(body, aliases, date(2026, 10, 8))
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
-            for name in ('providers', 'scripts', 'catalog', 'tests'):
+            for name in ('providers', 'scripts', 'catalog', 'config', 'tests'):
                 shutil.copytree(ROOT / name, directory / name, ignore=shutil.ignore_patterns('__pycache__'))
             test = directory / 'tests/test_recovery_123.py'
             test.write_text('import unittest\nfrom pathlib import Path\nfrom providers import vertex\nfrom scripts.normalize import catalog\n'
@@ -302,6 +360,50 @@ class RecoveryOrchestrationTests(unittest.TestCase):
             with patch.object(heal, 'ROOT', directory):
                 heal.probe(SimpleNamespace(directory=directory / '.recovery'))
                 e['expected'][0]['input_per_million'] = 999
+                heal.save(directory / '.recovery/evidence.json', e)
+                with self.assertRaisesRegex(ValueError, 'Replay changed reviewed'):
+                    heal.probe(SimpleNamespace(directory=directory / '.recovery'))
+
+    def test_policy_excluded_provider_replay_and_scratch_config_in_probe(self):
+        from providers import openai
+        from providers.policy import excluded_model_ids
+        excluded = excluded_model_ids('openai')
+        self.assertTrue(excluded)
+        offerings = heal.load(ROOT / 'data/offerings.json')
+        prices = heal.load(ROOT / 'data/latest_prices.json')
+        expected = last_good_quotes('openai', offerings, prices, excluded=excluded)
+        all_active = last_good_quotes('openai', offerings, prices)
+        self.assertLess(len(expected), len(all_active))
+        # Reproduce the Dec 17 OpenAI wording change over the full Dec 16 Standard table.
+        dec16 = (ROOT / 'tests/fixtures/issues-96-99/openai-pricing.md').read_text()
+        old_sentence = 'Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available.'
+        new_sentence = ('For models and service tiers with **Long** rates, use **Short** for requests with up to '
+                        '272,000 input tokens, including cached input. Above 272,000 input tokens, Long rates '
+                        'apply to all input and output tokens in that request.')
+        self.assertIn(old_sentence, dec16)
+        body = dec16.replace(old_sentence, new_sentence, 1)
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            for name in ('providers', 'scripts', 'catalog', 'config', 'tests'):
+                shutil.copytree(ROOT / name, directory / name, ignore=shutil.ignore_patterns('__pycache__'))
+            base_parser = (ROOT / 'providers/openai.py').read_text().replace(new_sentence, 'UNUSED_BOUNDARY_SENTENCE')
+            e = evidence()
+            e.update(
+                failed_run_id='50059418424',
+                provider='openai',
+                source_payload=body,
+                source_url=openai.SOURCE,
+                source_sha256=hashlib.sha256(body.encode()).hexdigest(),
+                observed_at='2026-12-17T13:07:39Z',
+                authoritative_catalog=False,
+                expected=expected,
+                base_parser=base_parser,
+            )
+            heal.save(directory / '.recovery/evidence.json', e)
+            with patch.object(heal, 'ROOT', directory):
+                heal.probe(SimpleNamespace(directory=directory / '.recovery'))
+                # Without filtering excluded_model_ids, replay must still fail closed.
+                e['expected'] = all_active
                 heal.save(directory / '.recovery/evidence.json', e)
                 with self.assertRaisesRegex(ValueError, 'Replay changed reviewed'):
                     heal.probe(SimpleNamespace(directory=directory / '.recovery'))
@@ -326,12 +428,16 @@ class RecoveryWorkflowTests(unittest.TestCase):
             step_dump = json.dumps(steps)
             self.assertIn('chmod -R a-w .', step_dump)
             self.assertIn('rm -f /etc/sudoers.d/*', step_dump)
-            self.assertIn('rm -rf .git', step_dump)
+            self.assertIn('rm -rf .git data docs/research', step_dump)
             self.assertIn('python3 -m healer fetch-ssm', step_dump)
             self.assertIn('--clear-aws-env', step_dump)
             self.assertIn('python3 -m healer run-backend', step_dump)
             self.assertNotIn('GH_TOKEN', step_dump)
         self.assertIn('--avoid-provider-from', json.dumps(workflow['jobs']['review']['steps']))
+        self.assertIn('has_candidate_artifact', workflow['jobs']['publish']['outputs'])
+        self.assertIn('publish_error.json', json.dumps(workflow['jobs']['publish']['steps']))
+        finalize_candidate = next(s for s in workflow['jobs']['finalize']['steps'] if s.get('with', {}).get('name') == 'self-heal-candidate')
+        self.assertIn("needs.publish.outputs.has_candidate_artifact == 'true'", finalize_candidate['if'])
         for job in workflow['jobs'].values():
             for step in job['steps']:
                 if 'uses' in step:

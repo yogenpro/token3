@@ -171,11 +171,12 @@ def semantic_quotes(records):
     return sorted(quotes, key=lambda row: json.dumps(row, sort_keys=True))
 
 
-def last_good_quotes(provider, offerings, prices):
+def last_good_quotes(provider, offerings, prices, excluded=()):
+    excluded = frozenset(excluded)
     by_id = {row['offering_id']: row for row in prices}
     records = []
     for offering in offerings:
-        if offering['provider'] == provider and offering['active']:
+        if offering['provider'] == provider and offering['active'] and offering['provider_model_id'] not in excluded:
             require(offering['id'] in by_id, "Missing last-good quote")
             records.append(dict(offering, **by_id[offering['id']]))
     require(records, "No reviewed baseline; human review required")
