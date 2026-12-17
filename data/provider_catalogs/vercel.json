@@ -9492,6 +9492,107 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-344fbb00d41111b3b731ecd5",
+      "provider": "vercel",
+      "native_id": "google/gemini-live-1",
+      "kind": "model",
+      "label": "Gemini Live 1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "audio_input_token_cost": "0.000003",
+          "audio_output_token_cost": "0.000012",
+          "input": "0.00000075",
+          "input_cache_read": "0.0000000375",
+          "output": "0.0000045",
+          "web_search": "14"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.00000075",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000045",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000000375",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "audio_input_token_cost",
+          "amount": "0.000003",
+          "currency": "USD",
+          "unit": "audio input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "audio_output_token_cost",
+          "amount": "0.000012",
+          "currency": "USD",
+          "unit": "audio output token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Gemini Live 1",
+        "owned_by": "google",
+        "type": "realtime",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "reasoning",
+          "include_reasoning"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-347dc8273c907ea23d13f841",
       "provider": "vercel",
       "native_id": "anthropic/claude-opus-4.5-batch",
@@ -9685,8 +9786,8 @@
             ]
           }
         ],
-        "zdr": "all",
-        "no_training": "all"
+        "zdr": "some",
+        "no_training": "some"
       },
       "comparison_eligible": false
     },
@@ -12488,6 +12589,60 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-4055047ba8c8162c1ba33c75",
+      "provider": "vercel",
+      "native_id": "meta/muse-image-2.0",
+      "kind": "model",
+      "label": "Muse Image 2.0",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "image": "0.01"
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Muse Image 2.0",
+        "owned_by": "meta",
+        "type": "image",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ]
+          }
+        ],
+        "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-40a619b654c376f5fd0040be",
       "provider": "vercel",
       "native_id": "spacexai/grok-imagine-video-1.5",
@@ -14649,8 +14804,8 @@
             ]
           }
         ],
-        "zdr": "all",
-        "no_training": "all"
+        "zdr": "some",
+        "no_training": "some"
       },
       "comparison_eligible": false
     },
@@ -18584,8 +18739,8 @@
             ]
           }
         ],
-        "zdr": "all",
-        "no_training": "all"
+        "zdr": "some",
+        "no_training": "some"
       },
       "comparison_eligible": false
     },
@@ -21559,6 +21714,67 @@
           ]
         },
         "zdr": "some",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-710fa18cd59b3b3ab4ab9c5a",
+      "provider": "vercel",
+      "native_id": "typesafe-ai/jev-1.16.0",
+      "kind": "model",
+      "label": "Jev 1.16.0",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000000021",
+          "output": "0",
+          "regional": {
+            "us": {
+              "input": "0.000000021"
+            }
+          }
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000000021",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Jev 1.16.0",
+        "owned_by": "typesafe-ai",
+        "type": "evaluation",
+        "context_window": 32000,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "all",
         "no_training": "all"
       },
       "comparison_eligible": false
@@ -28568,62 +28784,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-95a539c84c64782a6fd622ae",
-      "provider": "vercel",
-      "native_id": "langchain/raven-1",
-      "kind": "model",
-      "label": "Raven 1",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0",
-          "output": "0",
-          "request": "0"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Raven 1",
-        "owned_by": "langchain",
-        "type": "evaluation",
-        "context_window": 5000000,
-        "max_tokens": 0,
-        "supported_specifications": [
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "zdr": "none",
-        "no_training": "none"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-95b0346eb8476b66b5bae241",
       "provider": "vercel",
       "native_id": "google/veo-3.1-lite-generate-001",
@@ -30002,6 +30162,68 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-9e3220d2db2d3ba3f990e9a9",
+      "provider": "vercel",
+      "native_id": "meta/muse-video-2.0",
+      "kind": "model",
+      "label": "Muse Video 2.0",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "video_duration_pricing": [
+            {
+              "cost_per_second": "0.08",
+              "resolution": "720p"
+            },
+            {
+              "cost_per_second": "0.08"
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Muse Video 2.0",
+        "owned_by": "meta",
+        "type": "video",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-9e3a7061da01cf7237432caa",
       "provider": "vercel",
       "native_id": "anthropic/claude-opus-4.6",
@@ -30711,6 +30933,99 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-9fd2e5a56486a848c7be57a0",
+      "provider": "vercel",
+      "native_id": "google/gemini-live-duplex-1",
+      "kind": "model",
+      "label": "Gemini Live Duplex 1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.0000015",
+          "input_cache_read": "0.000000075",
+          "output": "0.0000075",
+          "realtime_session_duration_cost_per_second": "0.0015",
+          "web_search": "14"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000015",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000075",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000075",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "realtime_session_duration_cost_per_second",
+          "amount": "0.0015",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Gemini Live Duplex 1",
+        "owned_by": "google",
+        "type": "realtime",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "reasoning",
+          "include_reasoning"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-9fdc9b1c3207fc84fd452dee",
       "provider": "vercel",
       "native_id": "openai/gpt-6-luna-fast",
@@ -31216,7 +31531,7 @@
           ]
         },
         "zdr": "none",
-        "no_training": "all"
+        "no_training": "some"
       },
       "comparison_eligible": false
     },
@@ -42861,7 +43176,7 @@
           }
         ],
         "zdr": "some",
-        "no_training": "all"
+        "no_training": "some"
       },
       "comparison_eligible": false
     },
@@ -43008,8 +43323,8 @@
             ]
           }
         ],
-        "zdr": "all",
-        "no_training": "all"
+        "zdr": "some",
+        "no_training": "some"
       },
       "comparison_eligible": false
     },
@@ -49621,14 +49936,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "89bf0121e70a87f5a17f2a1d14b8d7f7645abdc3a45a37c528b63991519d2dd8",
-  "revision": 80,
-  "changed_at": "2026-12-16T20:19:44Z",
+  "catalog_sha256": "e58748835451de3a1fd8efc46b8ea27b8c3a011884d79c8ee429b2089b8dd12f",
+  "revision": 81,
+  "changed_at": "2026-12-17T13:05:48Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "a15f6dcc66389ff907f7b0a5c6e7703ec82a2013c7f03b3a011b35ee3213f45c",
+  "source_sha256": "e7e1a64638cbc00dcc36e84050038f599562b5b88864190dc42d45cd4eca2a56",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

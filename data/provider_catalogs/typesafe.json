@@ -5,232 +5,9 @@
   "source_kind": "documentation",
   "records": [
     {
-      "id": "typesafe-2c97b8ebf7a206633bb6072b",
+      "id": "typesafe-19442a5444c21c3a7eaabc7a",
       "provider": "typesafe",
-      "native_id": "21c97405c8ea2dd74c2fdc7a",
-      "kind": "document_row",
-      "label": "Input",
-      "scope": {
-        "table": 0,
-        "headings": [
-          "Models",
-          "Current models"
-        ],
-        "tabs": [],
-        "headers": [
-          "",
-          "Jev 1.14",
-          "Jev 1.13"
-        ],
-        "source_url": "https://docs.typesafe.ai/models.md"
-      },
-      "billing": {
-        "cells": [
-          "Input",
-          "Text, images",
-          "Text, images"
-        ],
-        "columns": [
-          "",
-          "Jev 1.14",
-          "Jev 1.13"
-        ],
-        "alignment_verified": true,
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
-      "id": "typesafe-58deb0084383f4f9e695b893",
-      "provider": "typesafe",
-      "native_id": "99ea6a3f305484423d54c58b",
-      "kind": "document_row",
-      "label": "Price (per Btok / per Mtok)",
-      "scope": {
-        "table": 0,
-        "headings": [
-          "Models",
-          "Current models"
-        ],
-        "tabs": [],
-        "headers": [
-          "",
-          "Jev 1.14",
-          "Jev 1.13"
-        ],
-        "source_url": "https://docs.typesafe.ai/models.md"
-      },
-      "billing": {
-        "cells": [
-          "Price (per Btok / per Mtok)",
-          "$42 / $0.042",
-          "$42 / $0.042"
-        ],
-        "columns": [
-          "",
-          "Jev 1.14",
-          "Jev 1.13"
-        ],
-        "alignment_verified": true,
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
-      "id": "typesafe-619e4aa96d652fe0820b356f",
-      "provider": "typesafe",
-      "native_id": "4128190186380889cc09b139",
-      "kind": "document_row",
-      "label": "`jev-preview`",
-      "scope": {
-        "table": 1,
-        "headings": [
-          "Models",
-          "Aliases"
-        ],
-        "tabs": [],
-        "headers": [
-          "Alias",
-          "Points to",
-          "Meaning"
-        ],
-        "source_url": "https://docs.typesafe.ai/models.md"
-      },
-      "billing": {
-        "cells": [
-          "`jev-preview`",
-          "`jev-1.14.0`",
-          "The most recent release, official or not. Moves ahead of `jev-latest` when a preview build is available."
-        ],
-        "columns": [
-          "Alias",
-          "Points to",
-          "Meaning"
-        ],
-        "alignment_verified": true,
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
-      "id": "typesafe-77ebd1532d22ff851d655854",
-      "provider": "typesafe",
-      "native_id": "https://docs.typesafe.ai/models.md",
-      "kind": "document_page",
-      "label": "Public billing/model document",
-      "scope": {
-        "source_url": "https://docs.typesafe.ai/models.md"
-      },
-      "billing": {
-        "text": "---\nagent:\ninstructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\nendpoint: https://docs.typesafe.ai/.well-known/search?q={query}\nmethod: GET\ndocumentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\nDocumentation Index\nFetch the complete documentation index at: https://docs.typesafe.ai/llms.txt\nUse this file to discover all available pages before exploring further.\nModels\nJev is TypeSafe's flagship model and the first System One model (https://docs.typesafe.ai/concepts/system-one.md). Every model on this page is served by the same endpoint, POST /v1/systemone. The request's model field selects which one handles it; see the API reference (https://docs.typesafe.ai/api) for the full request shape.\nCurrent models\nJev 1.14 is the newest Jev release, available from October 14, 2026.\n* Price: You pay per input token. Output tokens are free. A Btok is a billion tokens and an Mtok is a million tokens.\n* Context length: Two limits, the per-request context and the per-question context. See Context length (#context-length). To raise both, see Long context (#long-context).\n* Input: Jev reads natural-language text, sent as a string, a JSON object, or an array of text values. It also reads PNG and JPEG images (https://docs.typesafe.ai/images.md) anywhere in the request. It does not natively accept audio or video (yet). See State (https://docs.typesafe.ai/concepts/state.md) for the shapes state accepts.\n* Question types: Box (https://docs.typesafe.ai/primitives/box.md) questions need Jev 1.14.\nContext length\nJev ingests the state once and evaluates every question against it in parallel. A request has to fit two context limits:\n* Per-request context (per_request_context): the state plus all questions combined.\n* Per-question context (per_question_context): the state plus any one question.\nThere is no separate limit on the number of questions in a request. Any number of questions is allowed as long as the request fits both limits. See Speculative fan-out (https://docs.typesafe.ai/patterns/fan-out.md) for packing many questions into one request, and Model jaggedness (https://docs.typesafe.ai/model-jaggedness.md) for how accuracy shifts as the state grows.\nTo raise both limits, see Long context (#long-context).\nLong context\nLong context is off by default and works on both Jev 1.14 and Jev 1.13. To turn it on, send the TypeSafe-Danger-Zone-Long-Context: true header with each request that needs it. With the header, the per-request context and the per-question context are both 262k tokens. Requests without the header keep the default limits in the table above.\nLong context costs the same per token as any other request. The header only raises the limits: a request that fits the default limits behaves the same with or without it. Jev gets slower and may become less accurate as a request gets longer.\nRate limits\nRate limits are set per organization. Your organization's current limits are in the developer console (https://console.typesafe.ai/rate-limits).\nLimits are measured in tokens per second and requests per second. A request over either limit returns 429 Too Many Requests. Our client SDKs (https://docs.typesafe.ai/sdk.md) retry these requests by default, waiting longer between each attempt, and follow the retry-after header when the response includes one. If you call the HTTP API directly, see Handling rate limits (https://docs.typesafe.ai/api/errors.md#handling-rate-limits).\nHigher limits are available on custom and enterprise plans. To request a higher limit, fill out the rate limit increase request form (https://support.typesafe.ai/forms/rate-limit-increase-request).\nAliases\nAn alias is a model name that points to a versioned model ID. Send it in the model field the same way you send a model ID.\n[!WARNING]\njev-preview currently points to the same model as jev-latest. There is no preview build available right now.\nAn alias moves when a new release ships, so its answers can change without any change to your code. Each response's model field gives the versioned ID that answered, so you can log which model produced each result. If you have tuned confidence thresholds against one version, send that version's ID instead of the alias, and switch to the new version when you are ready.\nCustomizing Jev\nJev is not fine-tuned or LoRA-adapted with customer data. It is trained with RLCD (https://docs.typesafe.ai/introduction/machine-learning-primer.md) to return calibrated decisions, and the same weights serve every account. You shape its answers to your domain through the request rather than through per-account weights:\n* Put your proprietary content, records, and reference material in the state field. See State (https://docs.typesafe.ai/concepts/state.md).\n* Encode your domain rules and boundary cases in the instructions and criteria of each question. See How to build with TypeSafe (https://docs.typesafe.ai/concepts/how-to-build-with-system-one.md) and Advanced: structure (https://docs.typesafe.ai/primitives/advanced.md).\n* Decompose broad judgments into atomic questions and combine the outputs in code. See Composite scoring (https://docs.typesafe.ai/patterns/composite-scoring.md) and the AutoResearch cookbook (https://docs.typesafe.ai/cookbooks/autoresearch_feature_discovery.md) for training a downstream classical model on Jev's probabilities.\nData handling\nJev is not trained on customer requests or responses. See Legal (https://docs.typesafe.ai/legal.md) for the Data Processing Agreement, the Privacy Policy, and details on zero data retention (ZDR) for enterprise customers.\nListing models\nGET /v1/models returns the names your account can send in the model field, each with a description and a release date. It currently lists the aliases. Versioned IDs such as jev-1.14.0 are accepted by the model field whether or not they appear in the list.\nmodels array *required*\nOne entry per model or alias.\nproperties\nname string *required*\nThe model ID or alias, as accepted by the model field.\ndescription string *required*\nWhat the model is for.\nrelease\\_date string *required*\nWhen the model or alias was released.\nSee the Python (https://docs.typesafe.ai/sdk/python/api/clients/sync.md#typesafe_sdk.Models.list) and JavaScript (https://docs.typesafe.ai/sdk/javascript/api/interfaces/Models.md) SDK references for the full method signatures.\nThis documentation is built and hosted on Mintlify (https://mintlify.com), a developer documentation platform.",
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {
-        "table_alignment_verified": false
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "typesafe-7a54ec040bcd315dcf94f6e3",
-      "provider": "typesafe",
-      "native_id": "61999eb4fe311ee79c77c0db",
-      "kind": "document_row",
-      "label": "Question types",
-      "scope": {
-        "table": 0,
-        "headings": [
-          "Models",
-          "Current models"
-        ],
-        "tabs": [],
-        "headers": [
-          "",
-          "Jev 1.14",
-          "Jev 1.13"
-        ],
-        "source_url": "https://docs.typesafe.ai/models.md"
-      },
-      "billing": {
-        "cells": [
-          "Question types",
-          "Choice, Score, Noul, Box",
-          "Choice, Score, Noul"
-        ],
-        "columns": [
-          "",
-          "Jev 1.14",
-          "Jev 1.13"
-        ],
-        "alignment_verified": true,
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
-      "id": "typesafe-97ea28efdcb18dfbc70d35fa",
-      "provider": "typesafe",
-      "native_id": "jev-1.14.0",
-      "kind": "model",
-      "label": "Jev 1.14",
-      "scope": {
-        "source_url": "https://docs.typesafe.ai/models.md",
-        "billing_product": "typed_decision"
-      },
-      "billing": {
-        "rules": {
-          "Model ID": "`jev-1.14.0`",
-          "Price (per Btok / per Mtok)": "$42 / $0.042",
-          "Context length": "64k per-request / 32k per-question",
-          "Input": "Text, images",
-          "Question types": "Choice, Score, Noul, Box"
-        },
-        "interpretation": "Explicit transposed model ID and original column fields; currency, limits and rates remain unparsed."
-      },
-      "rates": [],
-      "metadata": {
-        "source_model_id": "jev-1.14.0"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "typesafe-a3978f35c0348c140ad44146",
-      "provider": "typesafe",
-      "native_id": "jev-1.13.0",
-      "kind": "model",
-      "label": "Jev 1.13",
-      "scope": {
-        "source_url": "https://docs.typesafe.ai/models.md",
-        "billing_product": "typed_decision"
-      },
-      "billing": {
-        "rules": {
-          "Model ID": "`jev-1.13.0`",
-          "Price (per Btok / per Mtok)": "$42 / $0.042",
-          "Context length": "64k per-request / 32k per-question",
-          "Input": "Text, images",
-          "Question types": "Choice, Score, Noul"
-        },
-        "interpretation": "Explicit transposed model ID and original column fields; currency, limits and rates remain unparsed."
-      },
-      "rates": [],
-      "metadata": {
-        "source_model_id": "jev-1.13.0"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "typesafe-c7b7b5c12cbf8b43331668b1",
-      "provider": "typesafe",
-      "native_id": "462a8c1a12ee3b51aaf5f01f",
+      "native_id": "18b888de51262e6a1377de89",
       "kind": "document_row",
       "label": "`jev-latest`",
       "scope": {
@@ -251,7 +28,7 @@
         "cells": [
           "`jev-latest`",
           "`jev-1.14.0`",
-          "The most recent stable, official release. The default in our client SDKs, and the name the examples in these docs use."
+          "The latest stable release and the default in our client SDKs."
         ],
         "columns": [
           "Alias",
@@ -266,11 +43,11 @@
       "comparison_eligible": false
     },
     {
-      "id": "typesafe-e104eea490493962f165023f",
+      "id": "typesafe-2b05a91905a186c984bed078",
       "provider": "typesafe",
-      "native_id": "d32dd3ed259ac75941b9cd3b",
+      "native_id": "5a967b17bf89a74153ce8867",
       "kind": "document_row",
-      "label": "Context length",
+      "label": "Input",
       "scope": {
         "table": 0,
         "headings": [
@@ -280,6 +57,7 @@
         "tabs": [],
         "headers": [
           "",
+          "Jev 1.16",
           "Jev 1.14",
           "Jev 1.13"
         ],
@@ -287,12 +65,14 @@
       },
       "billing": {
         "cells": [
-          "Context length",
-          "64k per-request / 32k per-question",
-          "64k per-request / 32k per-question"
+          "Input",
+          "Text, images",
+          "Text, images",
+          "Text, images"
         ],
         "columns": [
           "",
+          "Jev 1.16",
           "Jev 1.14",
           "Jev 1.13"
         ],
@@ -304,9 +84,55 @@
       "comparison_eligible": false
     },
     {
-      "id": "typesafe-ffced07d7a494b718e9de968",
+      "id": "typesafe-77ebd1532d22ff851d655854",
       "provider": "typesafe",
-      "native_id": "a4c83a39b12b20d874259f3f",
+      "native_id": "https://docs.typesafe.ai/models.md",
+      "kind": "document_page",
+      "label": "Public billing/model document",
+      "scope": {
+        "source_url": "https://docs.typesafe.ai/models.md"
+      },
+      "billing": {
+        "text": "---\nagent:\ninstructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\nendpoint: https://docs.typesafe.ai/.well-known/search?q={query}\nmethod: GET\ndocumentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\nDocumentation Index\nFetch the complete documentation index at: https://docs.typesafe.ai/llms.txt\nUse this file to discover all available pages before exploring further.\nModels\nJev is TypeSafe's flagship model and the first System One model (https://docs.typesafe.ai/concepts/system-one.md). Use the model field in POST /v1/systemone (https://docs.typesafe.ai/api) to select a model.\nCurrent models\n[!NOTE]\n50% off Jev 1.16 API usage through December 31, 2026 (UTC).\nThe introductory rate for jev-1.16.0 is $0.021 per million input tokens. The standard rate of $0.042 per million input tokens applies automatically starting January 1, 2027 at 00:00 UTC. Output tokens remain free.\n* Price: You pay per input token. Output tokens are free. A Btok is a billion tokens and an Mtok is a million tokens.\n* Context length: Two limits, the per-request context and the per-question context. See Context length (#context-length). To raise both, see Long context (#long-context).\n* Input: Jev reads natural-language text, sent as a string, a JSON object, or an array of text values. It also reads PNG and JPEG images (https://docs.typesafe.ai/images.md) anywhere in the request. It does not natively accept audio or video (yet). See State (https://docs.typesafe.ai/concepts/state.md) for the shapes state accepts.\n* Question types: Box (https://docs.typesafe.ai/primitives/box.md) questions require Jev 1.14 or later.\nLong-term support\nJev 1.16 (jev-1.16.0) is our first LTSafe model. We guarantee a 24-month lifespan from its December 16, 2026 launch, through at least December 16, 2028.\nAdditionally, we’ll give you at least 12 months’ notice before retiring Jev 1.16 or any future LTSafe model.\nPin the model ID (#pinning-a-model-version) to keep using the same version when an alias moves. If you’ve tuned confidence thresholds, check them against your own data before switching versions.\nRegional endpoints\nBy default, api.typesafe.ai routes requests based on your location and current service load. Processing regions can vary between requests.\nFor US-only processing, use api.us.typesafe.ai. Requests to this endpoint cost 1.1× the model’s rate. See Regional endpoints (https://docs.typesafe.ai/api/regional-endpoints.md) for configuration examples.\nContext length\nJev ingests the state once and evaluates every question against it in parallel. A request has to fit two context limits:\n* Per-request context (per_request_context): the state plus all questions combined.\n* Per-question context (per_question_context): the state plus any one question.\nThere is no separate limit on the number of questions in a request. Any number of questions is allowed as long as the request fits both limits. See Speculative fan-out (https://docs.typesafe.ai/patterns/fan-out.md) for packing many questions into one request, and Model jaggedness (https://docs.typesafe.ai/model-jaggedness.md) for how accuracy shifts as the state grows.\nTo raise both limits, see Long context (#long-context).\nLong context\nLong context is off by default and works on Jev 1.16, Jev 1.14, and Jev 1.13. It remains an opt-in Danger Zone feature. To turn it on, send the TypeSafe-Danger-Zone-Long-Context: true header with each request that needs it. With the header, the per-request context and the per-question context are both 262k tokens. Requests without the header keep the default limits in the table above.\nLong context costs the same per token as any other request. The header only raises the limits: a request that fits the default limits behaves the same with or without it. Jev 1.16 improves long-context handling, though Jev still gets slower and may become less accurate as a request gets longer.\nRate limits\nRate limits are set per organization. Your organization's current limits are in the developer console (https://console.typesafe.ai/rate-limits).\nLimits are measured in tokens per second and requests per second. A request over either limit returns 429 Too Many Requests. Our client SDKs (https://docs.typesafe.ai/sdk.md) retry these requests by default, waiting longer between each attempt, and follow the retry-after header when the response includes one. If you call the HTTP API directly, see Handling rate limits (https://docs.typesafe.ai/api/errors.md#handling-rate-limits).\nHigher limits are available on custom and enterprise plans. To request a higher limit, fill out the rate limit increase request form (https://support.typesafe.ai/forms/rate-limit-increase-request).\nAliases\nAn alias is a model name that points to a versioned model ID. Send it in the model field the same way you send a model ID.\nAliases move when TypeSafe updates the target release, so answers from an alias can change without any change to your code. Each response's model field returns the versioned ID that answered (for example, jev-1.16.0), so you can log which model produced each result. You can also call GET /v1/models (#listing-models) to inspect the aliases available to your account.\nPinning a model version\nFor production workloads, send a versioned model ID such as jev-1.16.0 instead of an alias. This matters most when you have tuned probability or confidence thresholds against a specific release. Pinning keeps your code on the same model weights until you test a newer version on your own data and switch on your own schedule.\nYou can also set TYPESAFE_DEFAULT_MODEL=\"jev-1.16.0\" in your environment to pin the default model for both the Python and JavaScript SDKs.\nCustomizing Jev\nJev is not fine-tuned or LoRA-adapted with customer data. It is trained with RLCD (https://docs.typesafe.ai/introduction/machine-learning-primer.md) to return calibrated decisions, and the same weights serve every account. You shape its answers to your domain through the request rather than through per-account weights:\n* Put your proprietary content, records, and reference material in the state field. See State (https://docs.typesafe.ai/concepts/state.md).\n* Encode your domain rules and boundary cases in the instructions and criteria of each question. See How to build with TypeSafe (https://docs.typesafe.ai/concepts/how-to-build-with-system-one.md) and Advanced: structure (https://docs.typesafe.ai/primitives/advanced.md).\n* Decompose broad judgments into atomic questions and combine the outputs in code. See Composite scoring (https://docs.typesafe.ai/patterns/composite-scoring.md) and the AutoResearch cookbook (https://docs.typesafe.ai/cookbooks/autoresearch_feature_discovery.md) for training a downstream classical model on Jev's probabilities.\nData handling\nJev is not trained on customer requests or responses. See Legal (https://docs.typesafe.ai/legal.md) for the Data Processing Agreement, the Privacy Policy, and details on zero data retention (ZDR) for enterprise customers.\nListing models\nGET /v1/models returns the names your account can send in the model field, each with a description and a release date. It currently lists the aliases. Versioned IDs such as jev-1.16.0 and jev-1.14.0 are accepted by the model field whether or not they appear in the list.\nmodels array *required*\nOne entry per model or alias.\nproperties\nname string *required*\nThe model ID or alias, as accepted by the model field.\ndescription string *required*\nWhat the model is for.\nrelease\\_date string *required*\nWhen the model or alias was released.\nSee the Python (https://docs.typesafe.ai/sdk/python/api/clients/sync.md#typesafe_sdk.Models.list) and JavaScript (https://docs.typesafe.ai/sdk/javascript/api/interfaces/Models.md) SDK references for the full method signatures.\nThis documentation is built and hosted on Mintlify (https://mintlify.com), a developer documentation platform.",
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {
+        "table_alignment_verified": false
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-97ea28efdcb18dfbc70d35fa",
+      "provider": "typesafe",
+      "native_id": "jev-1.14.0",
+      "kind": "model",
+      "label": "Jev 1.14",
+      "scope": {
+        "source_url": "https://docs.typesafe.ai/models.md",
+        "billing_product": "typed_decision"
+      },
+      "billing": {
+        "rules": {
+          "Model ID": "`jev-1.14.0`",
+          "Long-term support": "—",
+          "Standard price (per Btok / per Mtok)": "$42 / $0.042",
+          "Context length": "64k per-request / 32k per-question",
+          "Input": "Text, images",
+          "Question types": "Choice, Score, Noul, Box"
+        },
+        "interpretation": "Explicit transposed model ID and original column fields; currency, limits and rates remain unparsed."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "jev-1.14.0"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-99e562c85bfb3d580a53e8f7",
+      "provider": "typesafe",
+      "native_id": "8dd29da6a6c362e298aef344",
       "kind": "document_row",
       "label": "Model ID",
       "scope": {
@@ -318,6 +144,7 @@
         "tabs": [],
         "headers": [
           "",
+          "Jev 1.16",
           "Jev 1.14",
           "Jev 1.13"
         ],
@@ -326,11 +153,269 @@
       "billing": {
         "cells": [
           "Model ID",
+          "`jev-1.16.0`",
           "`jev-1.14.0`",
           "`jev-1.13.0`"
         ],
         "columns": [
           "",
+          "Jev 1.16",
+          "Jev 1.14",
+          "Jev 1.13"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-a3978f35c0348c140ad44146",
+      "provider": "typesafe",
+      "native_id": "jev-1.13.0",
+      "kind": "model",
+      "label": "Jev 1.13",
+      "scope": {
+        "source_url": "https://docs.typesafe.ai/models.md",
+        "billing_product": "typed_decision"
+      },
+      "billing": {
+        "rules": {
+          "Model ID": "`jev-1.13.0`",
+          "Long-term support": "—",
+          "Standard price (per Btok / per Mtok)": "$42 / $0.042",
+          "Context length": "64k per-request / 32k per-question",
+          "Input": "Text, images",
+          "Question types": "Choice, Score, Noul"
+        },
+        "interpretation": "Explicit transposed model ID and original column fields; currency, limits and rates remain unparsed."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "jev-1.13.0"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-a4159290abfd0093682841f5",
+      "provider": "typesafe",
+      "native_id": "de5449fcd5d70b9984395e5f",
+      "kind": "document_row",
+      "label": "Question types",
+      "scope": {
+        "table": 0,
+        "headings": [
+          "Models",
+          "Current models"
+        ],
+        "tabs": [],
+        "headers": [
+          "",
+          "Jev 1.16",
+          "Jev 1.14",
+          "Jev 1.13"
+        ],
+        "source_url": "https://docs.typesafe.ai/models.md"
+      },
+      "billing": {
+        "cells": [
+          "Question types",
+          "Choice, Score, Noul, Box",
+          "Choice, Score, Noul, Box",
+          "Choice, Score, Noul"
+        ],
+        "columns": [
+          "",
+          "Jev 1.16",
+          "Jev 1.14",
+          "Jev 1.13"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-a55111ae71385f523e9acfc8",
+      "provider": "typesafe",
+      "native_id": "jev-1.16.0",
+      "kind": "model",
+      "label": "Jev 1.16",
+      "scope": {
+        "source_url": "https://docs.typesafe.ai/models.md",
+        "billing_product": "typed_decision"
+      },
+      "billing": {
+        "rules": {
+          "Model ID": "`jev-1.16.0`",
+          "Long-term support": "[LTSafe](#long-term-support) (24 months)",
+          "Standard price (per Btok / per Mtok)": "$42 / $0.042",
+          "Context length": "64k per-request / 32k per-question",
+          "Input": "Text, images",
+          "Question types": "Choice, Score, Noul, Box"
+        },
+        "interpretation": "Explicit transposed model ID and original column fields; currency, limits and rates remain unparsed."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "jev-1.16.0"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-b6cc49a4ba472ef264c73a80",
+      "provider": "typesafe",
+      "native_id": "1de6b1070b917d1d531e59ca",
+      "kind": "document_row",
+      "label": "`jev-preview`",
+      "scope": {
+        "table": 1,
+        "headings": [
+          "Models",
+          "Aliases"
+        ],
+        "tabs": [],
+        "headers": [
+          "Alias",
+          "Points to",
+          "Meaning"
+        ],
+        "source_url": "https://docs.typesafe.ai/models.md"
+      },
+      "billing": {
+        "cells": [
+          "`jev-preview`",
+          "`jev-1.16.0`",
+          "The latest preview when available. Otherwise it tracks `jev-latest`."
+        ],
+        "columns": [
+          "Alias",
+          "Points to",
+          "Meaning"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-c375688d7849fcd77b401a7a",
+      "provider": "typesafe",
+      "native_id": "b5186729bf2381740aace08a",
+      "kind": "document_row",
+      "label": "Standard price (per Btok / per Mtok)",
+      "scope": {
+        "table": 0,
+        "headings": [
+          "Models",
+          "Current models"
+        ],
+        "tabs": [],
+        "headers": [
+          "",
+          "Jev 1.16",
+          "Jev 1.14",
+          "Jev 1.13"
+        ],
+        "source_url": "https://docs.typesafe.ai/models.md"
+      },
+      "billing": {
+        "cells": [
+          "Standard price (per Btok / per Mtok)",
+          "$42 / $0.042",
+          "$42 / $0.042",
+          "$42 / $0.042"
+        ],
+        "columns": [
+          "",
+          "Jev 1.16",
+          "Jev 1.14",
+          "Jev 1.13"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-e3e863d3647938257fb55fd5",
+      "provider": "typesafe",
+      "native_id": "37737a5a207e3361b5ef2c29",
+      "kind": "document_row",
+      "label": "Context length",
+      "scope": {
+        "table": 0,
+        "headings": [
+          "Models",
+          "Current models"
+        ],
+        "tabs": [],
+        "headers": [
+          "",
+          "Jev 1.16",
+          "Jev 1.14",
+          "Jev 1.13"
+        ],
+        "source_url": "https://docs.typesafe.ai/models.md"
+      },
+      "billing": {
+        "cells": [
+          "Context length",
+          "64k per-request / 32k per-question",
+          "64k per-request / 32k per-question",
+          "64k per-request / 32k per-question"
+        ],
+        "columns": [
+          "",
+          "Jev 1.16",
+          "Jev 1.14",
+          "Jev 1.13"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "typesafe-f6720e63891965f1f5f94af5",
+      "provider": "typesafe",
+      "native_id": "f9568c9bd6dd8e6fc4750920",
+      "kind": "document_row",
+      "label": "Long-term support",
+      "scope": {
+        "table": 0,
+        "headings": [
+          "Models",
+          "Current models"
+        ],
+        "tabs": [],
+        "headers": [
+          "",
+          "Jev 1.16",
+          "Jev 1.14",
+          "Jev 1.13"
+        ],
+        "source_url": "https://docs.typesafe.ai/models.md"
+      },
+      "billing": {
+        "cells": [
+          "Long-term support",
+          "[LTSafe](#long-term-support) (24 months)",
+          "—",
+          "—"
+        ],
+        "columns": [
+          "",
+          "Jev 1.16",
           "Jev 1.14",
           "Jev 1.13"
         ],
@@ -352,34 +437,44 @@
     "https://docs.typesafe.ai/models.md: * Per-request context (per_request_context): the state plus all questions combined.",
     "https://docs.typesafe.ai/models.md: * Price: You pay per input token. Output tokens are free. A Btok is a billion tokens and an Mtok is a million tokens.",
     "https://docs.typesafe.ai/models.md: * Put your proprietary content, records, and reference material in the state field. See State (https://docs.typesafe.ai/concepts/state.md).",
-    "https://docs.typesafe.ai/models.md: * Question types: Box (https://docs.typesafe.ai/primitives/box.md) questions need Jev 1.14.",
+    "https://docs.typesafe.ai/models.md: * Question types: Box (https://docs.typesafe.ai/primitives/box.md) questions require Jev 1.14 or later.",
     "https://docs.typesafe.ai/models.md: ---",
+    "https://docs.typesafe.ai/models.md: 50% off Jev 1.16 API usage through December 31, 2026 (UTC).",
+    "https://docs.typesafe.ai/models.md: Additionally, we’ll give you at least 12 months’ notice before retiring Jev 1.16 or any future LTSafe model.",
     "https://docs.typesafe.ai/models.md: Aliases",
+    "https://docs.typesafe.ai/models.md: Aliases move when TypeSafe updates the target release, so answers from an alias can change without any change to your code. Each response's model field returns the versioned ID that answered (for example, jev-1.16.0), so you can log which model produced each result. You can also call GET /v1/models (#listing-models) to inspect the aliases available to your account.",
     "https://docs.typesafe.ai/models.md: An alias is a model name that points to a versioned model ID. Send it in the model field the same way you send a model ID.",
-    "https://docs.typesafe.ai/models.md: An alias moves when a new release ships, so its answers can change without any change to your code. Each response's model field gives the versioned ID that answered, so you can log which model produced each result. If you have tuned confidence thresholds against one version, send that version's ID instead of the alias, and switch to the new version when you are ready.",
+    "https://docs.typesafe.ai/models.md: By default, api.typesafe.ai routes requests based on your location and current service load. Processing regions can vary between requests.",
     "https://docs.typesafe.ai/models.md: Context length",
     "https://docs.typesafe.ai/models.md: Current models",
     "https://docs.typesafe.ai/models.md: Customizing Jev",
     "https://docs.typesafe.ai/models.md: Data handling",
     "https://docs.typesafe.ai/models.md: Documentation Index",
     "https://docs.typesafe.ai/models.md: Fetch the complete documentation index at: https://docs.typesafe.ai/llms.txt",
-    "https://docs.typesafe.ai/models.md: GET /v1/models returns the names your account can send in the model field, each with a description and a release date. It currently lists the aliases. Versioned IDs such as jev-1.14.0 are accepted by the model field whether or not they appear in the list.",
+    "https://docs.typesafe.ai/models.md: For US-only processing, use api.us.typesafe.ai. Requests to this endpoint cost 1.1× the model’s rate. See Regional endpoints (https://docs.typesafe.ai/api/regional-endpoints.md) for configuration examples.",
+    "https://docs.typesafe.ai/models.md: For production workloads, send a versioned model ID such as jev-1.16.0 instead of an alias. This matters most when you have tuned probability or confidence thresholds against a specific release. Pinning keeps your code on the same model weights until you test a newer version on your own data and switch on your own schedule.",
+    "https://docs.typesafe.ai/models.md: GET /v1/models returns the names your account can send in the model field, each with a description and a release date. It currently lists the aliases. Versioned IDs such as jev-1.16.0 and jev-1.14.0 are accepted by the model field whether or not they appear in the list.",
     "https://docs.typesafe.ai/models.md: Higher limits are available on custom and enterprise plans. To request a higher limit, fill out the rate limit increase request form (https://support.typesafe.ai/forms/rate-limit-increase-request).",
-    "https://docs.typesafe.ai/models.md: Jev 1.14 is the newest Jev release, available from October 14, 2026.",
+    "https://docs.typesafe.ai/models.md: Jev 1.16 (jev-1.16.0) is our first LTSafe model. We guarantee a 24-month lifespan from its December 16, 2026 launch, through at least December 16, 2028.",
     "https://docs.typesafe.ai/models.md: Jev ingests the state once and evaluates every question against it in parallel. A request has to fit two context limits:",
-    "https://docs.typesafe.ai/models.md: Jev is TypeSafe's flagship model and the first System One model (https://docs.typesafe.ai/concepts/system-one.md). Every model on this page is served by the same endpoint, POST /v1/systemone. The request's model field selects which one handles it; see the API reference (https://docs.typesafe.ai/api) for the full request shape.",
+    "https://docs.typesafe.ai/models.md: Jev is TypeSafe's flagship model and the first System One model (https://docs.typesafe.ai/concepts/system-one.md). Use the model field in POST /v1/systemone (https://docs.typesafe.ai/api) to select a model.",
     "https://docs.typesafe.ai/models.md: Jev is not fine-tuned or LoRA-adapted with customer data. It is trained with RLCD (https://docs.typesafe.ai/introduction/machine-learning-primer.md) to return calibrated decisions, and the same weights serve every account. You shape its answers to your domain through the request rather than through per-account weights:",
     "https://docs.typesafe.ai/models.md: Jev is not trained on customer requests or responses. See Legal (https://docs.typesafe.ai/legal.md) for the Data Processing Agreement, the Privacy Policy, and details on zero data retention (ZDR) for enterprise customers.",
     "https://docs.typesafe.ai/models.md: Limits are measured in tokens per second and requests per second. A request over either limit returns 429 Too Many Requests. Our client SDKs (https://docs.typesafe.ai/sdk.md) retry these requests by default, waiting longer between each attempt, and follow the retry-after header when the response includes one. If you call the HTTP API directly, see Handling rate limits (https://docs.typesafe.ai/api/errors.md#handling-rate-limits).",
     "https://docs.typesafe.ai/models.md: Listing models",
     "https://docs.typesafe.ai/models.md: Long context",
-    "https://docs.typesafe.ai/models.md: Long context costs the same per token as any other request. The header only raises the limits: a request that fits the default limits behaves the same with or without it. Jev gets slower and may become less accurate as a request gets longer.",
-    "https://docs.typesafe.ai/models.md: Long context is off by default and works on both Jev 1.14 and Jev 1.13. To turn it on, send the TypeSafe-Danger-Zone-Long-Context: true header with each request that needs it. With the header, the per-request context and the per-question context are both 262k tokens. Requests without the header keep the default limits in the table above.",
+    "https://docs.typesafe.ai/models.md: Long context costs the same per token as any other request. The header only raises the limits: a request that fits the default limits behaves the same with or without it. Jev 1.16 improves long-context handling, though Jev still gets slower and may become less accurate as a request gets longer.",
+    "https://docs.typesafe.ai/models.md: Long context is off by default and works on Jev 1.16, Jev 1.14, and Jev 1.13. It remains an opt-in Danger Zone feature. To turn it on, send the TypeSafe-Danger-Zone-Long-Context: true header with each request that needs it. With the header, the per-request context and the per-question context are both 262k tokens. Requests without the header keep the default limits in the table above.",
+    "https://docs.typesafe.ai/models.md: Long-term support",
     "https://docs.typesafe.ai/models.md: Models",
     "https://docs.typesafe.ai/models.md: One entry per model or alias.",
+    "https://docs.typesafe.ai/models.md: Pin the model ID (#pinning-a-model-version) to keep using the same version when an alias moves. If you’ve tuned confidence thresholds, check them against your own data before switching versions.",
+    "https://docs.typesafe.ai/models.md: Pinning a model version",
     "https://docs.typesafe.ai/models.md: Rate limits",
     "https://docs.typesafe.ai/models.md: Rate limits are set per organization. Your organization's current limits are in the developer console (https://console.typesafe.ai/rate-limits).",
+    "https://docs.typesafe.ai/models.md: Regional endpoints",
     "https://docs.typesafe.ai/models.md: See the Python (https://docs.typesafe.ai/sdk/python/api/clients/sync.md#typesafe_sdk.Models.list) and JavaScript (https://docs.typesafe.ai/sdk/javascript/api/interfaces/Models.md) SDK references for the full method signatures.",
+    "https://docs.typesafe.ai/models.md: The introductory rate for jev-1.16.0 is $0.021 per million input tokens. The standard rate of $0.042 per million input tokens applies automatically starting January 1, 2027 at 00:00 UTC. Output tokens remain free.",
     "https://docs.typesafe.ai/models.md: The model ID or alias, as accepted by the model field.",
     "https://docs.typesafe.ai/models.md: There is no separate limit on the number of questions in a request. Any number of questions is allowed as long as the request fits both limits. See Speculative fan-out (https://docs.typesafe.ai/patterns/fan-out.md) for packing many questions into one request, and Model jaggedness (https://docs.typesafe.ai/model-jaggedness.md) for how accuracy shifts as the state grows.",
     "https://docs.typesafe.ai/models.md: This documentation is built and hosted on Mintlify (https://mintlify.com), a developer documentation platform.",
@@ -387,26 +482,26 @@
     "https://docs.typesafe.ai/models.md: Use this file to discover all available pages before exploring further.",
     "https://docs.typesafe.ai/models.md: What the model is for.",
     "https://docs.typesafe.ai/models.md: When the model or alias was released.",
-    "https://docs.typesafe.ai/models.md: [!WARNING]",
+    "https://docs.typesafe.ai/models.md: You can also set TYPESAFE_DEFAULT_MODEL=\"jev-1.16.0\" in your environment to pin the default model for both the Python and JavaScript SDKs.",
+    "https://docs.typesafe.ai/models.md: [!NOTE]",
     "https://docs.typesafe.ai/models.md: agent:",
     "https://docs.typesafe.ai/models.md: description string *required*",
     "https://docs.typesafe.ai/models.md: documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/",
     "https://docs.typesafe.ai/models.md: endpoint: https://docs.typesafe.ai/.well-known/search?q={query}",
     "https://docs.typesafe.ai/models.md: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.",
-    "https://docs.typesafe.ai/models.md: jev-preview currently points to the same model as jev-latest. There is no preview build available right now.",
     "https://docs.typesafe.ai/models.md: method: GET",
     "https://docs.typesafe.ai/models.md: models array *required*",
     "https://docs.typesafe.ai/models.md: name string *required*",
     "https://docs.typesafe.ai/models.md: properties",
     "https://docs.typesafe.ai/models.md: release\\_date string *required*"
   ],
-  "catalog_sha256": "766f00a1500d6e396b767e91bc510dd37399c97b1467ede1914e449123087f9d",
-  "revision": 7,
-  "changed_at": "2026-12-11T23:31:19Z",
+  "catalog_sha256": "1484e9713197886083151d3f6d2b24af203d76acd916894cd8e4c98337466b40",
+  "revision": 8,
+  "changed_at": "2026-12-17T13:05:48Z",
   "source_url": "https://docs.typesafe.ai/models.md",
   "source_urls": [
     "https://docs.typesafe.ai/models.md"
   ],
-  "source_sha256": "6908c63abba57bc913d9a2e2d63921b00a7558bd47d0afe6654b2824bc9d4dd5",
+  "source_sha256": "956814542b418bf80ef50befbd4f5b70d6c88f643f1fa54b91862db99a444da1",
   "archive_reference": null
 }

@@ -384,8 +384,8 @@
         "cells": [
           "Dreamina\\-Seedance\\-2.6\\-flash",
           "Not supported",
-          "$0.875\\-$3.402<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
-          "$2.187\\-$8.505<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
+          "$0.525\\-$2.041<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
+          "$1.050\\-$4.082<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
           "Not supported"
         ],
         "columns": [
@@ -960,7 +960,7 @@
         "source_url": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md"
       },
       "billing": {
-        "text": "Features and unit prices vary with model services. This topic introduces the billing formulas and unit prices for each model to help you check and compare model prices.\nTip\nTo learn about the billing method and detailed billing rules, see Model service billing (https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-service-pricing).\ntip\nPricing notes：\\* Unless otherwise specified, prices use the following units:\n\\* Token prices are USD per million tokens. Cache\\-storage prices are USD per million tokens per hour.\n\\* Image generation prices are per image.\n\\* 3D generation prices are per call.\n* > The peak and off\\-peak hours for DeepSeek\\-V4.1\\-Flash series models are as follows:\n* > Peak hours: (UTC+8) Monday to Friday, 09:00\\-12:00 and 14:00\\-18:00.\n* > Off\\-peak hours: All times other than the peak hours listed above are off\\-peak hours.\nLarge language models\nPricing\nNon\\-audio input\nStandard\nFast\nFlex\nBatch\nAudio input\nAudio input prices are listed by inference tier below. Output token prices are listed in the tables above.\nStandard\nFast\nFlex\nBilling rules\n* Standard:  Cost = Input unit price × input tokens + Cached input unit price × cached input tokens + Cache-storage unit price × cache-storage tokens × duration + Output unit price × output tokens\n* Flex:  Input and output prices are approximately 50% of Standard prices. Cached input prices are the same as Standard prices. Flex supports implicit caching only, with no cache\\-storage fee.\n* Batch:  Cost = Input unit price × input tokens + Cached input unit price × cached input tokens + Output unit price × output tokens. Some models support transparent prefix caching without additional configuration.\n* Tiered billing:  For models with prompt\\-length tiers, prices are determined by the prompt length of each request.\nBilling examples\nA request to seed-2-0-lite-260428 with 200K input tokens and 14K output tokens uses the (128, 256]K pricing tier.\nVideo generation models\nPricing\nTip\nVideo pricing is determined by both the token rate and token consumption. Under otherwise identical conditions:\n* > A video generated at a higher resolution costs more than one generated at a lower resolution.\n* > A video generated with video input costs more than one generated without video input.\nYou can use the Seedance\\-2.0 Series Pricing Calculator (https://bytedance.larkoffice.com/share/base/form/shrcnIHSU1yg0GtzCX4pyW3g3yb) and Seedance\\-2.5 Series Pricing Calculator (https://bytedance.larkoffice.com/share/base/form/shrcnIYBa28VajWRTpAPEwR4icf) to estimate the cost of each video.\nInput without video\nInput with video\nBilling rules\n* You are only charged for successfully generated videos. No fee is charged if generation fails due to reasons such as content moderation.\n* Estimated video price:  Token unit price × token consumption\n* Estimated token consumption:  (Input video duration + output video duration) × output video width × output video height × output video frame rate / 1024\n* Some models support Draft mode:\n* Dreamina\\-Seedance\\-2.5 generates Draft videos at a fixed 480p resolution. The token consumption and token rate are the same as normal 480p videos.\n* Seedance\\-1.5\\-pro uses the following formula: Draft video token consumption = Estimated normal video token consumption × conversion factor. The conversion factor is 0.7 for silent videos and 0.6 for videos with audio.\n* Token consumption values are estimates. Actual consumption is determined by usage.completion_tokens in the API response.\nMinimum token consumption\nFor the Dreamina\\-Seedance\\-2.0 series and Dreamina\\-Seedance\\-2.5 series, minimum token consumption applies when the input includes video:\n* > If estimated token consumption is below the minimum, the video is billed at the minimum token consumption.\n* > The minimum depends on resolution, aspect ratio, and output duration. Check the Dreamina\\-Seedance\\-2.0 series minimum token consumption table (https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblnV1KjhYJO12Zh&view=vewWPcN5zJ) or Dreamina\\-Seedance\\-2.5 minimum token consumption table (https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblTUnmKaxBSqpU7&view=vewpCgsiHf).\nBilling examples\nThe following estimated prices illustrate typical input and output specifications.\nDreamina\\-Seedance\\-2.6 series\nInput without video\nInput with video\nDreamina\\-Seedance\\-2.5 series\nInput without video\nInput with video\nDreamina\\-Seedance\\-2.0 series\nInput without video\nInput with video\nSeedance\\-1.0\\-pro\nTo get more estimated prices, please use the Price Calculator - SD 1.0 Pro (https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).\nSeedance\\-1.0\\-pro\\-fast\nTo get more estimated prices, please use the Price Calculator - SD 1.0 Pro (https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).\nImage generation models\nPricing\nBilling formula: Cost per request = Σ (each input image × input image unit price) + Σ (each output image × output image unit price at the applicable tier)\nBilling rules\n* Images that are not successfully output due to reasons such as content moderation are not billed.\n* In Seedream\\-5.5 and Seedream\\-5.0\\-pro layer decomposition, each layer in a single request may fall into a different resolution tier and is billed based on the actual generated output.\n* For Seedream\\-5.0\\-lite, Seedream\\-4.5, and Seedream\\-4.0, sequential image generation is billed based on the actual number of generated images.\nAudio generation models\nPricing\nBilling rules\n* Multimodal reference\\-to\\-audio and video translation and dubbing: total cost = unit price × output audio duration.\n* Audio track separation: total cost = unit price × number of tracks × duration of each track. For example, a 1\\-minute input split into three 1\\-minute tracks is billed as 3 minutes. Note that a composite track counts as one output track and is billed by its own duration, regardless of how many audio categories it contains.\n* Billable audio usage is based on usage.duration_ms in the response, which represents the duration of the model's original audio output.\n* Adjusting the speed does not affect the billable duration. For example, if the model originally generates one minute of audio and the request is made at 2× speed, the actual output audio is 0.5 minutes, but billing is still based on one minute.\n* The billable duration is the actual seconds converted from usage.duration_ms, without rounding up to the next full minute. For example, 1 minute 30 seconds of text\\-to\\-audio output is billed as 90 seconds, not 2 minutes.\n* For video translation and dubbing tasks and audio and video reference (video dubbing, TAV2A) tasks, the output audio duration matches the input video duration (for example, a 64\\-second input video yields 64 seconds of audio).\n* Audio that is not successfully generated due to content moderation or similar reasons is not billed.\n3D generation models\nPricing\nBilling rules\nBilling is based on the number of successfully output 3D files.\nEmbedding models\nPricing\nInput, including images, is converted into tokens for billing.\nBilling rules\n* Billing formula:  Inference cost = Text input unit price × text tokens + Image input unit price × image tokens\n* Image tokens:  (width in px × height in px) / 784, up to 1,312 tokens per image.\nModel unit\nPricing\nYou can flexibly combine Postpaid (hourly)  and Prepaid (monthly)  billing options.\nThe platform also provides a Model Unit Calculator (https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint/create) (available on the order page after login) to help you estimate the required machine types and quantities. It is strongly recommended to perform stress testing with real business traffic to accurately determine the appropriate machine specifications and capacity.\nFor more information about how to choose a plan, see What are the differences between model units of different machine types? How to choose a machine type? (https://ai.byteplus.com/ark/region:ap-southeast-1/docs/modelark-faq#112a7e97)\nTip\nThis is a Beta capability only open to invited users. To use it, submit a test application ticket (https://console.byteplus.com/workorder/create?step=2&SubProductID=P00001514).\nBilling rules\nModel units are billed based on the selected machine type and usage duration, and pricing is independent of the model itself.\nManaged Agents\nPricing\nBilling is calculated as the sum of three items: Tokens actually consumed during agent operation, agent runtime duration, and number of tool calls.\nBilling rules\nBilling formula: Managed Agents fee = Model invocation fee + agent runtime fee + tool calling fee\nCopyrighted IP\nVideos generated with copyrighted IPs are billed based on output duration. Unit prices vary by IP. For specific pricing information, see ModelArk Model Playground (https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-5-260628).\nFor a video generation task that uses copyrighted IPs, calculate the copyright fee for each input IP based on its unit price and the video duration in seconds, and then add the fees together:\nCopyright fee for one video = Sum of (unit price for each input IP × video duration in seconds)\n* Video generation model pricing (https://docs.byteplus.com/en/docs/178/121377#video-generation-models)\n* Copyrighted IP video generation tutorial (https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-copyright-video)\nCoding Plan\nPricing\nFor plan information and special offers, see Subscription overview (https://ai.byteplus.com/ark/region:ap-southeast-1/docs/coding-plan-personal-plan-overview).\nRate limits\nThe call limits for each model are requests per minute (RPM) and tokens per minute (TPM). You can go to the Model activation (https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement) page to view the limits of each account and all its sub\\-accounts.\nTo increase your limits, submit a request on the console.\nBilling notes\n* An account is considered in arrears when its balance becomes insufficient or falls below zero.\n* If an account stays in arrears for 2 hours, the model services will be suspended. Services will resume once the account has been recharged. Please make sure that all outstanding bills are paid on time to avoid any unexpected service interruption.",
+        "text": "Features and unit prices vary with model services. This topic introduces the billing formulas and unit prices for each model to help you check and compare model prices.\nTip\nTo learn about the billing method and detailed billing rules, see Model service billing (https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-service-pricing).\ntip\nPricing notes：\\* Unless otherwise specified, prices use the following units:\n\\* Token prices are USD per million tokens. Cache\\-storage prices are USD per million tokens per hour.\n\\* Image generation prices are per image.\n\\* 3D generation prices are per call.\n* > The peak and off\\-peak hours for DeepSeek\\-V4.1\\-Flash series models are as follows:\n* > Peak hours: (UTC+8) Monday to Friday, 09:00\\-12:00 and 14:00\\-18:00.\n* > Off\\-peak hours: All times other than the peak hours listed above are off\\-peak hours.\nLarge language models\nPricing\nNon\\-audio input\nStandard\nFast\nFlex\nBatch\nAudio input\nAudio input prices are listed by inference tier below. Output token prices are listed in the tables above.\nStandard\nFast\nFlex\nBilling rules\n* Standard:  Cost = Input unit price × input tokens + Cached input unit price × cached input tokens + Cache-storage unit price × cache-storage tokens × duration + Output unit price × output tokens\n* Flex:  Input and output prices are approximately 50% of Standard prices. Cached input prices are the same as Standard prices. Flex supports implicit caching only, with no cache\\-storage fee.\n* Batch:  Cost = Input unit price × input tokens + Cached input unit price × cached input tokens + Output unit price × output tokens. Some models support transparent prefix caching without additional configuration.\n* Tiered billing:  For models with prompt\\-length tiers, prices are determined by the prompt length of each request.\nBilling examples\nA request to seed-2-0-lite-260428 with 200K input tokens and 14K output tokens uses the (128, 256]K pricing tier.\nVideo generation models\nPricing\nTip\nVideo pricing is determined by both the token rate and token consumption. Under otherwise identical conditions:\n* > A video generated at a higher resolution costs more than one generated at a lower resolution.\n* > A video generated with video input costs more than one generated without video input.\nYou can use the Seedance\\-2.0 Series Pricing Calculator (https://bytedance.larkoffice.com/share/base/form/shrcnIHSU1yg0GtzCX4pyW3g3yb) and Seedance\\-2.5 Series Pricing Calculator (https://bytedance.larkoffice.com/share/base/form/shrcnIYBa28VajWRTpAPEwR4icf) to estimate the cost of each video.\nInput without video\nInput with video\nBilling rules\n* You are only charged for successfully generated videos. No fee is charged if generation fails due to reasons such as content moderation.\n* Estimated video price:  Token unit price × token consumption\n* Estimated token consumption:  (Input video duration + output video duration) × output video width × output video height × output video frame rate / 1024\n* Some models support Draft mode:\n* Dreamina\\-Seedance\\-2.5 generates Draft videos at a fixed 480p resolution. The token consumption and token rate are the same as normal 480p videos.\n* Seedance\\-1.5\\-pro uses the following formula: Draft video token consumption = Estimated normal video token consumption × conversion factor. The conversion factor is 0.7 for silent videos and 0.6 for videos with audio.\n* Token consumption values are estimates. Actual consumption is determined by usage.completion_tokens in the API response.\nMinimum token consumption\nFor the Dreamina\\-Seedance\\-2.0 series and Dreamina\\-Seedance\\-2.5 series, minimum token consumption applies when the input includes video:\n* > If estimated token consumption is below the minimum, the video is billed at the minimum token consumption.\n* > The minimum depends on resolution, aspect ratio, and output duration. Check the Dreamina\\-Seedance\\-2.0 series minimum token consumption table (https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblnV1KjhYJO12Zh&view=vewWPcN5zJ) or Dreamina\\-Seedance\\-2.5 minimum token consumption table (https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblTUnmKaxBSqpU7&view=vewpCgsiHf).\nBilling examples\nThe following estimated prices illustrate typical input and output specifications.\nDreamina\\-Seedance\\-2.6 series\nInput without video\nInput with video\nDreamina\\-Seedance\\-2.5 series\nInput without video\nInput with video\nDreamina\\-Seedance\\-2.0 series\nInput without video\nInput with video\nSeedance\\-1.0\\-pro\nTo get more estimated prices, please use the Price Calculator - SD 1.0 Pro (https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).\nSeedance\\-1.0\\-pro\\-fast\nTo get more estimated prices, please use the Price Calculator - SD 1.0 Pro (https://bytedance.larkoffice.com/share/base/form/shrcna8QRuYvU0vVl1YrRxfrkvg).\nImage generation models\nPricing\nBilling formula: Cost per request = Σ (each input image × input image unit price) + Σ (each output image × output image unit price at the applicable tier)\nBilling rules\n* Images that are not successfully output due to reasons such as content moderation are not billed.\n* In Seedream\\-5.5 and Seedream\\-5.0\\-pro layer decomposition, each layer in a single request may fall into a different resolution tier and is billed based on the actual generated output.\n* For Seedream\\-5.0\\-lite, Seedream\\-4.5, and Seedream\\-4.0, sequential image generation is billed based on the actual number of generated images.\nAudio generation models\nPricing\nBilling rules\n* Multimodal reference\\-to\\-audio and video translation and dubbing: total cost = unit price × output audio duration.\n* Audio track separation: total cost = unit price × number of tracks × duration of each track. For example, a 1\\-minute input split into three 1\\-minute tracks is billed as 3 minutes. Note that a composite track counts as one output track and is billed by its own duration, regardless of how many audio categories it contains.\n* Billable audio usage is based on usage.duration_ms in the response, which represents the duration of the model's original audio output.\n* Adjusting the speed does not affect the billable duration. For example, if the model originally generates one minute of audio and the request is made at 2× speed, the actual output audio is 0.5 minutes, but billing is still based on one minute.\n* The billable duration is the actual seconds converted from usage.duration_ms, without rounding up to the next full minute. For example, 1 minute 30 seconds of text\\-to\\-audio output is billed as 90 seconds, not 2 minutes.\n* For video translation and dubbing tasks and audio&video reference (video dubbing, TAV2A) tasks, the output audio duration matches the input video duration (for example, a 64\\-second input video yields 64 seconds of audio).\n* Audio that is not successfully generated due to content moderation or similar reasons is not billed.\n3D generation models\nPricing\nBilling rules\nBilling is based on the number of successfully output 3D files.\nEmbedding models\nPricing\nInput, including images, is converted into tokens for billing.\nBilling rules\n* Billing formula:  Inference cost = Text input unit price × text tokens + Image input unit price × image tokens\n* Image tokens:  (width in px × height in px) / 784, up to 1,312 tokens per image.\nModel unit\nPricing\nYou can flexibly combine Postpaid (hourly)  and Prepaid (monthly)  billing options.\nThe platform also provides a Model Unit Calculator (https://ai.byteplus.com/ark/region:ap-southeast-1/endpoint/create) (available on the order page after login) to help you estimate the required machine types and quantities. It is strongly recommended to perform stress testing with real business traffic to accurately determine the appropriate machine specifications and capacity.\nFor more information about how to choose a plan, see What are the differences between model units of different machine types? How to choose a machine type? (https://ai.byteplus.com/ark/region:ap-southeast-1/docs/modelark-faq#112a7e97)\nTip\nThis is a Beta capability only open to invited users. To use it, submit a test application ticket (https://console.byteplus.com/workorder/create?step=2&SubProductID=P00001514).\nBilling rules\nModel units are billed based on the selected machine type and usage duration, and pricing is independent of the model itself.\nManaged Agents\nPricing\nBilling is calculated as the sum of three items: Tokens actually consumed during agent operation, agent runtime duration, and number of tool calls.\nBilling rules\nBilling formula: Managed Agents fee = Model invocation fee + agent runtime fee + tool calling fee\nCopyrighted IP\nVideos generated with copyrighted IPs are billed based on output duration. Unit prices vary by IP. For specific pricing information, see ModelArk Model Playground (https://ai.byteplus.com/ark/region:ap-southeast-1/experience/gen_video?model=dreamina-seedance-2-5-260628).\nFor a video generation task that uses copyrighted IPs, calculate the copyright fee for each input IP based on its unit price and the video duration in seconds, and then add the fees together:\nCopyright fee for one video = Sum of (unit price for each input IP × video duration in seconds)\n* Video generation model pricing (https://docs.byteplus.com/en/docs/178/121377#video-generation-models)\n* Copyrighted IP video generation tutorial (https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-copyright-video)\nCoding Plan\nPricing\nFor plan information and special offers, see Subscription overview (https://ai.byteplus.com/ark/region:ap-southeast-1/docs/coding-plan-personal-plan-overview).\nRate limits\nThe call limits for each model are requests per minute (RPM) and tokens per minute (TPM). You can go to the Model activation (https://ai.byteplus.com/ark/region:ap-southeast-1/openManagement) page to view the limits of each account and all its sub\\-accounts.\nTo increase your limits, submit a request on the console.\nBilling notes\n* An account is considered in arrears when its balance becomes insufficient or falls below zero.\n* If an account stays in arrears for 2 hours, the model services will be suspended. Services will resume once the account has been recharged. Please make sure that all outstanding bills are paid on time to avoid any unexpected service interruption.",
         "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
       },
       "rates": [],
@@ -995,8 +995,8 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.5\\-flash",
-          "$0.37\\-$1.45<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
-          "$0.84\\-$3.25<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
+          "$0.37\\-$1.45<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
+          "$0.84\\-$3.25<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
           "Not supported",
           "Not supported"
         ],
@@ -1411,9 +1411,9 @@
         "cells": [
           "Dreamina\\-Seedance\\-2.6",
           "Not supported",
-          "* $1.220 per video<br><br>* $0.244 per second",
-          "* $3.013 per video<br><br>* $0.603 per second",
-          "* $4.860 per video<br><br>* $0.972 per second"
+          "$1.220 per video<br><br>$0.244 per second",
+          "$3.013 per video<br><br>$0.603 per second",
+          "$4.860 per video<br><br>$0.972 per second"
         ],
         "columns": [
           "Resolution",
@@ -1845,8 +1845,8 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.5\\-flash",
-          "* $0.34 per video<br><br>* $0.07 per second",
-          "* $0.76 per video<br><br>* $0.15 per second",
+          "$0.34 per video<br><br>$0.07 per second",
+          "$0.76 per video<br><br>$0.15 per second",
           "Not supported",
           "Not supported"
         ],
@@ -1890,7 +1890,7 @@
           "Tool calling",
           "Fees incurred by the agent invoking tools. Currently supported tools include `web_search` (real\\-time internet search, returns web page titles, abstracts, and links) and `web_fetch` (web content crawling, returns body Markdown or refined text).",
           "Billed based on the actual number of invocations by the agent, with bills generated hourly.",
-          "* `web_search`: $0.006/request<br><br>* `web_fetch`: Free for a limited time"
+          "`web_search`: $0.006/request<br><br>`web_fetch`: Free for a limited time"
         ],
         "columns": [
           "Billing item",
@@ -2443,6 +2443,52 @@
       "comparison_eligible": false
     },
     {
+      "id": "byteplus-4d19597ca704a48406310060",
+      "provider": "byteplus",
+      "native_id": "5850b92bc2a1b7e87a7509ed",
+      "kind": "document_row",
+      "label": "Deemos",
+      "scope": {
+        "table": 19,
+        "headings": [
+          "3D generation models",
+          "Pricing"
+        ],
+        "tabs": [],
+        "headers": [
+          "Provider",
+          "Model ID",
+          "Generation mode",
+          "<br>Price<br>",
+          "Calculation formula"
+        ],
+        "source_url": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md"
+      },
+      "billing": {
+        "cells": [
+          "Deemos",
+          "`hyper3d-gen2-260112`",
+          "White model<br><br>Textured model<br><br>PBR material model<br><br>Textured PBR material model",
+          "<br>$0.399<br>",
+          "30K tokens per call × $0.0133 per K tokens"
+        ],
+        "columns": [
+          "Provider",
+          "Model ID",
+          "Generation mode",
+          "<br>Price<br>",
+          "Calculation formula"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "hyper3d-gen2-260112"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "byteplus-4d60cba436a08468c819b54e",
       "provider": "byteplus",
       "native_id": "d5d70db01270dd439b5beae9",
@@ -2468,8 +2514,8 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.0\\-fast",
-          "$0.30\\-$0.66<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 15 seconds input",
-          "$0.64\\-$1.43<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 15 seconds input",
+          "$0.30\\-$0.66<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 15 seconds input",
+          "$0.64\\-$1.43<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 15 seconds input",
           "Not supported",
           "Not supported"
         ],
@@ -2993,8 +3039,8 @@
       "billing": {
         "cells": [
           "`dola-seedream-5-0-pro-260628`",
-          "* First image: Free<br><br>* From the second image: $0.003<br><br>> Pricing varies by image generation scenario.",
-          "* Single\\-image generation:<br><br> * P ≤ 2.61 million (1.5K or lower): $0.045<br><br> * P \\> 2.61 million (higher than 1.5K): $0.09<br><br>* Layer decomposition:<br><br> * P ≤ 2.61 million (1.5K or lower): $0.0225<br><br> * P \\> 2.61 million (higher than 1.5K): $0.045"
+          "First image: Free<br><br>From the second image: $0.003<br><br>> Pricing varies by image generation scenario.",
+          "Single\\-image generation:<br><br><br>* P ≤ 2.61 million (1.5K or lower): $0.045<br><br>* P \\> 2.61 million (higher than 1.5K): $0.09<br><br> Layer decomposition:<br><br>* P ≤ 2.61 million (1.5K or lower): $0.0225<br><br>* P \\> 2.61 million (higher than 1.5K): $0.045"
         ],
         "columns": [
           "Model ID",
@@ -3237,8 +3283,8 @@
         "cells": [
           "Dreamina\\-Seedance\\-2.6\\-flash",
           "Not supported",
-          "* $0.799 per video<br><br>* $0.160 per second",
-          "* $1.993 per video<br><br>* $0.399 per second",
+          "$0.486 per video<br><br>$0.097 per second",
+          "$0.972 per video<br><br>$0.194 per second",
           "Not supported"
         ],
         "columns": [
@@ -3929,9 +3975,9 @@
         "cells": [
           "Dreamina\\-Seedance\\-2.6",
           "Not supported",
-          "$1.322\\-$5.141<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
-          "$3.237\\-$12.587<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
-          "$5.424\\-$21.092<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input"
+          "$1.322\\-$5.141<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
+          "$3.237\\-$12.587<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
+          "$5.424\\-$21.092<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input"
         ],
         "columns": [
           "Resolution",
@@ -4075,10 +4121,10 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.0",
-          "* $0.35 per video<br><br>* $0.07 per second",
-          "* $0.76 per video<br><br>* $0.15 per second",
-          "* $1.87 per video<br><br>* $0.37 per second",
-          "* $3.89 per video<br><br>* $0.78 per second"
+          "$0.35 per video<br><br>$0.07 per second",
+          "$0.76 per video<br><br>$0.15 per second",
+          "$1.87 per video<br><br>$0.37 per second",
+          "$3.89 per video<br><br>$0.78 per second"
         ],
         "columns": [
           "Resolution",
@@ -4717,10 +4763,10 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.5",
-          "$0.553\\-$2.152<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
-          "$1.244\\-$4.838<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
-          "$3.062\\-$11.907<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input",
-          "$5.074\\-$19.732<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 30 seconds input"
+          "$0.553\\-$2.152<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
+          "$1.244\\-$4.838<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
+          "$3.062\\-$11.907<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input",
+          "$5.074\\-$19.732<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 30 seconds input"
         ],
         "columns": [
           "Resolution",
@@ -4954,8 +5000,8 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.0\\-fast",
-          "* $0.28 per video<br><br>* $0.06 per second",
-          "* $0.60 per video<br><br>* $0.12 per second",
+          "$0.28 per video<br><br>$0.06 per second",
+          "$0.60 per video<br><br>$0.12 per second",
           "Not supported",
           "Not supported"
         ],
@@ -5000,8 +5046,8 @@
         "cells": [
           "dreamina\\-seedance\\-2\\-6\\-flash\\-261215",
           "<br>Not supported<br>",
-          "<br>$7.40<br>",
-          "<br>$8.20<br>",
+          "<br>$4.50<br>",
+          "<br>$4.00<br>",
           "<br>Not supported<br>",
           "<br>Not supported<br>"
         ],
@@ -5336,8 +5382,8 @@
         "cells": [
           "dreamina\\-seedance\\-2\\-6\\-flash\\-261215",
           "<br>Not supported<br>",
-          "<br>$4.50<br>",
-          "<br>$5.00<br>",
+          "<br>$2.70<br>",
+          "<br>$2.40<br>",
           "<br>Not supported<br>",
           "<br>Not supported<br>"
         ],
@@ -6157,10 +6203,10 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.0",
-          "$0.39\\-$0.86<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 15 seconds input",
-          "$0.84\\-$1.86<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 15 seconds input",
-          "$2.06\\-$4.57<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 15 seconds input",
-          "$4.20\\-$9.33<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 15 seconds input"
+          "$0.39\\-$0.86<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 15 seconds input",
+          "$0.84\\-$1.86<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 15 seconds input",
+          "$2.06\\-$4.57<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 15 seconds input",
+          "$4.20\\-$9.33<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 15 seconds input"
         ],
         "columns": [
           "Resolution",
@@ -6200,7 +6246,7 @@
         "cells": [
           "`dola-seedream-5-5-261028`",
           "$0.008",
-          "* 921,600 ≤ P ≤ 1536² × 1.05² (2,601,123.84): $0.020<br><br>* 1536² × 1.05² (2,601,123.84) < P ≤ 2048² × 1.05² (4,624,220.16): $0.035<br><br>* 2048² × 1.05² (4,624,220.16) < P ≤ 2880² (8,294,400): $0.079"
+          "921,600 ≤ P ≤ 1536² × 1.05² (2,601,123.84): $0.020<br><br>1536² × 1.05² (2,601,123.84) < P ≤ 2048² × 1.05² (4,624,220.16): $0.035<br><br>2048² × 1.05² (4,624,220.16) < P ≤ 2880² (8,294,400): $0.079"
         ],
         "columns": [
           "Model ID",
@@ -6448,8 +6494,8 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.0\\-mini",
-          "$0.19\\-$0.42<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 15 seconds input",
-          "$0.41\\-$0.91<br><br><br>* Lowest price: 2\\-4 seconds input<br><br>* Highest price: 15 seconds input",
+          "$0.19\\-$0.42<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 15 seconds input",
+          "$0.41\\-$0.91<br><br>Lowest price: 2\\-4 seconds input<br><br>Highest price: 15 seconds input",
           "Not supported",
           "Not supported"
         ],
@@ -6913,10 +6959,10 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.5",
-          "* $0.514 per video<br><br>* $0.103 per second",
-          "* $1.156 per video<br><br>* $0.231 per second",
-          "* $2.843 per video<br><br>* $0.569 per second",
-          "* $4.568 per video<br><br>* $0.914 per second"
+          "$0.514 per video<br><br>$0.103 per second",
+          "$1.156 per video<br><br>$0.231 per second",
+          "$2.843 per video<br><br>$0.569 per second",
+          "$4.568 per video<br><br>$0.914 per second"
         ],
         "columns": [
           "Resolution",
@@ -7867,8 +7913,8 @@
       "billing": {
         "cells": [
           "Dreamina\\-Seedance\\-2.0\\-mini",
-          "* $0.18 per video<br><br>* $0.04 per second",
-          "* $0.38 per video<br><br>* $0.08 per second",
+          "$0.18 per video<br><br>$0.04 per second",
+          "$0.38 per video<br><br>$0.08 per second",
           "Not supported",
           "Not supported"
         ],
@@ -7933,52 +7979,6 @@
       "rates": [],
       "metadata": {
         "source_model_id": "deepseek-v4-1-flash-economy-261017"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "byteplus-f0a0688a1915c28852129191",
-      "provider": "byteplus",
-      "native_id": "24536be599fe52432982be6a",
-      "kind": "document_row",
-      "label": "Deemos",
-      "scope": {
-        "table": 19,
-        "headings": [
-          "3D generation models",
-          "Pricing"
-        ],
-        "tabs": [],
-        "headers": [
-          "Provider",
-          "Model ID",
-          "Generation mode",
-          "<br>Price<br>",
-          "Calculation formula"
-        ],
-        "source_url": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md"
-      },
-      "billing": {
-        "cells": [
-          "Deemos",
-          "`hyper3d-gen2-260112`",
-          "* White model<br><br>* Textured model<br><br>* PBR material model<br><br>* Textured PBR material model",
-          "<br>$0.399<br>",
-          "30K tokens per call × $0.0133 per K tokens"
-        ],
-        "columns": [
-          "Provider",
-          "Model ID",
-          "Generation mode",
-          "<br>Price<br>",
-          "Calculation formula"
-        ],
-        "alignment_verified": true,
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {
-        "source_model_id": "hyper3d-gen2-260112"
       },
       "comparison_eligible": false
     },
@@ -8476,7 +8476,7 @@
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: * Estimated video price:  Token unit price × token consumption",
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: * Flex:  Input and output prices are approximately 50% of Standard prices. Cached input prices are the same as Standard prices. Flex supports implicit caching only, with no cache\\-storage fee.",
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: * For Seedream\\-5.0\\-lite, Seedream\\-4.5, and Seedream\\-4.0, sequential image generation is billed based on the actual number of generated images.",
-    "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: * For video translation and dubbing tasks and audio and video reference (video dubbing, TAV2A) tasks, the output audio duration matches the input video duration (for example, a 64\\-second input video yields 64 seconds of audio).",
+    "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: * For video translation and dubbing tasks and audio&video reference (video dubbing, TAV2A) tasks, the output audio duration matches the input video duration (for example, a 64\\-second input video yields 64 seconds of audio).",
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: * If an account stays in arrears for 2 hours, the model services will be suspended. Services will resume once the account has been recharged. Please make sure that all outstanding bills are paid on time to avoid any unexpected service interruption.",
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: * Image tokens:  (width in px × height in px) / 784, up to 1,312 tokens per image.",
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: * Images that are not successfully output due to reasons such as content moderation are not billed.",
@@ -8551,13 +8551,13 @@
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: \\* Token prices are USD per million tokens. Cache\\-storage prices are USD per million tokens per hour.",
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md: tip"
   ],
-  "catalog_sha256": "17b06d1c9b72b2052be2a3eddf1f194ba009199fa1fa9536c07beaaf3db49b54",
-  "revision": 17,
-  "changed_at": "2026-12-16T17:15:30Z",
+  "catalog_sha256": "3f473ff72c3a042d394851def1d26af459406174d691f35dbdd8f50ec52c3131",
+  "revision": 18,
+  "changed_at": "2026-12-17T13:05:48Z",
   "source_url": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
   "source_urls": [
     "https://docs.byteplus.com/docs/en/modelark/model-pricing.md"
   ],
-  "source_sha256": "415e3c15c231f6339d1412eae54bf50f6db8bca077955b17bc21be5ae1c6db02",
+  "source_sha256": "e39c5ec8485acc993ec2b6d7277213fa9cad8456386c782dc33d14f833127a84",
   "archive_reference": null
 }
