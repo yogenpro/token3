@@ -526,6 +526,44 @@
       "comparison_eligible": false
     },
     {
+      "id": "xai-1de663f6e0d99ab311b0fea1",
+      "provider": "xai",
+      "native_id": "a79e78509cb4a753990b636b",
+      "kind": "document_row",
+      "label": "Base URL",
+      "scope": {
+        "table": 7,
+        "headings": [
+          "Pricing",
+          "US regional endpoint pricing"
+        ],
+        "tabs": [],
+        "headers": [
+          "",
+          "Global endpoint",
+          "US regional endpoint"
+        ],
+        "source_url": "https://docs.x.ai/developers/pricing"
+      },
+      "billing": {
+        "cells": [
+          "Base URL",
+          "`https://api.grok.com/v1`",
+          "`https://us.api.grok.com/v1`"
+        ],
+        "columns": [
+          "",
+          "Global endpoint",
+          "US regional endpoint"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "xai-2d328d163a8ecb5811792d78",
       "provider": "xai",
       "native_id": "22c5e6d6a47afa2fe6992b0b",
@@ -654,44 +692,6 @@
           }
         }
       ],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
-      "id": "xai-36b52b9aa48ae69937645731",
-      "provider": "xai",
-      "native_id": "c252f46f33fc2c280a756e5d",
-      "kind": "document_row",
-      "label": "Base URL",
-      "scope": {
-        "table": 7,
-        "headings": [
-          "Pricing",
-          "US regional endpoint pricing"
-        ],
-        "tabs": [],
-        "headers": [
-          "",
-          "Global endpoint",
-          "US regional endpoint"
-        ],
-        "source_url": "https://docs.x.ai/developers/pricing"
-      },
-      "billing": {
-        "cells": [
-          "Base URL",
-          "`https://api.x.ai/v1`",
-          "`https://us.api.x.ai/v1`"
-        ],
-        "columns": [
-          "",
-          "Global endpoint",
-          "US regional endpoint"
-        ],
-        "alignment_verified": true,
-        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
-      },
-      "rates": [],
       "metadata": {},
       "comparison_eligible": false
     },
@@ -2691,7 +2691,7 @@
     "https://docs.x.ai/developers/pricing: Image Search is part of Web Search and is billed at the standard Web Search rate.",
     "https://docs.x.ai/developers/pricing: Long-context rates apply once a request's prompt reaches 200k tokens. Grok Build bills its own fast variant through your plan.",
     "https://docs.x.ai/developers/pricing: Models not listed above have no batch discount.",
-    "https://docs.x.ai/developers/pricing: Requests sent to the [US regional endpoint](/developers/advanced-api-usage/regions), `https://us.api.x.ai/v1`, run inference in the United States; their token usage is billed at **1.1x** the global token rates, a 10% premium.",
+    "https://docs.x.ai/developers/pricing: Requests sent to the [US regional endpoint](/developers/advanced-api-usage/regions), `https://us.api.grok.com/v1`, run inference in the United States; their token usage is billed at **1.1x** the global token rates, a 10% premium.",
     "https://docs.x.ai/developers/pricing: Requests which make use of SpaceXSI provided [server-side tools](/developers/tools/overview) are priced based on two components: **token usage** and **server-side tool invocations**. Since the agent autonomously decides how many tools to call, costs scale with query complexity.",
     "https://docs.x.ai/developers/pricing: The 2x multiplier applies to all token types — input, output, cached, and reasoning. [Prompt caching](/developers/advanced-api-usage/prompt-caching) discounts are applied before the multiplier.",
     "https://docs.x.ai/developers/pricing: The [Batch API](/developers/advanced-api-usage/batch-api) lets you process large volumes of requests asynchronously at a discount to standard pricing. The size of the discount varies by model. Batch requests are queued and processed in the background, with most completing within 24 hours.",
@@ -2703,18 +2703,18 @@
     "https://docs.x.ai/developers/pricing: You can view and manage your [files](https://console.x.ai/team/default/files?utm_source=docs\\&utm_medium=referral\\&utm_campaign=developers-pricing\\&utm_content=files) and [collections](https://console.x.ai/team/default/collections?utm_source=docs\\&utm_medium=referral\\&utm_campaign=developers-pricing\\&utm_content=collections) through the Grok Console or the [Grok API](/developers/files/managing-files).",
     "https://docs.x.ai/developers/pricing: [Priority Processing](/developers/advanced-api-usage/priority-processing) gives text requests higher scheduling priority for lower latency. Priority requests are billed at a **2x** premium over standard rates."
   ],
-  "catalog_sha256": "408e17e3998534c9c2e7c7fafe3d887eafc90dfd10c2ae8c4231d605fee59bf4",
-  "revision": 11,
-  "changed_at": "2026-12-10T22:46:01Z",
+  "catalog_sha256": "96c816297810757e0fb614461f0d031b5d4d1c3529c904993d7e086288ce7970",
+  "revision": 12,
+  "changed_at": "2026-12-18T12:46:09Z",
   "source_url": "https://docs.x.ai/developers/pricing",
   "source_urls": [
     "https://docs.x.ai/developers/pricing"
   ],
-  "source_sha256": "ae67de92d8195ae4cdaff04daab6edfd6af8dac3e9620cc938e1a71fafb86e97",
+  "source_sha256": "2b7be8ece4e1d9098f751d2d8502e004821e415271a040602fb7be10b83453de",
   "archive_reference": {
     "state": "unavailable",
     "target_url": "https://docs.x.ai/developers/pricing",
-    "checked_at": "2026-12-10T22:46:01Z",
-    "reason": "URLError: <urlopen error timed out>"
+    "checked_at": "2026-12-18T12:46:09Z",
+    "reason": "TimeoutError: The read operation timed out"
   }
 }

@@ -136,6 +136,71 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-0cbd60e516551a17a39881d4",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+      "kind": "model",
+      "label": "DeepSeek V4.1 Flash 1214",
+      "scope": {
+        "serving_mode": "flex-spot"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.0375",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.3",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.0375",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.3",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-14b9ca4073e86859ef7923e2",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/qwen4-max",
@@ -5078,14 +5143,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "113e30c7205e72656febbdd8c069a46bd4a2412fbb623535de0c3a9152b36181",
-  "revision": 32,
-  "changed_at": "2026-12-17T13:05:48Z",
+  "catalog_sha256": "82871e46df78a50f6161d3e79b06e8a2072279c4129e7066aa16772f1dc539dd",
+  "revision": 33,
+  "changed_at": "2026-12-18T12:46:09Z",
   "source_url": "https://api.fireworks.ai/v1/serverless/models",
   "source_urls": [
     "https://api.fireworks.ai/v1/serverless/models"
   ],
-  "source_sha256": "fa5c8271359e45a4e841bb6d4a8750e24d35e3259925edd0cec81c65146b6886",
+  "source_sha256": "37594319971925aa4386789cbd0c22930b9db8c8dc22edc5c9c9fd11b94c4c4d",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
