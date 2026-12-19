@@ -96,6 +96,50 @@
       "comparison_eligible": false
     },
     {
+      "id": "perplexity-0728a7a0599d03e2b76c0cb1",
+      "provider": "perplexity",
+      "native_id": "f40806619bddc399fa8dd305",
+      "kind": "document_row",
+      "label": "[`openai/gpt-image-2`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+      "scope": {
+        "table": 9,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Image Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`openai/gpt-image-2`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+          "Tier 0",
+          "5.00",
+          "30.00",
+          "1.25"
+        ],
+        "columns": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "perplexity-0746c219e2ef9c9409c8cdd4",
       "provider": "perplexity",
       "native_id": "17099f9475dbd458a1e939aa",
@@ -514,56 +558,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "perplexity-1ab48bf0de26415f833f8221",
-      "provider": "perplexity",
-      "native_id": "7600791e8bf0dd788bb61996",
-      "kind": "document_row",
-      "label": "`google/gemini-4-neon`",
-      "scope": {
-        "table": 2,
-        "headings": [
-          "Agent API Models",
-          "Available Models",
-          "Google"
-        ],
-        "tabs": [],
-        "headers": [
-          "Model",
-          "Input ($/1M)",
-          "Output ($/1M)",
-          "Cache read ($/1M)",
-          "Service tiers",
-          "Docs"
-        ],
-        "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
-      },
-      "billing": {
-        "cells": [
-          "`google/gemini-4-neon`",
-          "3.00",
-          "15.00",
-          "0.15",
-          "Default only",
-          "[Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon)"
-        ],
-        "columns": [
-          "Model",
-          "Input ($/1M)",
-          "Output ($/1M)",
-          "Cache read ($/1M)",
-          "Service tiers",
-          "Docs"
-        ],
-        "alignment_verified": true,
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {
-        "source_model_id": "google/gemini-4-neon"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "perplexity-1c3e5bc03af0c2924076a598",
       "provider": "perplexity",
       "native_id": "https://docs.perplexity.ai/docs/agent-api/models.md",
@@ -573,7 +567,7 @@
         "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
       },
       "billing": {
-        "text": "---\nagent:\ninstructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\nendpoint: https://docs.perplexity.ai/.well-known/search?q={query}\nmethod: GET\ndocumentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\nDocumentation Index\nFetch the complete documentation index at: https://docs.perplexity.ai/llms.txt\nUse this file to discover all available pages before exploring further.\nAgent API Models\nCompare Agent API models, token pricing, supported service tiers, and provider documentation.\n[!NOTE]\nLooking for ranked web results instead of a generated answer? Use the Search API at POST /search. It takes no model parameter and bills per successful request, not per token. Start with the Search API quickstart (https://docs.perplexity.ai/docs/search/quickstart.md).\nAvailable Models\nThe Agent API provides a unified interface to models from multiple providers with transparent token-based pricing.\nPricing rates are published per model and may differ from provider list prices. All charges are based on actual token consumption, and every API response includes exact token counts so you know your costs per request.\nThe Service tiers column lists optional non-default tiers. An em dash means the model uses default processing only.\nA rate with a context-length range, such as (≤272k), changes when the input is above that range. A single value applies at every context length.\nCache write is the rate for input tokens written to the prompt cache, billed instead of the input rate for those tokens. Where a table has no Cache write column or shows an em dash, written tokens bill at the input rate. See Prompt Caching (https://docs.perplexity.ai/docs/agent-api/prompt-caching.md) to control what is written.\nFor information on AI content watermarking and detection under Article 50 of the EU AI Act, see AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).\n[!TIP]\nLooking for pre-configured model setups? See Effort Levels (https://docs.perplexity.ai/docs/agent-api/effort.md) — optimized for specific use cases.\n[tab] Anthropic\n[card] Anthropic\nClaude Opus (highest reasoning), Sonnet (balanced), and Haiku (fastest, cheapest).\nanthropic/claude-opus-4-5 and anthropic/claude-sonnet-4-5 are deprecated. They sunset on January 22, 2027, and are not available from that date. If you call one of these models, change to a different model before that date.\n[!NOTE]\nmax_output_tokens is optional for all models, including Anthropic models. When omitted, each generation can produce up to 128,000 output tokens, capped by the model's supported limit. Set it to impose a total output-token budget across the run. An effort level or saved profile with an explicit budget still supplies that budget.\nClaude Fable 5.2 requires non-Zero Data Retention (non-ZDR) model access. Contact api@perplexity.ai (mailto:api@perplexity.ai) to request access.\n[tab] OpenAI\n[card] OpenAI\nOpenAI GPT models.\nFor GPT-6.3 Astra, GPT-6.2 Sol, and GPT-6.2 Astra, the calculator below estimates input and output costs, treating all input tokens as uncached. For tokens read from or written to the cache, use the corresponding cache rate in the table instead of the input rate.\n[tab] Google\n[card] Google\nGemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 4 Neon, and Gemini 3.6, 3.7, and 3.8 Flash.\nThe google/gemini-3.8-flash and google/gemini-3.7-flash rates apply through December 31, 2026. Reasoning tokens are billed at the output-token rate.\n[tab] xAI\n[card] xAI\nGrok 4.7, 4.6, and 4.5.\n[tab] Z.AI\n[card] Z.AI\nGLM 5.3 and GLM 5.3 Flash — Z.AI reasoning models.\nThe default limits for perplexity/glm-5.3-flash are 1,000,000 TPM and 5,000,000 TPH for each organization. See Agent API Token Rate Limits (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#agent-api-token-rate-limits).\n[tab] DeepSeek\n[card] DeepSeek\nDeepSeek V4 Pro, an open-weight reasoning model.\nperplexity/deepseek-v4-pro-0813 does not support structured outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs). A request that sets response_format with this model fails with an invalid_request error. If this model is first in a models list, the request fails with the same error. The API does not try the next model.\n[tab] Moonshot AI\n[card] Moonshot AI\nKimi K3 — Moonshot AI's flagship reasoning model.\n[!NOTE]\nKimi K3 accepts minimal, low, medium, high, xhigh, and max reasoning effort. minimal uses low effort, while xhigh and max use maximum effort. Reasoning tokens are billed at the output-token rate.\n[tab] NVIDIA\n[card] NVIDIA\nNemotron 3.5 Super is a reasoning model with a 1,048,576-token context window and up to 131,072 output tokens. It accepts text input only.\n[tab] Perplexity\n[card] Perplexity\nPerplexity Hydra 1 Flash has a 1,048,576-token context window and returns up to 32,768 output tokens. Sonar is Perplexity's grounded search model.\nFor structured outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs) with perplexity/hydra-1-flash, ask for a JSON object and list every schema key in your prompt. In our tests, a prompt that did not list the schema keys returned HTTP 500 with the message upstream structured output failed.\nService tiers\nOmit service_tier, or set it to auto or default, to use default processing. flex uses lower-cost, best-effort capacity at 0.5× the listed token prices. priority uses higher-priority processing at 2× the listed token prices. fast is accepted as an alias for priority. These multipliers apply only to models that list the tier in the Service tiers column. Other models always bill at the listed rate.\nWhen you provide model or models, the Agent API applies flex or priority only if the selected model—or every model in a fallback list—supports that tier. An unsupported tier does not cause the request to be rejected; the API ignores service_tier and uses default processing. Requests that specify only an effort level or profile retain the tier until the model is resolved. The response's service_tier field reports the tier that served the request.\nopenai/gpt-6.3-astra, openai/gpt-6.2-sol, and openai/gpt-6.2-astra list flex, but a request that sets model to one of them and service_tier to flex returns HTTP 400 with the message invalid request. For these three models, omit service_tier or set it to auto, default, or priority.\n[!WARNING]\nNot all third-party models support all features (e.g., reasoning, tools). Check model documentation for specific capabilities.\nUsing a Model\n[accordion] Response\n[!TIP]\nSee Your Costs in Real-Time: Every response includes a usage field with exact input tokens, output tokens, and cache read tokens. Calculate your cost instantly using the pricing table above.\nModel Fallback\nFor high-availability applications, you can specify multiple models in a fallback chain. When one model fails or is unavailable, the API automatically tries the next model in the chain.\n[card] Model Fallback Chain (https://docs.perplexity.ai/docs/agent-api/model-fallback.md)\nLearn how to use model fallback chains to ensure high availability and reliability by automatically trying multiple models when one fails.\n[!NOTE]\nExample:\nFor detailed examples, pricing information, and best practices, see the Model Fallback documentation (https://docs.perplexity.ai/docs/agent-api/model-fallback.md).\nNext Steps\n[card] Web Search (https://docs.perplexity.ai/docs/agent-api/tools/web-search.md)\nEquip your model with web search for source-grounded context.\n[card] Prompt Guide (https://docs.perplexity.ai/docs/agent-api/prompt-guide.md)\nWrite prompts that get the most out of the Agent API.\n[card] Output Control (https://docs.perplexity.ai/docs/agent-api/output-control.md)\nShape responses with structured outputs and JSON schemas.\n[card] Finance Search (https://docs.perplexity.ai/docs/agent-api/tools/finance-search.md)\nQuery market data, filings, and ticker-level information.",
+        "text": "---\nagent:\ninstructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\nendpoint: https://docs.perplexity.ai/.well-known/search?q={query}\nmethod: GET\ndocumentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\nDocumentation Index\nFetch the complete documentation index at: https://docs.perplexity.ai/llms.txt\nUse this file to discover all available pages before exploring further.\nAgent API Models\nCompare Agent API models, token pricing, supported service tiers, and provider documentation.\n[!NOTE]\nLooking for ranked web results instead of a generated answer? Use the Search API at POST /search. It takes no model parameter and bills per successful request, not per token. Start with the Search API quickstart (https://docs.perplexity.ai/docs/search/quickstart.md).\nAvailable Models\nThe Agent API provides a unified interface to models from multiple providers with transparent token-based pricing.\nPricing rates are published per model and may differ from provider list prices. All charges are based on actual token consumption, and every API response includes exact token counts so you know your costs per request.\nThe Service tiers column lists optional non-default tiers. An em dash means the model uses default processing only.\nA rate with a context-length range, such as (≤272k), changes when the input is above that range. A single value applies at every context length.\nCache write is the rate for input tokens written to the prompt cache, billed instead of the input rate for those tokens. Where a table has no Cache write column or shows an em dash, written tokens bill at the input rate. See Prompt Caching (https://docs.perplexity.ai/docs/agent-api/prompt-caching.md) to control what is written.\nFor information on AI content watermarking and detection under Article 50 of the EU AI Act, see AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).\n[!TIP]\nLooking for pre-configured model setups? See Effort Levels (https://docs.perplexity.ai/docs/agent-api/effort.md) — optimized for specific use cases.\n[tab] Anthropic\n[card] Anthropic\nClaude Fable for demanding reasoning and long-horizon agentic work, Opus for long-running agentic coding and knowledge work, Sonnet for a balance of speed and intelligence, and Haiku for high-volume, latency-sensitive tasks.\nanthropic/claude-opus-4-5 and anthropic/claude-sonnet-4-5 are deprecated. They sunset on January 22, 2027, and are not available from that date. If you call one of these models, change to a different model before that date.\n[!NOTE]\nmax_output_tokens is optional for all models, including Anthropic models. When omitted, each generation can produce up to 128,000 output tokens, capped by the model's supported limit. Set it to impose a total output-token budget across the run. An effort level or saved profile with an explicit budget still supplies that budget.\nClaude Fable 5.2 requires non-Zero Data Retention (non-ZDR) model access. Contact api@perplexity.ai (mailto:api@perplexity.ai) to request access.\n[tab] OpenAI\n[card] OpenAI\nOpenAI GPT models.\nFor GPT-6.3 Astra, GPT-6.2 Sol, and GPT-6.2 Astra, the calculator below estimates input and output costs, treating all input tokens as uncached. For tokens read from or written to the cache, use the corresponding cache rate in the table instead of the input rate.\n[tab] Google\n[card] Google\nGoogle Gemini models.\nThe google/gemini-3.8-flash and google/gemini-3.7-flash rates apply through December 31, 2026. Reasoning tokens are billed at the output-token rate.\n[tab] xAI\n[card] xAI\nxAI Grok models.\n[tab] Z.AI\n[card] Z.AI\nZ.AI GLM models.\nThe default limits for perplexity/glm-5.3-flash are 1,000,000 TPM and 5,000,000 TPH for each organization. See Agent API Token Rate Limits (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#agent-api-token-rate-limits).\n[tab] DeepSeek\n[card] DeepSeek\nDeepSeek V4 Pro, an open-weight reasoning model.\nperplexity/deepseek-v4-pro-0813 does not support structured outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs). A request that sets response_format with this model fails with an invalid_request error. If this model is first in a models list, the request fails with the same error. The API does not try the next model.\n[tab] Moonshot AI\n[card] Moonshot AI\nKimi K3 — Moonshot AI's flagship reasoning model.\n[!NOTE]\nKimi K3 accepts minimal, low, medium, high, xhigh, and max reasoning effort. minimal uses low effort, while xhigh and max use maximum effort. Reasoning tokens are billed at the output-token rate.\n[tab] NVIDIA\n[card] NVIDIA\nNemotron 3.5 Super is a reasoning model with a 1,048,576-token context window and up to 131,072 output tokens. It accepts text input only.\n[tab] Perplexity\n[card] Perplexity\nPerplexity Hydra 1 Flash has a 1,048,576-token context window and returns up to 32,768 output tokens. To let Sonar search the web, add the web_search (https://docs.perplexity.ai/docs/agent-api/tools/web-search) tool.\nFor structured outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs) with perplexity/hydra-1-flash, ask for a JSON object and list every schema key in your prompt. In our tests, a prompt that did not list the schema keys returned HTTP 500 with the message upstream structured output failed.\nService tiers\nOmit service_tier, or set it to auto or default, to use default processing. flex uses lower-cost, best-effort capacity at 0.5× the listed token prices. priority uses higher-priority processing at 2× the listed token prices. fast is accepted as an alias for priority. These multipliers apply only to models that list the tier in the Service tiers column. Other models always bill at the listed rate.\nWhen you provide model or models, the Agent API applies flex or priority only if the selected model—or every model in a fallback list—supports that tier. An unsupported tier does not cause the request to be rejected; the API ignores service_tier and uses default processing. Requests that specify only an effort level or profile retain the tier until the model is resolved. The response's service_tier field reports the tier that served the request.\nopenai/gpt-6.3-astra, openai/gpt-6.2-sol, and openai/gpt-6.2-astra list flex, but a request that sets model to one of them and service_tier to flex returns HTTP 400 with the message invalid request. For these three models, omit service_tier or set it to auto, default, or priority.\n[!WARNING]\nNot all third-party models support all features (e.g., reasoning, tools). Check model documentation for specific capabilities.\nUsing a Model\n[accordion] Response\n[!TIP]\nSee Your Costs in Real-Time: Every response includes a usage field with exact input tokens, output tokens, and cache read tokens. Calculate your cost instantly using the pricing table above.\nModel Fallback\nFor high-availability applications, you can specify multiple models in a fallback chain. When one model fails or is unavailable, the API automatically tries the next model in the chain.\n[card] Model Fallback Chain (https://docs.perplexity.ai/docs/agent-api/model-fallback.md)\nLearn how to use model fallback chains to ensure high availability and reliability by automatically trying multiple models when one fails.\n[!NOTE]\nExample:\nFor detailed examples, pricing information, and best practices, see the Model Fallback documentation (https://docs.perplexity.ai/docs/agent-api/model-fallback.md).\nNext Steps\n[card] Web Search (https://docs.perplexity.ai/docs/agent-api/tools/web-search.md)\nEquip your model with web search for source-grounded context.\n[card] Prompt Guide (https://docs.perplexity.ai/docs/agent-api/prompt-guide.md)\nWrite prompts that get the most out of the Agent API.\n[card] Output Control (https://docs.perplexity.ai/docs/agent-api/output-control.md)\nShape responses with structured outputs and JSON schemas.\n[card] Finance Search (https://docs.perplexity.ai/docs/agent-api/tools/finance-search.md)\nQuery market data, filings, and ticker-level information.",
         "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
       },
       "rates": [],
@@ -630,6 +624,50 @@
       "metadata": {
         "source_model_id": "perplexity/hydra-1-flash"
       },
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-1d407a202b2af618857ff15e",
+      "provider": "perplexity",
+      "native_id": "7181166b9d9996ee38895016",
+      "kind": "document_row",
+      "label": "[`openai/gpt-image-2.5-sunburst`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+      "scope": {
+        "table": 9,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Image Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`openai/gpt-image-2.5-sunburst`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+          "Tier 0",
+          "5.00",
+          "30.00",
+          "1.25"
+        ],
+        "columns": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
       "comparison_eligible": false
     },
     {
@@ -1039,6 +1077,44 @@
       "comparison_eligible": false
     },
     {
+      "id": "perplexity-2e21660e54aad69f293fa0be",
+      "provider": "perplexity",
+      "native_id": "13f21e67daadb74f9524be97",
+      "kind": "document_row",
+      "label": "[`bytedance/seedream-5`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+      "scope": {
+        "table": 11,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Image Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Output",
+          "Price"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`bytedance/seedream-5`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+          "Image, `2k`",
+          "$0.09 per image"
+        ],
+        "columns": [
+          "Model",
+          "Output",
+          "Price"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "perplexity-34ad17adbe86f03769de0131",
       "provider": "perplexity",
       "native_id": "c23b708ef853f3339b616ab9",
@@ -1315,56 +1391,6 @@
       "rates": [],
       "metadata": {
         "source_model_id": "anthropic/claude-opus-5-5"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "perplexity-427bca69fe991afa8b6935df",
-      "provider": "perplexity",
-      "native_id": "560b133a96709ed06d4598e9",
-      "kind": "document_row",
-      "label": "`google/gemini-4-argon`",
-      "scope": {
-        "table": 2,
-        "headings": [
-          "Agent API Models",
-          "Available Models",
-          "Google"
-        ],
-        "tabs": [],
-        "headers": [
-          "Model",
-          "Input ($/1M)",
-          "Output ($/1M)",
-          "Cache read ($/1M)",
-          "Service tiers",
-          "Docs"
-        ],
-        "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
-      },
-      "billing": {
-        "cells": [
-          "`google/gemini-4-argon`",
-          "4.00",
-          "20.00",
-          "0.20",
-          "Default only",
-          "[Gemini 4 Argon](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon)"
-        ],
-        "columns": [
-          "Model",
-          "Input ($/1M)",
-          "Output ($/1M)",
-          "Cache read ($/1M)",
-          "Service tiers",
-          "Docs"
-        ],
-        "alignment_verified": true,
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {
-        "source_model_id": "google/gemini-4-argon"
       },
       "comparison_eligible": false
     },
@@ -1692,6 +1718,50 @@
       "comparison_eligible": false
     },
     {
+      "id": "perplexity-4d0d86473cdd444418f7d065",
+      "provider": "perplexity",
+      "native_id": "4665f893ba99200b994f3f25",
+      "kind": "document_row",
+      "label": "[`openai/gpt-image-2.6-sunburst`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+      "scope": {
+        "table": 9,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Image Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`openai/gpt-image-2.6-sunburst`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+          "Tier 0",
+          "5.00",
+          "30.00",
+          "1.25"
+        ],
+        "columns": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "perplexity-4e02ff86b4e921f96652fb5c",
       "provider": "perplexity",
       "native_id": "65e8d2e8850b2d6b56b9ebbf",
@@ -1729,6 +1799,56 @@
       "rates": [],
       "metadata": {
         "source_model_id": "pplx-embed-context-v1-0.6b"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-4e33eca592143b0b3e3e0b5e",
+      "provider": "perplexity",
+      "native_id": "9c610ed13eb79595178bd403",
+      "kind": "document_row",
+      "label": "`google/gemini-4-carbon`",
+      "scope": {
+        "table": 2,
+        "headings": [
+          "Agent API Models",
+          "Available Models",
+          "Google"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
+      },
+      "billing": {
+        "cells": [
+          "`google/gemini-4-carbon`",
+          "4.00",
+          "20.00",
+          "0.20",
+          "—",
+          "[Gemini models](https://ai.google.dev/gemini-api/docs/models)"
+        ],
+        "columns": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "google/gemini-4-carbon"
       },
       "comparison_eligible": false
     },
@@ -1846,6 +1966,56 @@
       },
       "rates": [],
       "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-54a30bb183d88dfdac0c89c3",
+      "provider": "perplexity",
+      "native_id": "de6ec49b2145d82acd6c2164",
+      "kind": "document_row",
+      "label": "`google/gemini-helium`",
+      "scope": {
+        "table": 2,
+        "headings": [
+          "Agent API Models",
+          "Available Models",
+          "Google"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
+      },
+      "billing": {
+        "cells": [
+          "`google/gemini-helium`",
+          "1.50",
+          "7.50",
+          "0.075",
+          "—",
+          "[Gemini models](https://ai.google.dev/gemini-api/docs/models)"
+        ],
+        "columns": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "google/gemini-helium"
+      },
       "comparison_eligible": false
     },
     {
@@ -2096,6 +2266,53 @@
       "metadata": {
         "source_model_id": "google/gemini-4-neon"
       },
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-61f392e9930b9c7e26d02241",
+      "provider": "perplexity",
+      "native_id": "f9df5bf55953cc764de28646",
+      "kind": "document_row",
+      "label": "[`google/nano-banana-3`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+      "scope": {
+        "table": 10,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Image Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Reasoning ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`google/nano-banana-3`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+          "Tier 0",
+          "1.50",
+          "30.00",
+          "7.50",
+          "0.15"
+        ],
+        "columns": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Reasoning ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
       "comparison_eligible": false
     },
     {
@@ -2597,7 +2814,7 @@
         "source_url": "https://docs.perplexity.ai/docs/router/models.md"
       },
       "billing": {
-        "text": "---\nagent:\ninstructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\nendpoint: https://docs.perplexity.ai/.well-known/search?q={query}\nmethod: GET\ndocumentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\nDocumentation Index\nFetch the complete documentation index at: https://docs.perplexity.ai/llms.txt\nUse this file to discover all available pages before exploring further.\nOrchestrator Models & Pricing\nOrchestrator API models with context windows, output limits, per-token pricing, and usage tier requirements.\nAvailable Models\nEvery model below uses the same prefixed ID, such as openai/gpt-6-luna or perplexity/glm-5.3, in Chat Completions (https://docs.perplexity.ai/api-reference/gateway-chat-completions-post.md), Responses (https://docs.perplexity.ai/api-reference/gateway-responses-post.md), and Messages (https://docs.perplexity.ai/api-reference/gateway-messages-post.md). perplexity/auto is not a model in the tables: it picks one of these models for each request, and you are billed at that model's rate. See Routing & Reliability (https://docs.perplexity.ai/docs/orchestrator/routing-and-reliability.md).\nContext window and max output are in tokens; the context window covers input and output together. On /chat/completions and /responses, the default output limit is 32,000 tokens for perplexity/ models and 64,000 tokens for anthropic/ models; see the default output limit (https://docs.perplexity.ai/docs/orchestrator/faq.md#reasoning). Rates are USD per 1 million tokens. A rate with a context-length range, such as (≤272k), changes when the input is above that range. The Usage tier column is the minimum usage tier (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md) that can call the model.\nFor information on AI content watermarking and detection under Article 50 of the EU AI Act, see AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).\n[tab] Anthropic\nanthropic/claude-fable-5, anthropic/claude-fable-5-1, and anthropic/claude-fable-5-2 are not available to organizations with zero data retention enabled.\nanthropic/claude-opus-4-5 and anthropic/claude-sonnet-4-5 are deprecated. They sunset on January 22, 2027, and are not available from that date. If you call one of these models, change to a different model before that date.\n[tab] OpenAI\nopenai/gpt-6.3-astra and openai/gpt-6.2-astra are not available to organizations with zero data retention enabled.\n[tab] Google\nThe google/gemini-3.8-flash and google/gemini-3.7-flash rates apply through December 31, 2026.\n[tab] xAI\nxAI sets no separate output limit for xai/grok-4.7 and xai/grok-4.6, so max output equals the context window.\n[tab] Z.AI\nToken limits (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits) apply to perplexity/glm-5.3-flash.\n[tab] DeepSeek\nToken limits (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits) apply to perplexity/deepseek-v4.1-flash.\nperplexity/deepseek-v4.1-flash-1214 serves the DeepSeek V4.1 Flash checkpoint that DeepSeek released on December 14, 2026. perplexity/deepseek-v4.1-flash stays on the earlier checkpoint.\nperplexity/deepseek-v4-pro-0813 does not support structured output. A request to this model returns HTTP 400 if it sets response_format to json_schema or json_object on /chat/completions, text.format to json_schema on /responses, or output_config.format on /messages. For structured output, use a different model. The FAQ (https://docs.perplexity.ai/docs/orchestrator/faq.md#errors) gives the error message.\n[tab] Moonshot AI\n[tab] Amazon\namazon/ergo-1.0 does not currently support AI content watermarking. See AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).\n[tab] Perplexity\nIn our tests, perplexity/hydra-1-flash did not follow a JSON schema on the Orchestrator API. A request that set response_format to json_schema on /chat/completions, text.format to json_schema on /responses, or output_config.format on /messages returned HTTP 200 with text that did not match the schema. With response_format set to json_object, a prompt that did not ask for JSON returned prose. A prompt that asked for JSON returned JSON, in most requests inside a Markdown code fence. Validate the output in your code. On the Agent API, the model returned JSON that matched the schema when the prompt listed every schema key. See Structured Outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs).\nAccess by Usage Tier\nxAI, open-weight, and Google Gemini Flash models, amazon/ergo-1.0, and perplexity/hydra-1-flash work at every usage tier. OpenAI models, google/gemini-4-carbon, google/gemini-4-neon, google/gemini-4-hydrogen, and most Anthropic models require Tier 1, which starts at $50 in cumulative credit purchases. anthropic/claude-opus-5, anthropic/claude-opus-5-5, anthropic/claude-fable-5, anthropic/claude-fable-5-1, and anthropic/claude-fable-5-2 require Tier 2, which starts at $250. Check your tier under Usage tiers (https://console.perplexity.ai/project/pricing?tab=usage-tiers) on the API Console's Pricing page.\nA request for a model above your tier returns HTTP 402. The message names your current tier and the model's minimum tier:\nThe check is on your tier, not on the type of credits you hold, so adding credits without reaching the model's minimum tier does not unlock it. Choose a model your current tier can use, or reach the required tier.\nOrganizations with zero data retention (ZDR) enabled cannot call anthropic/claude-fable-5, anthropic/claude-fable-5-1, anthropic/claude-fable-5-2, openai/gpt-6.3-astra, or openai/gpt-6.2-astra; those requests return HTTP 403. ZDR is off by default and requires a written agreement with Perplexity and account-level configuration; see Privacy & Security (https://docs.perplexity.ai/docs/resources/privacy-security.md). The FAQ (https://docs.perplexity.ai/docs/orchestrator/faq.md#access) lists the common 402 and 403 messages.\nBilling\nUsage is billed per token at the served model's rates in the tables, with no per-request fee. Orchestrator API usage draws on the same credit balance as the rest of the Perplexity API; see Pricing (https://docs.perplexity.ai/docs/getting-started/pricing.md) for how credits work. Project admins can review spend by model and by API key on the Billing page in the API Console. To keep environments or applications apart, use separate projects and API keys (https://docs.perplexity.ai/docs/getting-started/projects.md).\n* Cache reads are billed at the cache-read rate.\n* Cache writes with the standard five-minute lifetime are billed once, at 1.25 times the input rate, on Anthropic models and on openai/gpt-6.3-astra and the openai/gpt-6.2-*, openai/gpt-6.1-*, openai/gpt-6-*, and openai/gpt-5.6-* models. One-hour cache writes, available on Anthropic models, are billed at 2 times the input rate. On amazon/ergo-1.0, cache writes are billed at 1.25 times the input rate.\n* Reasoning tokens are billed at the output rate.\n* service_tier on /chat/completions and /responses: on OpenAI models, a request served at the flex tier is billed at 0.5 times the token rates, and a request served at the priority tier at 2 times. openai/gpt-6.3-astra, openai/gpt-6.2-sol, and openai/gpt-6.2-astra reject flex; send auto, default, or priority. Google Gemini Flash models accept flex and are billed at the listed rates, with no discount. A flex request on these models can take longer than a default request. They return HTTP 400 for priority. All other models return HTTP 400 for flex and priority. auto and default are accepted on every model at the listed rates. On /messages, service_tier accepts only auto and standard_only, both at the listed rates.\nReasoning & Caching (https://docs.perplexity.ai/docs/orchestrator/reasoning-and-caching.md) explains how to turn on caching for each model family and where each format reports cached and reasoning tokens.\nOther Models\nOther models are available upon request and subject to approval. Contact api@perplexity.ai (mailto:api@perplexity.ai) to learn more.\nList Models with the API\n[accordion] Response\nThe response lists the models your usage tier can call, sorted by ID, with base token rates in USD per 1M tokens. It omits context windows, max output, and perplexity/auto. It does not apply zero data retention or organization model settings, so a ZDR organization whose tier includes them still sees the Claude Fable models, openai/gpt-6.3-astra, and openai/gpt-6.2-astra. GET /orchestrator/v1/models/{model} returns one model; the ID contains a /, so the path is, for example, /orchestrator/v1/models/perplexity/kimi-k3.\nA request for a model ID that is not in the catalog returns HTTP 404. /responses sets error.code to model_not_found and param to model. /messages returns its native envelope with error.type set to not_found_error. On /responses:\nNext Steps\n[card] Quickstart (https://docs.perplexity.ai/docs/orchestrator/quickstart.md)\nMake your first Orchestrator API call.\n[card] Reasoning & Caching (https://docs.perplexity.ai/docs/orchestrator/reasoning-and-caching.md)\nSet reasoning effort and cache prompts in each request format.\n[card] Routing & Reliability (https://docs.perplexity.ai/docs/orchestrator/routing-and-reliability.md)\nModel routing with perplexity/auto, deployment selection, and failover.\n[card] API Reference (https://docs.perplexity.ai/api-reference/gateway-models-get.md)\nList the models your usage tier can call.",
+        "text": "---\nagent:\ninstructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\nendpoint: https://docs.perplexity.ai/.well-known/search?q={query}\nmethod: GET\ndocumentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\nDocumentation Index\nFetch the complete documentation index at: https://docs.perplexity.ai/llms.txt\nUse this file to discover all available pages before exploring further.\nOrchestrator Models & Pricing\nOrchestrator API models with context windows, output limits, per-token pricing, and usage tier requirements.\nAvailable Models\nEvery model below uses the same prefixed ID, such as openai/gpt-6-luna or perplexity/glm-5.3, in Chat Completions (https://docs.perplexity.ai/api-reference/gateway-chat-completions-post.md), Responses (https://docs.perplexity.ai/api-reference/gateway-responses-post.md), and Messages (https://docs.perplexity.ai/api-reference/gateway-messages-post.md). perplexity/auto is not a model in the tables: it picks one of these models for each request, and you are billed at that model's rate. See Routing & Reliability (https://docs.perplexity.ai/docs/orchestrator/routing-and-reliability.md).\nContext window and max output are in tokens; the context window covers input and output together. On /chat/completions and /responses, the default output limit is 32,000 tokens for perplexity/ models and 64,000 tokens for anthropic/ models; see the default output limit (https://docs.perplexity.ai/docs/orchestrator/faq.md#reasoning). Rates are USD per 1 million tokens. A rate with a context-length range, such as (≤272k), changes when the input is above that range. The Usage tier column is the minimum usage tier (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md) that can call the model.\nFor information on AI content watermarking and detection under Article 50 of the EU AI Act, see AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).\n[tab] Anthropic\nanthropic/claude-fable-5, anthropic/claude-fable-5-1, and anthropic/claude-fable-5-2 are not available to organizations with zero data retention enabled.\nanthropic/claude-opus-4-5 and anthropic/claude-sonnet-4-5 are deprecated. They sunset on January 22, 2027, and are not available from that date. If you call one of these models, change to a different model before that date.\n[tab] OpenAI\nopenai/gpt-6.3-astra and openai/gpt-6.2-astra are not available to organizations with zero data retention enabled.\n[tab] Google\nThe google/gemini-3.8-flash and google/gemini-3.7-flash rates apply through December 31, 2026.\n[tab] xAI\nxAI sets no separate output limit for xai/grok-4.7 and xai/grok-4.6, so max output equals the context window.\n[tab] Z.AI\nToken limits (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits) apply to perplexity/glm-5.3-flash.\n[tab] DeepSeek\nToken limits (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits) apply to perplexity/deepseek-v4.1-flash.\nperplexity/deepseek-v4.1-flash-1214 serves the DeepSeek V4.1 Flash checkpoint that DeepSeek released on December 14, 2026. perplexity/deepseek-v4.1-flash stays on the earlier checkpoint.\nperplexity/deepseek-v4-pro-0813 does not support structured output. A request to this model returns HTTP 400 if it sets response_format to json_schema or json_object on /chat/completions, text.format to json_schema on /responses, or output_config.format on /messages. For structured output, use a different model. The FAQ (https://docs.perplexity.ai/docs/orchestrator/faq.md#errors) gives the error message.\n[tab] Moonshot AI\n[tab] Amazon\namazon/ergo-1.0 does not currently support AI content watermarking. See AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).\n[tab] Perplexity\nIn our tests, perplexity/hydra-1-flash did not follow a JSON schema on the Orchestrator API. A request that set response_format to json_schema on /chat/completions, text.format to json_schema on /responses, or output_config.format on /messages returned HTTP 200 with text that did not match the schema. With response_format set to json_object, a prompt that did not ask for JSON returned prose. A prompt that asked for JSON returned JSON, in most requests inside a Markdown code fence. Validate the output in your code. On the Agent API, the model returned JSON that matched the schema when the prompt listed every schema key. See Structured Outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs).\nImage Models\nThese models generate images on their own endpoint, Image Generation (https://docs.perplexity.ai/docs/orchestrator/image-generation.md) (/images/generations). They do not work on /chat/completions, /responses, /messages, or :generateContent, and text models do not work on /images/generations; the request returns HTTP 400 with code set to model_not_supported. Each image comes back inline as base64. Image models work at every usage tier.\nGPT Image models are billed per token. Rates are USD per 1 million tokens.\nNano Banana models are billed per token, with reasoning tokens at their own rate. The generated image is billed as output tokens. Rates are USD per 1 million tokens.\nbytedance/seedream-5 is billed per generated image, with no token charge:\nVideo Models\nbytedance/seedance-2-5 (https://docs.perplexity.ai/docs/orchestrator/video-generation) generates videos on its own endpoint, Video Generation (https://docs.perplexity.ai/docs/orchestrator/video-generation.md) (/videos/generations), and does not work on the text or image endpoints. It requires Tier 1 or higher. A video is billed per second of the requested duration, at the rate for its resolution, with no token charge:\nBefore a video starts, your credit balance must cover its full cost, and video requests have their own per-minute request limit; see Video Generation (https://docs.perplexity.ai/docs/orchestrator/video-generation.md#access-balance-and-rate-limits).\nAccess by Usage Tier\nxAI, open-weight, Google Gemini Flash, GPT Image, and Nano Banana models, bytedance/seedream-5, amazon/ergo-1.0, and perplexity/hydra-1-flash work at every usage tier. Other OpenAI models, google/gemini-4-carbon, google/gemini-4-neon, google/gemini-helium, google/gemini-4-hydrogen, bytedance/seedance-2-5, and most Anthropic models require Tier 1, which starts at $50 in cumulative credit purchases. anthropic/claude-opus-5, anthropic/claude-opus-5-5, anthropic/claude-fable-5, anthropic/claude-fable-5-1, and anthropic/claude-fable-5-2 require Tier 2, which starts at $250. Check your tier under Usage tiers (https://console.perplexity.ai/project/pricing?tab=usage-tiers) on the API Console's Pricing page.\nA request for a model above your tier returns HTTP 402. The message names your current tier and the model's minimum tier:\nThe check is on your tier, not on the type of credits you hold, so adding credits without reaching the model's minimum tier does not unlock it. Choose a model your current tier can use, or reach the required tier.\nOrganizations with zero data retention (ZDR) enabled cannot call anthropic/claude-fable-5, anthropic/claude-fable-5-1, anthropic/claude-fable-5-2, openai/gpt-6.3-astra, or openai/gpt-6.2-astra; those requests return HTTP 403. ZDR is off by default and requires a written agreement with Perplexity and account-level configuration; see Privacy & Security (https://docs.perplexity.ai/docs/resources/privacy-security.md). The FAQ (https://docs.perplexity.ai/docs/orchestrator/faq.md#access) lists the common 402 and 403 messages.\nBilling\nUsage is billed per token at the served model's rates in the tables, with no per-request fee. bytedance/seedream-5 is billed per image and bytedance/seedance-2-5 per second of video instead. Orchestrator API usage draws on the same credit balance as the rest of the Perplexity API; see Pricing (https://docs.perplexity.ai/docs/getting-started/pricing.md) for how credits work. Project admins can review spend by model and by API key on the Billing page in the API Console. To keep environments or applications apart, use separate projects and API keys (https://docs.perplexity.ai/docs/getting-started/projects.md).\n* Cache reads are billed at the cache-read rate.\n* Cache writes with the standard five-minute lifetime are billed once, at 1.25 times the input rate, on Anthropic models and on openai/gpt-6.3-astra and the openai/gpt-6.2-*, openai/gpt-6.1-*, openai/gpt-6-*, and openai/gpt-5.6-* models. One-hour cache writes, available on Anthropic models, are billed at 2 times the input rate. On amazon/ergo-1.0, cache writes are billed at 1.25 times the input rate.\n* Reasoning tokens are billed at the model's reasoning rate where the table lists one (Nano Banana models: $7.50 per million), and at the output rate otherwise.\n* service_tier on /chat/completions and /responses: on OpenAI models, a request served at the flex tier is billed at 0.5 times the token rates, and a request served at the priority tier at 2 times. openai/gpt-6.3-astra, openai/gpt-6.2-sol, and openai/gpt-6.2-astra reject flex; send auto, default, or priority. Google Gemini Flash models accept flex and are billed at the listed rates, with no discount. A flex request on these models can take longer than a default request. They return HTTP 400 for priority. All other models return HTTP 400 for flex and priority. auto and default are accepted on every model at the listed rates. On /messages, service_tier accepts only auto and standard_only, both at the listed rates.\nReasoning & Caching (https://docs.perplexity.ai/docs/orchestrator/reasoning-and-caching.md) explains how to turn on caching for each model family and where each format reports cached and reasoning tokens.\nOther Models\nOther models are available upon request and subject to approval. Contact api@perplexity.ai (mailto:api@perplexity.ai) to learn more.\nList Models with the API\n[accordion] Response\nThe response lists the models your usage tier can call, sorted by ID, with base token rates in USD per 1M tokens. It omits context windows, max output, and perplexity/auto. It does not apply zero data retention or organization model settings, so a ZDR organization whose tier includes them still sees the Claude Fable models, openai/gpt-6.3-astra, and openai/gpt-6.2-astra. GET /orchestrator/v1/models/{model} returns one model; the ID contains a /, so the path is, for example, /orchestrator/v1/models/perplexity/kimi-k3.\nA request for a model ID that is not in the catalog returns HTTP 404. /responses sets error.code to model_not_found and param to model. /messages returns its native envelope with error.type set to not_found_error. On /responses:\nNext Steps\n[card] Quickstart (https://docs.perplexity.ai/docs/orchestrator/quickstart.md)\nMake your first Orchestrator API call.\n[card] Reasoning & Caching (https://docs.perplexity.ai/docs/orchestrator/reasoning-and-caching.md)\nSet reasoning effort and cache prompts in each request format.\n[card] Routing & Reliability (https://docs.perplexity.ai/docs/orchestrator/routing-and-reliability.md)\nModel routing with perplexity/auto, deployment selection, and failover.\n[card] API Reference (https://docs.perplexity.ai/api-reference/gateway-models-get.md)\nList the models your usage tier can call.",
         "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
       },
       "rates": [],
@@ -3087,6 +3304,50 @@
       "metadata": {
         "source_model_id": "anthropic/claude-opus-5"
       },
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-9dffdfe3f7e877461d92fe04",
+      "provider": "perplexity",
+      "native_id": "6316616a6545c70777cf7415",
+      "kind": "document_row",
+      "label": "[`openai/gpt-image-2.6-flare`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+      "scope": {
+        "table": 9,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Image Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`openai/gpt-image-2.6-flare`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+          "Tier 0",
+          "5.00",
+          "30.00",
+          "1.25"
+        ],
+        "columns": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
       "comparison_eligible": false
     },
     {
@@ -3969,6 +4230,135 @@
       "comparison_eligible": false
     },
     {
+      "id": "perplexity-b289bf074fb50dc228d7f18c",
+      "provider": "perplexity",
+      "native_id": "9c851a252f8c0612de66df60",
+      "kind": "document_row",
+      "label": "`google/gemini-helium`",
+      "scope": {
+        "table": 2,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Available Models",
+          "Google"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Usage tier",
+          "Context window",
+          "Max output",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "`google/gemini-helium`",
+          "Tier 1",
+          "1,048,576",
+          "65,536",
+          "1.50",
+          "7.50",
+          "0.075"
+        ],
+        "columns": [
+          "Model",
+          "Usage tier",
+          "Context window",
+          "Max output",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "google/gemini-helium"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-b6590ccc24d0312dd7f89cd6",
+      "provider": "perplexity",
+      "native_id": "9c69244a357194430adc6dd8",
+      "kind": "document_row",
+      "label": "[`bytedance/seedance-2-5`](https://docs.perplexity.ai/docs/orchestrator/video-generation)",
+      "scope": {
+        "table": 12,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Video Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Output",
+          "Price"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`bytedance/seedance-2-5`](https://docs.perplexity.ai/docs/orchestrator/video-generation)",
+          "Video, 720p",
+          "$0.2312 per second"
+        ],
+        "columns": [
+          "Model",
+          "Output",
+          "Price"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-b6590ccc24d0312dd7f89cd6-1",
+      "provider": "perplexity",
+      "native_id": "9c69244a357194430adc6dd8",
+      "kind": "document_row",
+      "label": "[`bytedance/seedance-2-5`](https://docs.perplexity.ai/docs/orchestrator/video-generation)",
+      "scope": {
+        "table": 12,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Video Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Output",
+          "Price"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`bytedance/seedance-2-5`](https://docs.perplexity.ai/docs/orchestrator/video-generation)",
+          "Video, 1080p",
+          "$0.5686 per second"
+        ],
+        "columns": [
+          "Model",
+          "Output",
+          "Price"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "perplexity-b70cdd7e0e0a1a84a02a22c2",
       "provider": "perplexity",
       "native_id": "6191c6ede44fef224fc5601e",
@@ -4063,6 +4453,56 @@
       "comparison_eligible": false
     },
     {
+      "id": "perplexity-b9cb6a74fab2811750bbc281",
+      "provider": "perplexity",
+      "native_id": "089b382825f356c597ef4895",
+      "kind": "document_row",
+      "label": "`google/gemini-4-neon`",
+      "scope": {
+        "table": 2,
+        "headings": [
+          "Agent API Models",
+          "Available Models",
+          "Google"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
+      },
+      "billing": {
+        "cells": [
+          "`google/gemini-4-neon`",
+          "3.00",
+          "15.00",
+          "0.15",
+          "—",
+          "[Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon)"
+        ],
+        "columns": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "google/gemini-4-neon"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "perplexity-baa267919a867854e5309db3",
       "provider": "perplexity",
       "native_id": "35e7573a3460ea01e950a689",
@@ -4112,6 +4552,109 @@
       "rates": [],
       "metadata": {
         "source_model_id": "openai/gpt-5.4"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-bb7ef921eb0de48b98c9b489",
+      "provider": "perplexity",
+      "native_id": "112f123671882195479aeca7",
+      "kind": "document_row",
+      "label": "`openai/gpt-6.1-terra`",
+      "scope": {
+        "table": 1,
+        "headings": [
+          "Agent API Models",
+          "Available Models",
+          "OpenAI"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Cache write ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
+      },
+      "billing": {
+        "cells": [
+          "`openai/gpt-6.1-terra`",
+          "1.00 (≤272k) 2.00 (>272k)",
+          "5.00 (≤272k) 7.50 (>272k)",
+          "95% off input",
+          "1.25 (≤272k) 2.50 (>272k)",
+          "`fast`, `flex`, `priority`",
+          "[GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra)"
+        ],
+        "columns": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Cache write ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "openai/gpt-6.1-terra"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-bb93722efedde5890950bc1e",
+      "provider": "perplexity",
+      "native_id": "435c4bc317b732d8a6845256",
+      "kind": "document_row",
+      "label": "`google/gemini-4-argon`",
+      "scope": {
+        "table": 2,
+        "headings": [
+          "Agent API Models",
+          "Available Models",
+          "Google"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
+      },
+      "billing": {
+        "cells": [
+          "`google/gemini-4-argon`",
+          "4.00",
+          "20.00",
+          "0.20",
+          "—",
+          "[Gemini 4 Argon](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon)"
+        ],
+        "columns": [
+          "Model",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)",
+          "Service tiers",
+          "Docs"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {
+        "source_model_id": "google/gemini-4-argon"
       },
       "comparison_eligible": false
     },
@@ -4219,6 +4762,50 @@
       "metadata": {
         "source_model_id": "openai/gpt-6-sol"
       },
+      "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-c21de57aa6fc8177073a8360",
+      "provider": "perplexity",
+      "native_id": "28cb97455b7486c0e1565a7e",
+      "kind": "document_row",
+      "label": "[`openai/gpt-image-2.5-flare`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+      "scope": {
+        "table": 9,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Image Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`openai/gpt-image-2.5-flare`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+          "Tier 0",
+          "5.00",
+          "30.00",
+          "1.25"
+        ],
+        "columns": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
       "comparison_eligible": false
     },
     {
@@ -5437,56 +6024,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "perplexity-f42e15c068a0da5c10555b5a",
-      "provider": "perplexity",
-      "native_id": "92d5a6eeb1d28f18c2316640",
-      "kind": "document_row",
-      "label": "`google/gemini-4-carbon`",
-      "scope": {
-        "table": 2,
-        "headings": [
-          "Agent API Models",
-          "Available Models",
-          "Google"
-        ],
-        "tabs": [],
-        "headers": [
-          "Model",
-          "Input ($/1M)",
-          "Output ($/1M)",
-          "Cache read ($/1M)",
-          "Service tiers",
-          "Docs"
-        ],
-        "source_url": "https://docs.perplexity.ai/docs/agent-api/models.md"
-      },
-      "billing": {
-        "cells": [
-          "`google/gemini-4-carbon`",
-          "4.00",
-          "20.00",
-          "0.20",
-          "Default only",
-          "[Gemini models](https://ai.google.dev/gemini-api/docs/models)"
-        ],
-        "columns": [
-          "Model",
-          "Input ($/1M)",
-          "Output ($/1M)",
-          "Cache read ($/1M)",
-          "Service tiers",
-          "Docs"
-        ],
-        "alignment_verified": true,
-        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
-      },
-      "rates": [],
-      "metadata": {
-        "source_model_id": "google/gemini-4-carbon"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "perplexity-f5bfdcf6ee4c73d087f14d0b",
       "provider": "perplexity",
       "native_id": "d855c7ee6dbbfe5d5350d61e",
@@ -5591,6 +6128,53 @@
         "source_model_id": "perplexity/deepseek-v4.1-flash"
       },
       "comparison_eligible": false
+    },
+    {
+      "id": "perplexity-fa3227db7842437fb982dc0e",
+      "provider": "perplexity",
+      "native_id": "20fa471516497f809636ce07",
+      "kind": "document_row",
+      "label": "[`google/nano-banana-2.1`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+      "scope": {
+        "table": 10,
+        "headings": [
+          "Orchestrator Models & Pricing",
+          "Image Models"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Reasoning ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "source_url": "https://docs.perplexity.ai/docs/router/models.md"
+      },
+      "billing": {
+        "cells": [
+          "[`google/nano-banana-2.1`](https://docs.perplexity.ai/docs/orchestrator/image-generation)",
+          "Tier 0",
+          "1.50",
+          "30.00",
+          "7.50",
+          "0.15"
+        ],
+        "columns": [
+          "Model",
+          "Usage tier",
+          "Input ($/1M)",
+          "Output ($/1M)",
+          "Reasoning ($/1M)",
+          "Cache read ($/1M)"
+        ],
+        "alignment_verified": true,
+        "interpretation": "Source-native document expressions and context; per-cell currency, denominator and current applicability are not inferred."
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
     }
   ],
   "billing_notes": [
@@ -5601,7 +6185,7 @@
     "https://docs.perplexity.ai/docs/agent-api/models.md: Available Models",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Cache write is the rate for input tokens written to the prompt cache, billed instead of the input rate for those tokens. Where a table has no Cache write column or shows an em dash, written tokens bill at the input rate. See Prompt Caching (https://docs.perplexity.ai/docs/agent-api/prompt-caching.md) to control what is written.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Claude Fable 5.2 requires non-Zero Data Retention (non-ZDR) model access. Contact api@perplexity.ai (mailto:api@perplexity.ai) to request access.",
-    "https://docs.perplexity.ai/docs/agent-api/models.md: Claude Opus (highest reasoning), Sonnet (balanced), and Haiku (fastest, cheapest).",
+    "https://docs.perplexity.ai/docs/agent-api/models.md: Claude Fable for demanding reasoning and long-horizon agentic work, Opus for long-running agentic coding and knowledge work, Sonnet for a balance of speed and intelligence, and Haiku for high-volume, latency-sensitive tasks.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Compare Agent API models, token pricing, supported service tiers, and provider documentation.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: DeepSeek V4 Pro, an open-weight reasoning model.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Documentation Index",
@@ -5613,9 +6197,7 @@
     "https://docs.perplexity.ai/docs/agent-api/models.md: For high-availability applications, you can specify multiple models in a fallback chain. When one model fails or is unavailable, the API automatically tries the next model in the chain.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: For information on AI content watermarking and detection under Article 50 of the EU AI Act, see AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).",
     "https://docs.perplexity.ai/docs/agent-api/models.md: For structured outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs) with perplexity/hydra-1-flash, ask for a JSON object and list every schema key in your prompt. In our tests, a prompt that did not list the schema keys returned HTTP 500 with the message upstream structured output failed.",
-    "https://docs.perplexity.ai/docs/agent-api/models.md: GLM 5.3 and GLM 5.3 Flash — Z.AI reasoning models.",
-    "https://docs.perplexity.ai/docs/agent-api/models.md: Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 4 Neon, and Gemini 3.6, 3.7, and 3.8 Flash.",
-    "https://docs.perplexity.ai/docs/agent-api/models.md: Grok 4.7, 4.6, and 4.5.",
+    "https://docs.perplexity.ai/docs/agent-api/models.md: Google Gemini models.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Kimi K3 accepts minimal, low, medium, high, xhigh, and max reasoning effort. minimal uses low effort, while xhigh and max use maximum effort. Reasoning tokens are billed at the output-token rate.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Kimi K3 — Moonshot AI's flagship reasoning model.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Learn how to use model fallback chains to ensure high availability and reliability by automatically trying multiple models when one fails.",
@@ -5627,7 +6209,7 @@
     "https://docs.perplexity.ai/docs/agent-api/models.md: Not all third-party models support all features (e.g., reasoning, tools). Check model documentation for specific capabilities.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Omit service_tier, or set it to auto or default, to use default processing. flex uses lower-cost, best-effort capacity at 0.5× the listed token prices. priority uses higher-priority processing at 2× the listed token prices. fast is accepted as an alias for priority. These multipliers apply only to models that list the tier in the Service tiers column. Other models always bill at the listed rate.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: OpenAI GPT models.",
-    "https://docs.perplexity.ai/docs/agent-api/models.md: Perplexity Hydra 1 Flash has a 1,048,576-token context window and returns up to 32,768 output tokens. Sonar is Perplexity's grounded search model.",
+    "https://docs.perplexity.ai/docs/agent-api/models.md: Perplexity Hydra 1 Flash has a 1,048,576-token context window and returns up to 32,768 output tokens. To let Sonar search the web, add the web_search (https://docs.perplexity.ai/docs/agent-api/tools/web-search) tool.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Pricing rates are published per model and may differ from provider list prices. All charges are based on actual token consumption, and every API response includes exact token counts so you know your costs per request.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Query market data, filings, and ticker-level information.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: See Your Costs in Real-Time: Every response includes a usage field with exact input tokens, output tokens, and cache read tokens. Calculate your cost instantly using the pricing table above.",
@@ -5641,6 +6223,7 @@
     "https://docs.perplexity.ai/docs/agent-api/models.md: Using a Model",
     "https://docs.perplexity.ai/docs/agent-api/models.md: When you provide model or models, the Agent API applies flex or priority only if the selected model—or every model in a fallback list—supports that tier. An unsupported tier does not cause the request to be rejected; the API ignores service_tier and uses default processing. Requests that specify only an effort level or profile retain the tier until the model is resolved. The response's service_tier field reports the tier that served the request.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: Write prompts that get the most out of the Agent API.",
+    "https://docs.perplexity.ai/docs/agent-api/models.md: Z.AI GLM models.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: [!NOTE]",
     "https://docs.perplexity.ai/docs/agent-api/models.md: [!TIP]",
     "https://docs.perplexity.ai/docs/agent-api/models.md: [!WARNING]",
@@ -5677,6 +6260,7 @@
     "https://docs.perplexity.ai/docs/agent-api/models.md: method: GET",
     "https://docs.perplexity.ai/docs/agent-api/models.md: openai/gpt-6.3-astra, openai/gpt-6.2-sol, and openai/gpt-6.2-astra list flex, but a request that sets model to one of them and service_tier to flex returns HTTP 400 with the message invalid request. For these three models, omit service_tier or set it to auto, default, or priority.",
     "https://docs.perplexity.ai/docs/agent-api/models.md: perplexity/deepseek-v4-pro-0813 does not support structured outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs). A request that sets response_format with this model fails with an invalid_request error. If this model is first in a models list, the request fails with the same error. The API does not try the next model.",
+    "https://docs.perplexity.ai/docs/agent-api/models.md: xAI Grok models.",
     "https://docs.perplexity.ai/docs/getting-started/pricing.md: * Agent API: per token, at each model's rates, plus tool fees. Most tools bill per call; sandbox bills per started 20-minute block of container time, plus each SDK web search made inside it. The flex (0.5×) and priority (2×) service tiers change the token rates only for models that list that tier on the Agent API Models page (https://docs.perplexity.ai/docs/agent-api/models.md). Other models always bill at the listed rate.",
     "https://docs.perplexity.ai/docs/getting-started/pricing.md: * Billed: every search that returns, even with no results. Completed searches and successful URL fetches remain billable if the request later fails, for example because the input exceeds the token limit.",
     "https://docs.perplexity.ai/docs/getting-started/pricing.md: * Cache reads × the model's cache-read rate ÷ 1,000,000.",
@@ -5762,24 +6346,28 @@
     "https://docs.perplexity.ai/docs/getting-started/pricing.md: method: GET",
     "https://docs.perplexity.ai/docs/router/models.md: * Cache reads are billed at the cache-read rate.",
     "https://docs.perplexity.ai/docs/router/models.md: * Cache writes with the standard five-minute lifetime are billed once, at 1.25 times the input rate, on Anthropic models and on openai/gpt-6.3-astra and the openai/gpt-6.2-*, openai/gpt-6.1-*, openai/gpt-6-*, and openai/gpt-5.6-* models. One-hour cache writes, available on Anthropic models, are billed at 2 times the input rate. On amazon/ergo-1.0, cache writes are billed at 1.25 times the input rate.",
-    "https://docs.perplexity.ai/docs/router/models.md: * Reasoning tokens are billed at the output rate.",
+    "https://docs.perplexity.ai/docs/router/models.md: * Reasoning tokens are billed at the model's reasoning rate where the table lists one (Nano Banana models: $7.50 per million), and at the output rate otherwise.",
     "https://docs.perplexity.ai/docs/router/models.md: * service_tier on /chat/completions and /responses: on OpenAI models, a request served at the flex tier is billed at 0.5 times the token rates, and a request served at the priority tier at 2 times. openai/gpt-6.3-astra, openai/gpt-6.2-sol, and openai/gpt-6.2-astra reject flex; send auto, default, or priority. Google Gemini Flash models accept flex and are billed at the listed rates, with no discount. A flex request on these models can take longer than a default request. They return HTTP 400 for priority. All other models return HTTP 400 for flex and priority. auto and default are accepted on every model at the listed rates. On /messages, service_tier accepts only auto and standard_only, both at the listed rates.",
     "https://docs.perplexity.ai/docs/router/models.md: ---",
     "https://docs.perplexity.ai/docs/router/models.md: A request for a model ID that is not in the catalog returns HTTP 404. /responses sets error.code to model_not_found and param to model. /messages returns its native envelope with error.type set to not_found_error. On /responses:",
     "https://docs.perplexity.ai/docs/router/models.md: A request for a model above your tier returns HTTP 402. The message names your current tier and the model's minimum tier:",
     "https://docs.perplexity.ai/docs/router/models.md: Access by Usage Tier",
     "https://docs.perplexity.ai/docs/router/models.md: Available Models",
+    "https://docs.perplexity.ai/docs/router/models.md: Before a video starts, your credit balance must cover its full cost, and video requests have their own per-minute request limit; see Video Generation (https://docs.perplexity.ai/docs/orchestrator/video-generation.md#access-balance-and-rate-limits).",
     "https://docs.perplexity.ai/docs/router/models.md: Billing",
     "https://docs.perplexity.ai/docs/router/models.md: Context window and max output are in tokens; the context window covers input and output together. On /chat/completions and /responses, the default output limit is 32,000 tokens for perplexity/ models and 64,000 tokens for anthropic/ models; see the default output limit (https://docs.perplexity.ai/docs/orchestrator/faq.md#reasoning). Rates are USD per 1 million tokens. A rate with a context-length range, such as (≤272k), changes when the input is above that range. The Usage tier column is the minimum usage tier (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md) that can call the model.",
     "https://docs.perplexity.ai/docs/router/models.md: Documentation Index",
     "https://docs.perplexity.ai/docs/router/models.md: Every model below uses the same prefixed ID, such as openai/gpt-6-luna or perplexity/glm-5.3, in Chat Completions (https://docs.perplexity.ai/api-reference/gateway-chat-completions-post.md), Responses (https://docs.perplexity.ai/api-reference/gateway-responses-post.md), and Messages (https://docs.perplexity.ai/api-reference/gateway-messages-post.md). perplexity/auto is not a model in the tables: it picks one of these models for each request, and you are billed at that model's rate. See Routing & Reliability (https://docs.perplexity.ai/docs/orchestrator/routing-and-reliability.md).",
     "https://docs.perplexity.ai/docs/router/models.md: Fetch the complete documentation index at: https://docs.perplexity.ai/llms.txt",
     "https://docs.perplexity.ai/docs/router/models.md: For information on AI content watermarking and detection under Article 50 of the EU AI Act, see AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).",
+    "https://docs.perplexity.ai/docs/router/models.md: GPT Image models are billed per token. Rates are USD per 1 million tokens.",
+    "https://docs.perplexity.ai/docs/router/models.md: Image Models",
     "https://docs.perplexity.ai/docs/router/models.md: In our tests, perplexity/hydra-1-flash did not follow a JSON schema on the Orchestrator API. A request that set response_format to json_schema on /chat/completions, text.format to json_schema on /responses, or output_config.format on /messages returned HTTP 200 with text that did not match the schema. With response_format set to json_object, a prompt that did not ask for JSON returned prose. A prompt that asked for JSON returned JSON, in most requests inside a Markdown code fence. Validate the output in your code. On the Agent API, the model returned JSON that matched the schema when the prompt listed every schema key. See Structured Outputs (https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs).",
     "https://docs.perplexity.ai/docs/router/models.md: List Models with the API",
     "https://docs.perplexity.ai/docs/router/models.md: List the models your usage tier can call.",
     "https://docs.perplexity.ai/docs/router/models.md: Make your first Orchestrator API call.",
     "https://docs.perplexity.ai/docs/router/models.md: Model routing with perplexity/auto, deployment selection, and failover.",
+    "https://docs.perplexity.ai/docs/router/models.md: Nano Banana models are billed per token, with reasoning tokens at their own rate. The generated image is billed as output tokens. Rates are USD per 1 million tokens.",
     "https://docs.perplexity.ai/docs/router/models.md: Next Steps",
     "https://docs.perplexity.ai/docs/router/models.md: Orchestrator API models with context windows, output limits, per-token pricing, and usage tier requirements.",
     "https://docs.perplexity.ai/docs/router/models.md: Orchestrator Models & Pricing",
@@ -5791,10 +6379,12 @@
     "https://docs.perplexity.ai/docs/router/models.md: The check is on your tier, not on the type of credits you hold, so adding credits without reaching the model's minimum tier does not unlock it. Choose a model your current tier can use, or reach the required tier.",
     "https://docs.perplexity.ai/docs/router/models.md: The google/gemini-3.8-flash and google/gemini-3.7-flash rates apply through December 31, 2026.",
     "https://docs.perplexity.ai/docs/router/models.md: The response lists the models your usage tier can call, sorted by ID, with base token rates in USD per 1M tokens. It omits context windows, max output, and perplexity/auto. It does not apply zero data retention or organization model settings, so a ZDR organization whose tier includes them still sees the Claude Fable models, openai/gpt-6.3-astra, and openai/gpt-6.2-astra. GET /orchestrator/v1/models/{model} returns one model; the ID contains a /, so the path is, for example, /orchestrator/v1/models/perplexity/kimi-k3.",
+    "https://docs.perplexity.ai/docs/router/models.md: These models generate images on their own endpoint, Image Generation (https://docs.perplexity.ai/docs/orchestrator/image-generation.md) (/images/generations). They do not work on /chat/completions, /responses, /messages, or :generateContent, and text models do not work on /images/generations; the request returns HTTP 400 with code set to model_not_supported. Each image comes back inline as base64. Image models work at every usage tier.",
     "https://docs.perplexity.ai/docs/router/models.md: Token limits (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits) apply to perplexity/deepseek-v4.1-flash.",
     "https://docs.perplexity.ai/docs/router/models.md: Token limits (https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits) apply to perplexity/glm-5.3-flash.",
-    "https://docs.perplexity.ai/docs/router/models.md: Usage is billed per token at the served model's rates in the tables, with no per-request fee. Orchestrator API usage draws on the same credit balance as the rest of the Perplexity API; see Pricing (https://docs.perplexity.ai/docs/getting-started/pricing.md) for how credits work. Project admins can review spend by model and by API key on the Billing page in the API Console. To keep environments or applications apart, use separate projects and API keys (https://docs.perplexity.ai/docs/getting-started/projects.md).",
+    "https://docs.perplexity.ai/docs/router/models.md: Usage is billed per token at the served model's rates in the tables, with no per-request fee. bytedance/seedream-5 is billed per image and bytedance/seedance-2-5 per second of video instead. Orchestrator API usage draws on the same credit balance as the rest of the Perplexity API; see Pricing (https://docs.perplexity.ai/docs/getting-started/pricing.md) for how credits work. Project admins can review spend by model and by API key on the Billing page in the API Console. To keep environments or applications apart, use separate projects and API keys (https://docs.perplexity.ai/docs/getting-started/projects.md).",
     "https://docs.perplexity.ai/docs/router/models.md: Use this file to discover all available pages before exploring further.",
+    "https://docs.perplexity.ai/docs/router/models.md: Video Models",
     "https://docs.perplexity.ai/docs/router/models.md: [accordion] Response",
     "https://docs.perplexity.ai/docs/router/models.md: [card] API Reference (https://docs.perplexity.ai/api-reference/gateway-models-get.md)",
     "https://docs.perplexity.ai/docs/router/models.md: [card] Quickstart (https://docs.perplexity.ai/docs/orchestrator/quickstart.md)",
@@ -5813,6 +6403,8 @@
     "https://docs.perplexity.ai/docs/router/models.md: amazon/ergo-1.0 does not currently support AI content watermarking. See AI Content Marking & Detection (https://www.perplexity.ai/hub/legal/ai-content-marking-detection).",
     "https://docs.perplexity.ai/docs/router/models.md: anthropic/claude-fable-5, anthropic/claude-fable-5-1, and anthropic/claude-fable-5-2 are not available to organizations with zero data retention enabled.",
     "https://docs.perplexity.ai/docs/router/models.md: anthropic/claude-opus-4-5 and anthropic/claude-sonnet-4-5 are deprecated. They sunset on January 22, 2027, and are not available from that date. If you call one of these models, change to a different model before that date.",
+    "https://docs.perplexity.ai/docs/router/models.md: bytedance/seedance-2-5 (https://docs.perplexity.ai/docs/orchestrator/video-generation) generates videos on its own endpoint, Video Generation (https://docs.perplexity.ai/docs/orchestrator/video-generation.md) (/videos/generations), and does not work on the text or image endpoints. It requires Tier 1 or higher. A video is billed per second of the requested duration, at the rate for its resolution, with no token charge:",
+    "https://docs.perplexity.ai/docs/router/models.md: bytedance/seedream-5 is billed per generated image, with no token charge:",
     "https://docs.perplexity.ai/docs/router/models.md: documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/",
     "https://docs.perplexity.ai/docs/router/models.md: endpoint: https://docs.perplexity.ai/.well-known/search?q={query}",
     "https://docs.perplexity.ai/docs/router/models.md: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.",
@@ -5821,21 +6413,21 @@
     "https://docs.perplexity.ai/docs/router/models.md: perplexity/deepseek-v4-pro-0813 does not support structured output. A request to this model returns HTTP 400 if it sets response_format to json_schema or json_object on /chat/completions, text.format to json_schema on /responses, or output_config.format on /messages. For structured output, use a different model. The FAQ (https://docs.perplexity.ai/docs/orchestrator/faq.md#errors) gives the error message.",
     "https://docs.perplexity.ai/docs/router/models.md: perplexity/deepseek-v4.1-flash-1214 serves the DeepSeek V4.1 Flash checkpoint that DeepSeek released on December 14, 2026. perplexity/deepseek-v4.1-flash stays on the earlier checkpoint.",
     "https://docs.perplexity.ai/docs/router/models.md: xAI sets no separate output limit for xai/grok-4.7 and xai/grok-4.6, so max output equals the context window.",
-    "https://docs.perplexity.ai/docs/router/models.md: xAI, open-weight, and Google Gemini Flash models, amazon/ergo-1.0, and perplexity/hydra-1-flash work at every usage tier. OpenAI models, google/gemini-4-carbon, google/gemini-4-neon, google/gemini-4-hydrogen, and most Anthropic models require Tier 1, which starts at $50 in cumulative credit purchases. anthropic/claude-opus-5, anthropic/claude-opus-5-5, anthropic/claude-fable-5, anthropic/claude-fable-5-1, and anthropic/claude-fable-5-2 require Tier 2, which starts at $250. Check your tier under Usage tiers (https://console.perplexity.ai/project/pricing?tab=usage-tiers) on the API Console's Pricing page."
+    "https://docs.perplexity.ai/docs/router/models.md: xAI, open-weight, Google Gemini Flash, GPT Image, and Nano Banana models, bytedance/seedream-5, amazon/ergo-1.0, and perplexity/hydra-1-flash work at every usage tier. Other OpenAI models, google/gemini-4-carbon, google/gemini-4-neon, google/gemini-helium, google/gemini-4-hydrogen, bytedance/seedance-2-5, and most Anthropic models require Tier 1, which starts at $50 in cumulative credit purchases. anthropic/claude-opus-5, anthropic/claude-opus-5-5, anthropic/claude-fable-5, anthropic/claude-fable-5-1, and anthropic/claude-fable-5-2 require Tier 2, which starts at $250. Check your tier under Usage tiers (https://console.perplexity.ai/project/pricing?tab=usage-tiers) on the API Console's Pricing page."
   ],
-  "catalog_sha256": "70fc8cf04d7d9e3c06ba266b4e47e1abfeeeea16759365ec223c6f12b1bb3cb7",
-  "revision": 31,
-  "changed_at": "2026-12-17T13:05:48Z",
+  "catalog_sha256": "773db84be5dc5cd7122ba06e2569b5999301672433bfc2df829af405c101631a",
+  "revision": 32,
+  "changed_at": "2026-12-19T12:08:30Z",
   "source_url": "https://docs.perplexity.ai/docs/getting-started/pricing.md",
   "source_urls": [
     "https://docs.perplexity.ai/docs/getting-started/pricing.md",
     "https://docs.perplexity.ai/docs/agent-api/models.md",
     "https://docs.perplexity.ai/docs/router/models.md"
   ],
-  "source_sha256": "5999c6a0b9e9621e8393e89edd02f8eba6ac2a2a9a3a12d86b198dd5482207dd",
+  "source_sha256": "f8b0e39891a75ba1f74fe3049087371131bd49c4841a9a8212d12f600a1d68c7",
   "archive_reference": {
     "state": "unavailable",
     "target_url": "https://docs.perplexity.ai/docs/getting-started/pricing.md",
-    "checked_at": "2026-12-17T13:05:48Z"
+    "checked_at": "2026-12-19T12:08:30Z"
   }
 }
