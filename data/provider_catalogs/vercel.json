@@ -5,6 +5,96 @@
   "source_kind": "api",
   "records": [
     {
+      "id": "vercel-00834660a48585aafa053cab",
+      "provider": "vercel",
+      "native_id": "meta/muse-glimmer-1.5",
+      "kind": "model",
+      "label": "Muse Glimmer 1.5",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.0000003",
+          "input_cache_read": "0.00000004",
+          "output": "0.0000012"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000003",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000012",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000004",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Muse Glimmer 1.5",
+        "owned_by": "meta",
+        "type": "language",
+        "context_window": 1048576,
+        "max_tokens": 1048576,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-011d06ca452534d1c1b9d786",
       "provider": "vercel",
       "native_id": "alibaba/qwen-3-32b",
@@ -6100,94 +6190,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-1ec2e43fccac5f0dd282d5b8",
-      "provider": "vercel",
-      "native_id": "openai/o1",
-      "kind": "model",
-      "label": "o1",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.000015",
-          "input_cache_read": "0.0000075",
-          "output": "0.00006",
-          "web_search": "14"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.000015",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.00006",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000075",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "o1",
-        "owned_by": "openai",
-        "type": "language",
-        "context_window": 200000,
-        "max_tokens": 100000,
-        "supported_parameters": [
-          "max_tokens",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": [
-              "low",
-              "medium",
-              "high"
-            ]
-          }
-        ],
-        "zdr": "all",
-        "no_training": "all"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-1efffe8d1523e72927b791d0",
       "provider": "vercel",
       "native_id": "openai/gpt-5.6-luna-batch",
@@ -7546,22 +7548,8 @@
             "text"
           ]
         },
-        "reasoning_options": [
-          {
-            "type": "toggle"
-          },
-          {
-            "type": "effort",
-            "values": [
-              "none",
-              "low",
-              "medium",
-              "high"
-            ]
-          }
-        ],
-        "zdr": "some",
-        "no_training": "some"
+        "zdr": "all",
+        "no_training": "all"
       },
       "comparison_eligible": false
     },
@@ -17447,8 +17435,7 @@
         "rules": {
           "input": "0.00000006",
           "input_cache_read": "0.00000003",
-          "output": "0.00000016",
-          "varies_by_provider": true
+          "output": "0.00000016"
         },
         "currency": "USD",
         "state": "reported",
@@ -17523,7 +17510,7 @@
           }
         ],
         "zdr": "none",
-        "no_training": "some"
+        "no_training": "all"
       },
       "comparison_eligible": false
     },
@@ -21421,8 +21408,7 @@
       "billing": {
         "rules": {
           "input": "0.00000022",
-          "output": "0.00000022",
-          "varies_by_provider": true
+          "output": "0.00000022"
         },
         "currency": "USD",
         "state": "reported",
@@ -21456,9 +21442,7 @@
           "temperature",
           "stop",
           "tools",
-          "tool_choice",
-          "response_format",
-          "structured_outputs"
+          "tool_choice"
         ],
         "supported_specifications": [
           "v2",
@@ -21473,8 +21457,8 @@
             "text"
           ]
         },
-        "zdr": "some",
-        "no_training": "some"
+        "zdr": "all",
+        "no_training": "all"
       },
       "comparison_eligible": false
     },
@@ -28254,70 +28238,6 @@
         ],
         "zdr": "all",
         "no_training": "all"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "vercel-8fac3746fbf8f66018e2a4bc",
-      "provider": "vercel",
-      "native_id": "moonshotai/kimi-k2",
-      "kind": "model",
-      "label": "Kimi K2 Instruct",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.00000057",
-          "output": "0.0000023"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.00000057",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.0000023",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Kimi K2 Instruct",
-        "owned_by": "moonshotai",
-        "type": "language",
-        "context_window": 131072,
-        "max_tokens": 131072,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "zdr": "none",
-        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -36143,101 +36063,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-b227f2df0ebe9488b54ad3ce",
-      "provider": "vercel",
-      "native_id": "thinkingmachines/inkling",
-      "kind": "model",
-      "label": "Inkling",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.000001",
-          "input_cache_read": "0.00000017",
-          "output": "0.00000405"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.000001",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.00000405",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000017",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Inkling",
-        "owned_by": "thinkingmachines",
-        "type": "language",
-        "context_window": 256000,
-        "max_tokens": 256000,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "toggle"
-          },
-          {
-            "type": "effort",
-            "values": [
-              "none",
-              "minimal",
-              "low",
-              "medium",
-              "high",
-              "xhigh",
-              "max"
-            ]
-          }
-        ],
-        "zdr": "none",
-        "no_training": "none"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-b2d18b8d230d41a598b8b080",
       "provider": "vercel",
       "native_id": "alibaba/qwen3.8-max-prime",
@@ -36851,8 +36676,8 @@
             "text"
           ]
         },
-        "zdr": "some",
-        "no_training": "some"
+        "zdr": "all",
+        "no_training": "all"
       },
       "comparison_eligible": false
     },
@@ -40238,90 +40063,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-c8443c21f50435ef07f2ed0e",
-      "provider": "vercel",
-      "native_id": "minimax/minimax-m2.7",
-      "kind": "model",
-      "label": "MiniMax M2.7",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.0000003",
-          "input_cache_read": "0.00000006",
-          "output": "0.0000012"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.0000003",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.0000012",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000006",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "MiniMax M2.7",
-        "owned_by": "minimax",
-        "type": "language",
-        "context_window": 204800,
-        "max_tokens": 131072,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": [
-              "low",
-              "medium",
-              "high"
-            ]
-          }
-        ],
-        "zdr": "none",
-        "no_training": "none"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-c89866816e1669b8133030c4",
       "provider": "vercel",
       "native_id": "stepfun/step-5",
@@ -41205,94 +40946,6 @@
         ],
         "zdr": "none",
         "no_training": "some"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "vercel-cc8a600755d70591e30a6782",
-      "provider": "vercel",
-      "native_id": "openai/o4-mini",
-      "kind": "model",
-      "label": "o4-mini",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.0000011",
-          "input_cache_read": "0.000000275",
-          "output": "0.0000044",
-          "web_search": "14"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.0000011",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.0000044",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000000275",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "o4-mini",
-        "owned_by": "openai",
-        "type": "language",
-        "context_window": 200000,
-        "max_tokens": 100000,
-        "supported_parameters": [
-          "max_tokens",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": [
-              "low",
-              "medium",
-              "high"
-            ]
-          }
-        ],
-        "zdr": "all",
-        "no_training": "all"
       },
       "comparison_eligible": false
     },
@@ -50558,14 +50211,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "a3185f8103b1fbb3e57d8b6882d82152558331d234cc04848b75b2e51682175a",
-  "revision": 84,
-  "changed_at": "2026-12-19T12:08:30Z",
+  "catalog_sha256": "f1b1b882d31cc8aac1e091db3c7c8aba767c53dcb2554953b3bbc4f6bc4c4033",
+  "revision": 85,
+  "changed_at": "2026-12-20T12:17:41Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "cabf0d57becdcf16617d78fe8350dfad74b4221712db25ec6c11606fbae76b1f",
+  "source_sha256": "bf2ba6130bff80f6dcf43179173341d0344b16ade68108692dd86dbe2903a949",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

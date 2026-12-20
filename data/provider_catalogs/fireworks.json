@@ -1823,6 +1823,74 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-556aa23761773886a5138667",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p3-flash",
+      "kind": "model",
+      "label": "GLM 5.3 Flash",
+      "scope": {
+        "serving_mode": "ultrafast"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.03",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.15",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.5",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.03",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.15",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.5",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "usage_identifier": "accounts/fireworks/routers/glm-5p3-flash-ultrafast",
+        "use_cases": [
+          "coding"
+        ]
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-584012361d4504fca87c0b68",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/inkling-2-mini",
@@ -5143,14 +5211,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "82871e46df78a50f6161d3e79b06e8a2072279c4129e7066aa16772f1dc539dd",
-  "revision": 33,
-  "changed_at": "2026-12-18T12:46:09Z",
+  "catalog_sha256": "889e614ed901bd730cf17236b3a3c5de4d58d20a12ad937eb424308c44882c54",
+  "revision": 34,
+  "changed_at": "2026-12-20T12:17:41Z",
   "source_url": "https://api.fireworks.ai/v1/serverless/models",
   "source_urls": [
     "https://api.fireworks.ai/v1/serverless/models"
   ],
-  "source_sha256": "37594319971925aa4386789cbd0c22930b9db8c8dc22edc5c9c9fd11b94c4c4d",
+  "source_sha256": "43ee930cc2e80938ffd72b762235bf3a68a99d39e00aaeb07eaa1b5afd8d4655",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

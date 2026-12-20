@@ -9826,9 +9826,10 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000234",
-          "input_cache_read": "0.00000002574",
-          "prompt": "0.00000078"
+          "completion": "0.000003",
+          "input_cache_read": "0.00000003",
+          "prompt": "0.000001",
+          "web_search": "0.012"
         },
         "currency": "USD",
         "state": "reported",
@@ -9838,23 +9839,30 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000078",
+          "amount": "0.000001",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000234",
+          "amount": "0.000003",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000002574",
+          "amount": "0.00000003",
           "currency": "USD",
           "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "web_search",
+          "amount": "0.012",
+          "currency": "USD",
+          "unit": "search",
           "conditions": {}
         }
       ],
@@ -9875,8 +9883,8 @@
         },
         "context_length": 1048576,
         "top_provider": {
-          "context_length": 1048576,
-          "is_moderated": false,
+          "context_length": 1048568,
+          "is_moderated": true,
           "max_completion_tokens": 131072
         },
         "per_request_limits": null,
@@ -9998,9 +10006,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000004",
-          "input_cache_read": "0.000000002",
-          "prompt": "0.0000001"
+          "completion": "0.000000294",
+          "input_cache_read": "0.00000000294",
+          "prompt": "0.000000098"
         },
         "currency": "USD",
         "state": "reported",
@@ -10010,21 +10018,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000001",
+          "amount": "0.000000098",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000004",
+          "amount": "0.000000294",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000002",
+          "amount": "0.00000000294",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -10050,7 +10058,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 393216
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -17416,7 +17424,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000016",
+          "completion": "0.00000045",
+          "input_cache_read": "0.00000004",
           "prompt": "0.00000008"
         },
         "currency": "USD",
@@ -17434,9 +17443,16 @@
         },
         {
           "dimension": "completion",
-          "amount": "0.00000016",
+          "amount": "0.00000045",
           "currency": "USD",
           "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000004",
+          "currency": "USD",
+          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -17460,7 +17476,7 @@
         "top_provider": {
           "context_length": 131072,
           "is_moderated": false,
-          "max_completion_tokens": 16384
+          "max_completion_tokens": 117964
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -24295,7 +24311,7 @@
         "context_length": 1000000,
         "top_provider": {
           "context_length": 1000000,
-          "is_moderated": false,
+          "is_moderated": true,
           "max_completion_tokens": 128000
         },
         "per_request_limits": null,
@@ -37432,9 +37448,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000075",
-          "input_cache_read": "0.0000000325",
-          "prompt": "0.000000065"
+          "completion": "0.000001",
+          "input_cache_read": "0.00000005",
+          "prompt": "0.00000015"
         },
         "currency": "USD",
         "state": "reported",
@@ -37444,21 +37460,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000065",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000075",
+          "amount": "0.000001",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000325",
+          "amount": "0.00000005",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -37485,7 +37501,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 131072
+          "max_completion_tokens": 235929
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -41110,89 +41126,8 @@
       "billing": {
         "rules": {
           "completion": "0.0000006",
-          "input_cache_read": "0.000000003",
-          "overrides": [
-            {
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000003",
-              "prompt": "0.00000015",
-              "utc_days": [
-                "saturday",
-                "sunday"
-              ]
-            },
-            {
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000003",
-              "prompt": "0.00000015",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 100,
-              "utc_start": 0
-            },
-            {
-              "completion": "0.0000012",
-              "input_cache_read": "0.000000006",
-              "prompt": "0.0000003",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 400,
-              "utc_start": 100
-            },
-            {
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000003",
-              "prompt": "0.00000015",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 600,
-              "utc_start": 400
-            },
-            {
-              "completion": "0.0000012",
-              "input_cache_read": "0.000000006",
-              "prompt": "0.0000003",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 1000,
-              "utc_start": 600
-            },
-            {
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000003",
-              "prompt": "0.00000015",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 0,
-              "utc_start": 1000
-            }
-          ],
-          "prompt": "0.00000015"
+          "input_cache_read": "0.0000000165",
+          "prompt": "0.000000034"
         },
         "currency": "USD",
         "state": "reported",
@@ -41202,7 +41137,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000015",
+          "amount": "0.000000034",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -41216,7 +41151,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000003",
+          "amount": "0.0000000165",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -41242,7 +41177,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 393216
+          "max_completion_tokens": 943718
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -41456,7 +41391,7 @@
         "context_length": 1000000,
         "top_provider": {
           "context_length": 1000000,
-          "is_moderated": false,
+          "is_moderated": true,
           "max_completion_tokens": 128000
         },
         "per_request_limits": null,
@@ -44375,89 +44310,8 @@
       "billing": {
         "rules": {
           "completion": "0.0000006",
-          "input_cache_read": "0.000000003",
-          "overrides": [
-            {
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000003",
-              "prompt": "0.00000015",
-              "utc_days": [
-                "saturday",
-                "sunday"
-              ]
-            },
-            {
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000003",
-              "prompt": "0.00000015",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 100,
-              "utc_start": 0
-            },
-            {
-              "completion": "0.0000012",
-              "input_cache_read": "0.000000006",
-              "prompt": "0.0000003",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 400,
-              "utc_start": 100
-            },
-            {
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000003",
-              "prompt": "0.00000015",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 600,
-              "utc_start": 400
-            },
-            {
-              "completion": "0.0000012",
-              "input_cache_read": "0.000000006",
-              "prompt": "0.0000003",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 1000,
-              "utc_start": 600
-            },
-            {
-              "completion": "0.0000006",
-              "input_cache_read": "0.000000003",
-              "prompt": "0.00000015",
-              "utc_days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday"
-              ],
-              "utc_end": 0,
-              "utc_start": 1000
-            }
-          ],
-          "prompt": "0.00000015"
+          "input_cache_read": "0.0000000165",
+          "prompt": "0.000000034"
         },
         "currency": "USD",
         "state": "reported",
@@ -44467,7 +44321,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000015",
+          "amount": "0.000000034",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -44481,7 +44335,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000003",
+          "amount": "0.0000000165",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -44507,7 +44361,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 393216
+          "max_completion_tokens": 943718
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -44707,14 +44561,20 @@
         "supported_parameters": [
           "frequency_penalty",
           "include_reasoning",
+          "logit_bias",
           "max_tokens",
+          "min_p",
           "presence_penalty",
           "reasoning",
           "reasoning_effort",
+          "repetition_penalty",
           "response_format",
           "seed",
+          "stop",
           "structured_outputs",
           "temperature",
+          "tool_choice",
+          "tools",
           "top_k",
           "top_p"
         ],
@@ -45568,14 +45428,14 @@
   "billing_notes": [
     "Public advertised model catalog; prices can be route-dependent. Dynamic -1 prices are unknown, not free. Per-provider endpoint listings and credit-purchase fees are outside this source."
   ],
-  "catalog_sha256": "cafe63e2d391a05e7e66db6110814d965adffef63f703461d9dde2f2974e0649",
-  "revision": 101,
-  "changed_at": "2026-12-19T12:08:30Z",
+  "catalog_sha256": "8d151ebb2ea7522ffedc5c0b70e68cb5cc33cfe840cf6443641ca28e66983b3b",
+  "revision": 102,
+  "changed_at": "2026-12-20T12:17:41Z",
   "source_url": "https://openrouter.ai/api/v1/models",
   "source_urls": [
     "https://openrouter.ai/api/v1/models"
   ],
-  "source_sha256": "f809979b558f3dd0c1ac3be6c5ce10bc8b4a1657b72c28e2ba6093ae52255f52",
+  "source_sha256": "e4828323f334cfec172f0f9134330f86de8b8b93211b327354225718839b7214",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
