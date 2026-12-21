@@ -2940,8 +2940,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0",
-          "output": "0"
+          "input": "0.00000005",
+          "input_cache_read": "0.000000005",
+          "output": "0.00000025"
         },
         "currency": "USD",
         "state": "reported",
@@ -2951,16 +2952,23 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0",
+          "amount": "0.00000005",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0",
+          "amount": "0.00000025",
           "currency": "USD",
           "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000005",
+          "currency": "USD",
+          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -11495,7 +11503,7 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0",
+          "input": "0.00000002",
           "output": "0"
         },
         "currency": "USD",
@@ -11506,7 +11514,7 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0",
+          "amount": "0.00000002",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -28695,15 +28703,11 @@
         },
         "reasoning_options": [
           {
-            "type": "toggle"
-          },
-          {
             "type": "effort",
             "values": [
-              "none",
               "low",
-              "medium",
-              "high"
+              "high",
+              "max"
             ]
           }
         ],
@@ -38371,15 +38375,11 @@
         },
         "reasoning_options": [
           {
-            "type": "toggle"
-          },
-          {
             "type": "effort",
             "values": [
-              "none",
               "low",
-              "medium",
-              "high"
+              "high",
+              "max"
             ]
           }
         ],
@@ -46849,10 +46849,10 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.0000054",
-          "input_cache_read": "0.00000027",
+          "input": "0.000006",
+          "input_cache_read": "0.0000003",
           "maps_search": "14",
-          "output": "0.000027",
+          "output": "0.00003",
           "regional": {
             "eu": {
               "input": "0.00000594",
@@ -46875,21 +46875,21 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.0000054",
+          "amount": "0.000006",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.000027",
+          "amount": "0.00003",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000027",
+          "amount": "0.0000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -47976,9 +47976,9 @@
       "billing": {
         "rules": {
           "fast": {
-            "input": "0.0000054",
-            "input_cache_read": "0.00000027",
-            "output": "0.000027"
+            "input": "0.000006",
+            "input_cache_read": "0.0000003",
+            "output": "0.00003"
           },
           "input": "0.000003",
           "input_cache_read": "0.00000015",
@@ -50211,14 +50211,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "f1b1b882d31cc8aac1e091db3c7c8aba767c53dcb2554953b3bbc4f6bc4c4033",
-  "revision": 85,
-  "changed_at": "2026-12-20T12:17:41Z",
+  "catalog_sha256": "a1d622b7bee19231e888ea5a13fc91d6cbb98f6dacd925be3080378d08910639",
+  "revision": 86,
+  "changed_at": "2026-12-21T15:21:57Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "bf2ba6130bff80f6dcf43179173341d0344b16ade68108692dd86dbe2903a949",
+  "source_sha256": "e37968c353766e4fccce43100e931bdb0fb7fe3518544f9630973eda183115f3",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
