@@ -1270,6 +1270,46 @@
       "comparison_eligible": false
     },
     {
+      "id": "meta-aaf4d8b4363de1f51bbcb8d1",
+      "provider": "meta",
+      "native_id": "bd63ddb5e99ff61ca27dcf59",
+      "kind": "document_row",
+      "label": "`muse-video-2.0`",
+      "scope": {
+        "table": 9,
+        "headings": [
+          "Pricing and rate limits",
+          "Rate limits"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Requests per minute (RPM)",
+          "Tokens per minute (TPM)",
+          "Other limits"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "`muse-video-2.0`",
+          "20",
+          "None",
+          ""
+        ],
+        "columns": [
+          "Model",
+          "Requests per minute (RPM)",
+          "Tokens per minute (TPM)",
+          "Other limits"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "meta-c373ca58ccd0ab1e89fc0e92",
       "provider": "meta",
       "native_id": "793b38705ce5f6b9e88ce9e8",
@@ -1406,6 +1446,46 @@
       "comparison_eligible": false
     },
     {
+      "id": "meta-e979fd5a29785d1d6b9323d3",
+      "provider": "meta",
+      "native_id": "3eac3f76494889f27903fb2b",
+      "kind": "document_row",
+      "label": "`muse-image-2.0`",
+      "scope": {
+        "table": 9,
+        "headings": [
+          "Pricing and rate limits",
+          "Rate limits"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Requests per minute (RPM)",
+          "Tokens per minute (TPM)",
+          "Other limits"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "`muse-image-2.0`",
+          "150",
+          "None",
+          ""
+        ],
+        "columns": [
+          "Model",
+          "Requests per minute (RPM)",
+          "Tokens per minute (TPM)",
+          "Other limits"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "meta-f19979d7876d5462804435c6",
       "provider": "meta",
       "native_id": "4511e32be767553fe65143be",
@@ -1511,7 +1591,7 @@
     "Muse Voice Transcribe is [billed by audio processed](https://dev.meta.ai/docs/pricing-rate-limits#muse-voice-transcribe-pricing), so it's limited by streams rather than requests or tokens. **Concurrent streams** caps how many transcription sessions you hold open at once; **streams per hour** caps how many you start. Realtime and file transcription share the same budget.",
     "Muse Voice Transcribe is billed by audio processed, metered in whole seconds.",
     "Rate limits apply **per team, not per API key**: requests, tokens, and streams from every key in a team count toward the same limits. Each model below has its own limits, so traffic to one model doesn't use up another's.",
-    "SAM 3.1 is [billed per image or frame](https://dev.meta.ai/docs/pricing-rate-limits#sam-pricing) and Muse Image is [priced per image](https://dev.meta.ai/docs/pricing-rate-limits#image-generation), so neither has a TPM limit.",
+    "SAM 3.1 is [billed per image or frame](https://dev.meta.ai/docs/pricing-rate-limits#sam-pricing), Muse Image is [priced per image](https://dev.meta.ai/docs/pricing-rate-limits#image-generation) and Muse Video is [priced per second of video](https://dev.meta.ai/docs/pricing-rate-limits#muse-video-pricing), so none of them has a TPM limit.",
     "Streaming and non-streaming transcription are priced the same. Zero data retention (ZDR) is priced at parity with Standard mode. Audio time is billed as a separate line item from token usage, rounded down to whole seconds; other endpoints aren't billed for audio time.",
     "There are two modes. Standard mode uses standard pricing. Contributor mode, available only with a Muse Code subscription, offers more usage in exchange for permission to use your content — the prompts, code, files, and context you send, plus the model responses you get back — to train future Meta models.",
     "Token usage counts only **your** input and output tokens. Meta injects a small amount of steering context into every prompt (a system prompt and related scaffolding); those injected tokens are not billed and are excluded from the token counts reported in your `usage` and by the [token-counting endpoints](https://dev.meta.ai/docs/prompt-caching#injected-tokens).",
@@ -1522,17 +1602,18 @@
     "[Muse Video 2](https://dev.meta.ai/docs/models#muse-video) is billed per second of video generated: the request's `duration`, which the job reports as `seconds`. The audio track and reference images are included. A request that sends [input video](https://dev.meta.ai/docs/muse-video#input-video), whether a clip to edit (`reference_videos`) or one to continue (`previous_video`), is also billed for each second of it. See the [Video generation](https://dev.meta.ai/docs/muse-video) guide.",
     "[SAM 3.1](https://dev.meta.ai/docs/models#sam-3) segmentation is billed per image and per video frame, not per token. The same prices apply to streaming and non-streaming requests. Each video request is billed for at least 50 frames, so a clip or tracking range shorter than 50 frames is billed as 50. The response's `usage.video_frames_processed` reports the frames billed for that request."
   ],
-  "catalog_sha256": "af2bcb7f7ebdd017f9eba79782ffbbb58e666a4ab213bb9107c93630ee583950",
-  "revision": 9,
-  "changed_at": "2026-12-17T18:01:33Z",
+  "catalog_sha256": "91be74dd8a565dcaa6d9d4e7efafe0a980c67d8feabcddc658fbb540415f7c4d",
+  "revision": 10,
+  "changed_at": "2026-12-22T14:01:18Z",
   "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
   "source_urls": [
     "https://dev.meta.ai/docs/pricing-rate-limits.md"
   ],
-  "source_sha256": "f8369454882837242cb239c37414bf9291b68123ed88aade0514ee013ae5bcf5",
+  "source_sha256": "11f642daf9ef04309653421f6521a568bebbb8c94c8417196520e02f84cd5867",
   "archive_reference": {
     "state": "unavailable",
     "target_url": "https://dev.meta.ai/docs/pricing-rate-limits.md",
-    "checked_at": "2026-12-17T18:01:33Z"
+    "checked_at": "2026-12-22T14:01:18Z",
+    "reason": "URLError: <urlopen error timed out>"
   }
 }

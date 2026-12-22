@@ -679,6 +679,55 @@
       "comparison_eligible": false
     },
     {
+      "id": "anthropic-14770b73abd8d6e6a682fca3",
+      "provider": "anthropic",
+      "native_id": "51db9e313c15d2232b8c11e0",
+      "kind": "document_row",
+      "label": "Claude Sonnet 5.6 and Claude Sonnet 5.5",
+      "scope": {
+        "table": 4,
+        "headings": [
+          "Feature-specific pricing",
+          "Prompt caching"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Cache hit multiplier",
+          "Cache hit price per million tokens"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Sonnet 5.6 and Claude Sonnet 5.5",
+          "0.05x",
+          "$0.10 USD"
+        ],
+        "columns": [
+          "Model",
+          "Cache hit multiplier",
+          "Cache hit price per million tokens"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Cache hit price per million tokens:0",
+          "amount": "0.1",
+          "currency": "USD",
+          "unit": "per million tokens",
+          "conditions": {
+            "source_expression": "$0.10 USD",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "anthropic-166a95259c5b8ea62f14cd7b",
       "provider": "anthropic",
       "native_id": "fd08776471824b383794537f",
@@ -2086,6 +2135,107 @@
       "comparison_eligible": false
     },
     {
+      "id": "anthropic-545cb41d3488972e55c2ef99",
+      "provider": "anthropic",
+      "native_id": "011db5a9aedf7e1ea3e15cc1",
+      "kind": "document_row",
+      "label": "Claude Opus 5.6",
+      "scope": {
+        "table": 0,
+        "headings": [
+          "Model pricing"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Base input tokens",
+          "5m cache writes",
+          "1h cache writes",
+          "Cache hits and refreshes",
+          "Output tokens"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Opus 5.6",
+          "$4 / MTok",
+          "$5 / MTok",
+          "$8 / MTok",
+          "$0.20 / MTok<sup>2</sup>",
+          "$20 / MTok"
+        ],
+        "columns": [
+          "Model",
+          "Base input tokens",
+          "5m cache writes",
+          "1h cache writes",
+          "Cache hits and refreshes",
+          "Output tokens"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Base input tokens:0",
+          "amount": "4",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$4 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "5m cache writes:0",
+          "amount": "5",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$5 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "1h cache writes:0",
+          "amount": "8",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$8 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Cache hits and refreshes:0",
+          "amount": "0.2",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$0.20 / MTok<sup>2</sup>",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Output tokens:0",
+          "amount": "20",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$20 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "anthropic-55efa298713c5b12613b2c1a",
       "provider": "anthropic",
       "native_id": "e5acadf147f6a3f64501e3c0",
@@ -2127,6 +2277,103 @@
           }
         }
       ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "anthropic-5a091e792c96050ba44ddc72",
+      "provider": "anthropic",
+      "native_id": "011db5a9aedf7e1ea3e15cc1",
+      "kind": "document_row",
+      "label": "Claude Opus 5.6",
+      "scope": {
+        "table": 6,
+        "headings": [
+          "Feature-specific pricing",
+          "Batch processing"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Batch input",
+          "Batch output"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Opus 5.6",
+          "$2 / MTok",
+          "$10 / MTok"
+        ],
+        "columns": [
+          "Model",
+          "Batch input",
+          "Batch output"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Batch input:0",
+          "amount": "2",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$2 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Batch output:0",
+          "amount": "10",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$10 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "anthropic-5a55fdba2420963946218178",
+      "provider": "anthropic",
+      "native_id": "dbd19e12e940c67bc4ae921b",
+      "kind": "document_row",
+      "label": "Claude Opus 5.6",
+      "scope": {
+        "table": 7,
+        "headings": [
+          "Feature-specific pricing",
+          "Tool use pricing"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Tool use system prompt tokens: auto, none",
+          "Tool use system prompt tokens: any, tool"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Opus 5.6",
+          "285 tokens",
+          ""
+        ],
+        "columns": [
+          "Model",
+          "Tool use system prompt tokens: auto, none",
+          "Tool use system prompt tokens: any, tool"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [],
       "metadata": {},
       "comparison_eligible": false
     },
@@ -2453,6 +2700,55 @@
       "comparison_eligible": false
     },
     {
+      "id": "anthropic-65fcdf9cce19641e5e0ff65f",
+      "provider": "anthropic",
+      "native_id": "e907fc489c4d37a6610ea8e7",
+      "kind": "document_row",
+      "label": "Claude Opus 5.6 and Claude Opus 5.5",
+      "scope": {
+        "table": 4,
+        "headings": [
+          "Feature-specific pricing",
+          "Prompt caching"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Cache hit multiplier",
+          "Cache hit price per million tokens"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Opus 5.6 and Claude Opus 5.5",
+          "0.05x",
+          "$0.20 USD"
+        ],
+        "columns": [
+          "Model",
+          "Cache hit multiplier",
+          "Cache hit price per million tokens"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Cache hit price per million tokens:0",
+          "amount": "0.2",
+          "currency": "USD",
+          "unit": "per million tokens",
+          "conditions": {
+            "source_expression": "$0.20 USD",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "anthropic-6d164197942cffd05fb561d8",
       "provider": "anthropic",
       "native_id": "cd533a30a982077f8e607801",
@@ -2476,6 +2772,103 @@
           "Claude Opus 5",
           "286 tokens",
           "406 tokens"
+        ],
+        "columns": [
+          "Model",
+          "Tool use system prompt tokens: auto, none",
+          "Tool use system prompt tokens: any, tool"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "anthropic-6f2a2f0d08c2f4c8c3203338",
+      "provider": "anthropic",
+      "native_id": "011db5a9aedf7e1ea3e15cc1",
+      "kind": "document_row",
+      "label": "Claude Opus 5.6",
+      "scope": {
+        "table": 5,
+        "headings": [
+          "Feature-specific pricing",
+          "Fast mode pricing"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Input",
+          "Output"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Opus 5.6",
+          "$8 USD / MTok",
+          "$40 USD / MTok"
+        ],
+        "columns": [
+          "Model",
+          "Input",
+          "Output"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Input:0",
+          "amount": "8",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$8 USD / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Output:0",
+          "amount": "40",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$40 USD / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "anthropic-6f5b7edcf6b85a46e09a5df8",
+      "provider": "anthropic",
+      "native_id": "bc2f748cc630a54a095c5824",
+      "kind": "document_row",
+      "label": "Claude Sonnet 5.6",
+      "scope": {
+        "table": 7,
+        "headings": [
+          "Feature-specific pricing",
+          "Tool use pricing"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Tool use system prompt tokens: auto, none",
+          "Tool use system prompt tokens: any, tool"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Sonnet 5.6",
+          "285 tokens",
+          ""
         ],
         "columns": [
           "Model",
@@ -3247,55 +3640,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "anthropic-9358c77c137696b1a4d10d0e",
-      "provider": "anthropic",
-      "native_id": "ba6049aab3d8773b0e51052e",
-      "kind": "document_row",
-      "label": "Claude Sonnet 5.5",
-      "scope": {
-        "table": 4,
-        "headings": [
-          "Feature-specific pricing",
-          "Prompt caching"
-        ],
-        "tabs": [],
-        "headers": [
-          "Model",
-          "Cache hit multiplier",
-          "Cache hit price per million tokens"
-        ]
-      },
-      "billing": {
-        "cells": [
-          "Claude Sonnet 5.5",
-          "0.05x",
-          "$0.10 USD"
-        ],
-        "columns": [
-          "Model",
-          "Cache hit multiplier",
-          "Cache hit price per million tokens"
-        ],
-        "alignment_verified": true,
-        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
-      },
-      "rates": [
-        {
-          "dimension": "Cache hit price per million tokens:0",
-          "amount": "0.1",
-          "currency": "USD",
-          "unit": "per million tokens",
-          "conditions": {
-            "source_expression": "$0.10 USD",
-            "unit_verified": true,
-            "active_rate_not_inferred": true
-          }
-        }
-      ],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
       "id": "anthropic-93b600ab0733c93917223cc2",
       "provider": "anthropic",
       "native_id": "fbda86d54c94f38e6dc94db0",
@@ -3399,55 +3743,6 @@
         "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
       },
       "rates": [],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
-      "id": "anthropic-97c607f327c24376a6abb1d0",
-      "provider": "anthropic",
-      "native_id": "a9495b0b9dd84d72d1352714",
-      "kind": "document_row",
-      "label": "Claude Opus 5.5",
-      "scope": {
-        "table": 4,
-        "headings": [
-          "Feature-specific pricing",
-          "Prompt caching"
-        ],
-        "tabs": [],
-        "headers": [
-          "Model",
-          "Cache hit multiplier",
-          "Cache hit price per million tokens"
-        ]
-      },
-      "billing": {
-        "cells": [
-          "Claude Opus 5.5",
-          "0.05x",
-          "$0.20 USD"
-        ],
-        "columns": [
-          "Model",
-          "Cache hit multiplier",
-          "Cache hit price per million tokens"
-        ],
-        "alignment_verified": true,
-        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
-      },
-      "rates": [
-        {
-          "dimension": "Cache hit price per million tokens:0",
-          "amount": "0.2",
-          "currency": "USD",
-          "unit": "per million tokens",
-          "conditions": {
-            "source_expression": "$0.20 USD",
-            "unit_verified": true,
-            "active_rate_not_inferred": true
-          }
-        }
-      ],
       "metadata": {},
       "comparison_eligible": false
     },
@@ -5070,6 +5365,66 @@
       "comparison_eligible": false
     },
     {
+      "id": "anthropic-ce4dd5447d2432d55b0f4210",
+      "provider": "anthropic",
+      "native_id": "e1a81713cc5b4f93acdba2a9",
+      "kind": "document_row",
+      "label": "Claude Sonnet 5.6",
+      "scope": {
+        "table": 6,
+        "headings": [
+          "Feature-specific pricing",
+          "Batch processing"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Batch input",
+          "Batch output"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Sonnet 5.6",
+          "$1 / MTok",
+          "$5 / MTok"
+        ],
+        "columns": [
+          "Model",
+          "Batch input",
+          "Batch output"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Batch input:0",
+          "amount": "1",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$1 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Batch output:0",
+          "amount": "5",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$5 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "anthropic-d2351b8af6b9c39c9d9e596e",
       "provider": "anthropic",
       "native_id": "9b671e0fe75a134ab0974b74",
@@ -6003,6 +6358,107 @@
       "comparison_eligible": false
     },
     {
+      "id": "anthropic-fd097881e7018ed54d53e2bf",
+      "provider": "anthropic",
+      "native_id": "e1a81713cc5b4f93acdba2a9",
+      "kind": "document_row",
+      "label": "Claude Sonnet 5.6",
+      "scope": {
+        "table": 0,
+        "headings": [
+          "Model pricing"
+        ],
+        "tabs": [],
+        "headers": [
+          "Model",
+          "Base input tokens",
+          "5m cache writes",
+          "1h cache writes",
+          "Cache hits and refreshes",
+          "Output tokens"
+        ]
+      },
+      "billing": {
+        "cells": [
+          "Claude Sonnet 5.6",
+          "$2 / MTok",
+          "$2.50 / MTok",
+          "$4 / MTok",
+          "$0.10 / MTok<sup>2</sup>",
+          "$10 / MTok"
+        ],
+        "columns": [
+          "Model",
+          "Base input tokens",
+          "5m cache writes",
+          "1h cache writes",
+          "Cache hits and refreshes",
+          "Output tokens"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Base input tokens:0",
+          "amount": "2",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$2 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "5m cache writes:0",
+          "amount": "2.5",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$2.50 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "1h cache writes:0",
+          "amount": "4",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$4 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Cache hits and refreshes:0",
+          "amount": "0.1",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$0.10 / MTok<sup>2</sup>",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        },
+        {
+          "dimension": "Output tokens:0",
+          "amount": "10",
+          "currency": "USD",
+          "unit": "/ MTok",
+          "conditions": {
+            "source_expression": "$10 / MTok",
+            "unit_verified": true,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
       "id": "anthropic-ff537bec3be890193ad05894",
       "provider": "anthropic",
       "native_id": "92a53ee5412762fcbdb17ab6",
@@ -6074,14 +6530,13 @@
     "**Toolset definition overhead:** Declaring `browser_toolset_20260801` with its default members adds about 6,600 input tokens to a request: about 6,670 on Claude Sonnet 5 and about 6,610 on the other supported models. These tokens cover the member tool definitions and the tool use system prompt. Enabling all four optional members adds about 880 tokens, and disabling members with `configs` reduces the count. The response `usage` reports the exact count for a request, and you can estimate it in advance with the [token counting endpoint](https://platform.claude.com/docs/en/build-with-claude/token-counting).",
     "**Toolset definition overhead:** Declaring `computer_toolset_20260801` with its default members adds about 4,500 input tokens to a request: about 4,590 on Claude Sonnet 5 and about 4,520 on the other supported models. These tokens cover the member tool definitions and the tool use system prompt. Disabling `zoom` with `configs` removes about 410 of those tokens. The response `usage` reports the exact count for a request, and you can estimate it in advance with the [token counting endpoint](https://platform.claude.com/docs/en/build-with-claude/token-counting).",
     "*<sup>1 Cache hits and refreshes on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1 are priced at 0.025x the base input price.</sup>*",
-    "*<sup>2 Cache hits and refreshes on Claude Opus 5.5 and Claude Sonnet 5.5 are priced at 0.05x the base input price.</sup>*",
+    "*<sup>2 Cache hits and refreshes on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5 are priced at 0.05x the base input price.</sup>*",
     "*<sup>3 The $2/$10 per million input/output token pricing for Claude Sonnet 5, announced at launch as introductory pricing through August 31, 2026, is now the standard price. The previously scheduled increase to $3/$15 per million input/output tokens on September 1, 2026 will not occur.</sup>*",
-    "1. **Use appropriate models:** Start with Claude Opus 5.5 for most workloads. Then, try a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level or a lower-cost model (Claude Sonnet 5.5 or Claude Haiku 5.5). Compare the cost per completed task, as [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) describes.",
+    "1. **Use appropriate models:** Start with Claude Opus 5.6 for most workloads. Then, try a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level or a lower-cost model (Claude Sonnet 5.6 or Claude Haiku 5.5). Compare the cost per completed task, as [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) describes.",
     "1. The total number of input tokens sent to the model (including in the `tools` parameter).",
     "2. The number of output tokens generated.",
     "3. For server-side tools, additional usage-based pricing (for example, web search charges per search performed).",
     "4. **Monitor usage patterns:** Track token consumption to identify optimization opportunities.",
-    "A 1-hour coding session using Claude Opus 5.5 that consumes 50,000 input tokens and 15,000 output tokens:",
     "Additional tokens are consumed by:",
     "All tokens consumed by a Claude Managed Agents session are billed at the rates shown in [Model pricing](https://platform.claude.com/docs/en/about-claude/pricing#model-pricing). These pricing rules also apply:",
     "Batch API and prompt caching discounts can be combined. For example, using both features together provides significant cost savings compared to standard API calls. See [prompt caching pricing](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) for how the multipliers interact.",
@@ -6108,10 +6563,11 @@
     "If you have an existing Amazon Bedrock private offer, contact your Anthropic or AWS account representative before getting started with Claude Platform on AWS to ensure your discounts are applied correctly. Discounts cannot be applied retroactively to usage incurred before your private offer is accepted.",
     "If you’re also using bash or text editor tools alongside computer use, those tools have their own token costs as documented in their respective pages.",
     "In addition to the base tokens, the following additional input tokens are needed for the text editor tool:",
+    "In this example, a 1-hour coding session using Claude Opus 5.6 consumes 50,000 input tokens and 15,000 output tokens:",
     "Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the [Billing](https://platform.claude.com/spending/billing) page (`platform.claude.com/spending/billing`) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.",
     "Models earlier than Claude 4.6 don’t support the `inference_geo` parameter and always use standard pricing. On these models, a request that includes the parameter returns a 400 error.",
     "On Amazon Bedrock, AWS bills Claude Managed Agents usage, and the rates in this section don’t apply. See [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).",
-    "On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. For those prices and for how other cloud platforms bill, see [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).",
+    "On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices, including the price for Claude Opus 5.6. For those prices and for how other cloud platforms bill, see [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).",
     "On Claude Platform on AWS, session token and runtime charges convert to Claude Consumption Units at the standard rate (see [Claude Platform on AWS pricing](https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing)). [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#billing) also bills usage in Claude Consumption Units.",
     "On the Claude API, web search costs **$10 USD per 1,000 searches**, plus standard token costs for search-generated content. Search results count as input tokens, both while Claude keeps searching within a turn and in later conversation turns.",
     "Prompt caching reduces costs and latency by reusing previously processed portions of your prompt across API calls. Instead of reprocessing the same large system prompt, document, or conversation history on every request, the API reads from cache at a fraction of the standard input price.",
@@ -6143,6 +6599,7 @@
     "When used without these tools, code execution is billed by execution time, tracked separately from token usage:",
     "When you use `tools`, the API also automatically includes a special system prompt for the model that enables tool use. The following table lists the number of tool use tokens that each model requires (excluding the additional tokens listed earlier). The table assumes that you provide at least one tool. If you provide no `tools`, a tool choice of `none` uses 0 additional system prompt tokens.",
     "You pay for a cache write when content is first stored, and for a cache read (hit) when a later request retrieves it. Each is priced relative to the model’s base input price:",
+    "[Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the platforms for each model. For Claude Opus 5.6, these prices apply on Claude Models on Google Cloud (Anthropic managed). Fast mode is in research preview for Claude Opus 5.",
     "[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) is billed on two dimensions: tokens and session runtime.",
     "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) bills through AWS Marketplace using Claude Consumption Units (CCUs). Anthropic rates your token usage in USD at standard per-model, per-feature rates, applies any negotiated discount, converts the result to CCUs at $0.01 USD per CCU, and reports the CCU quantity to AWS Marketplace hourly. Your AWS bill shows a single CCU line item.",
     "[Claude in Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) bills through the Azure Marketplace using Claude Consumption Units (CCUs). Anthropic rates your token usage in USD at standard per-model, per-feature rates, applies any negotiated discount, converts the result to CCUs at $0.01 USD per CCU, and reports the CCU quantity to the Azure Marketplace hourly. Your Azure bill shows a single CCU line item.",
@@ -6152,20 +6609,20 @@
     "title: Pricing",
     "url: https://platform.claude.com/docs/en/about-claude/pricing"
   ],
-  "catalog_sha256": "9457e89544aa483c77e4866bb8d9d5ed20c46091406e649672d1635038ef015f",
-  "revision": 26,
-  "changed_at": "2026-12-19T12:08:30Z",
+  "catalog_sha256": "96b5a0b8ec49e2db16f30195fc4232a8addece035d33853df526a673a2700cf6",
+  "revision": 27,
+  "changed_at": "2026-12-22T14:01:18Z",
   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
   "source_urls": [
     "https://platform.claude.com/docs/en/about-claude/pricing.md"
   ],
-  "source_sha256": "6a0af8753acf19844612b1de8a4594c15db72301e46071c5ddb196ab93c4e99f",
+  "source_sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2",
   "archive_reference": {
     "state": "content_mismatch",
     "target_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
-    "url": "https://web.archive.org/web/20261211162946/https://platform.claude.com/docs/en/about-claude/pricing.md",
-    "capture_at": "2026-12-11T16:29:46Z",
-    "checked_at": "2026-12-19T12:08:30Z",
+    "url": "https://web.archive.org/web/20261222000535/https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "capture_at": "2026-12-22T00:05:35Z",
+    "checked_at": "2026-12-22T14:01:18Z",
     "verification": null
   }
 }

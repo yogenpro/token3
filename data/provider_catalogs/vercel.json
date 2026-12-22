@@ -7206,8 +7206,6 @@
         "owned_by": "microsoft",
         "type": "transcription",
         "supported_specifications": [
-          "v2",
-          "v3",
           "v4"
         ],
         "modalities": {
@@ -10984,6 +10982,101 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-37b9fd8390f1930c39ee4f89",
+      "provider": "vercel",
+      "native_id": "anthropic/claude-sonnet-5.6-batch",
+      "kind": "model",
+      "label": "Claude Sonnet 5.6 (Batch)",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000001",
+          "input_cache_read": "0.00000005",
+          "input_cache_write": "0.00000125",
+          "output": "0.000005"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000001",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.000005",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000005",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.00000125",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Claude Sonnet 5.6 (Batch)",
+        "owned_by": "anthropic",
+        "type": "language",
+        "context_window": 1000000,
+        "max_tokens": 128000,
+        "supported_parameters": [
+          "max_tokens",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-387fefb90ba87001998e79fa",
       "provider": "vercel",
       "native_id": "openai/gpt-realtime-1.5",
@@ -11068,6 +11161,118 @@
           ]
         },
         "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-3900c6a657bcc0e0eb711184",
+      "provider": "vercel",
+      "native_id": "anthropic/claude-sonnet-5.6",
+      "kind": "model",
+      "label": "Claude Sonnet 5.6",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000002",
+          "input_cache_read": "0.0000001",
+          "input_cache_write": "0.0000025",
+          "output": "0.00001",
+          "regional": {
+            "eu": {
+              "input": "0.0000022",
+              "input_cache_read": "0.00000011",
+              "input_cache_write": "0.00000275",
+              "output": "0.000011"
+            },
+            "us": {
+              "input": "0.0000022",
+              "input_cache_read": "0.00000011",
+              "input_cache_write": "0.00000275",
+              "output": "0.000011"
+            }
+          },
+          "web_search": "10"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000002",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.00001",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000001",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.0000025",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Claude Sonnet 5.6",
+        "owned_by": "anthropic",
+        "type": "language",
+        "context_window": 1000000,
+        "max_tokens": 128000,
+        "supported_parameters": [
+          "max_tokens",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "all",
         "no_training": "all"
       },
       "comparison_eligible": false
@@ -16483,6 +16688,102 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-5101545668521614c46e7205",
+      "provider": "vercel",
+      "native_id": "deepseek/deepseek-v4.1-flash-1214-ultrafast",
+      "kind": "model",
+      "label": "DeepSeek V4.1 Flash 1214 Ultrafast",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000000375",
+          "input_cache_read": "0.0000000075",
+          "output": "0.0000015"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000000375",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000015",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000000075",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "DeepSeek V4.1 Flash 1214 Ultrafast",
+        "owned_by": "deepseek",
+        "type": "language",
+        "context_window": 1048576,
+        "max_tokens": 1048576,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "max"
+            ]
+          },
+          {
+            "min": 1024,
+            "type": "budget_tokens"
+          }
+        ],
+        "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-5151432a4703f0b448eb84a4",
       "provider": "vercel",
       "native_id": "zai/glm-4.5",
@@ -17636,6 +17937,63 @@
           }
         ],
         "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-56f39057a0d02c46d0b0f820",
+      "provider": "vercel",
+      "native_id": "openai/gpt-live-1.2",
+      "kind": "model",
+      "label": "GPT-Live 1.2",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "realtime_session_duration_cost_per_second": "0.0008334",
+          "web_search": "10"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "realtime_session_duration_cost_per_second",
+          "amount": "0.0008334",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "GPT-Live 1.2",
+        "owned_by": "openai",
+        "type": "realtime",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "zdr": "none",
         "no_training": "all"
       },
       "comparison_eligible": false
@@ -21591,6 +21949,112 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-6d05ae8a8feb81b75bc340bf",
+      "provider": "vercel",
+      "native_id": "anthropic/claude-opus-5.6",
+      "kind": "model",
+      "label": "Claude Opus 5.6",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000004",
+          "input_cache_read": "0.0000002",
+          "input_cache_write": "0.000005",
+          "output": "0.00002",
+          "regional": {
+            "us": {
+              "input": "0.0000044",
+              "input_cache_read": "0.00000022",
+              "input_cache_write": "0.0000055",
+              "output": "0.000022"
+            }
+          },
+          "web_search": "10"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000004",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.00002",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000002",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.000005",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Claude Opus 5.6",
+        "owned_by": "anthropic",
+        "type": "language",
+        "context_window": 1000000,
+        "max_tokens": 128000,
+        "supported_parameters": [
+          "max_tokens",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-6df9c8864c01f7f4f960bdc6",
       "provider": "vercel",
       "native_id": "bfl/flux-pro-1.1",
@@ -21742,6 +22206,61 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-6fa8558602c9c69d8a239f30",
+      "provider": "vercel",
+      "native_id": "mistral/voxtral-mini-tts-3.1",
+      "kind": "model",
+      "label": "Voxtral Mini TTS 3.1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000013",
+          "speech_input_character_cost": "0.000013"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000013",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "speech_input_character_cost",
+          "amount": "0.000013",
+          "currency": "USD",
+          "unit": "input character",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Voxtral Mini TTS 3.1",
+        "owned_by": "mistral",
+        "type": "speech",
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-70773979b1c2f314564560bc",
       "provider": "vercel",
       "native_id": "particle/particle-1",
@@ -21850,7 +22369,7 @@
           "output": "0",
           "regional": {
             "us": {
-              "input": "0.000000042"
+              "input": "0.0000000462"
             }
           }
         },
@@ -21911,7 +22430,7 @@
           "output": "0",
           "regional": {
             "us": {
-              "input": "0.000000021"
+              "input": "0.0000000231"
             }
           }
         },
@@ -26692,6 +27211,50 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-8852b669ec11e4e30ee3f2a6",
+      "provider": "vercel",
+      "native_id": "deepgram/flux-general-en",
+      "kind": "model",
+      "label": "Flux General (English)",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "transcription_option_pricing": [
+            {
+              "cost_per_second": "0.00002167",
+              "option": "keyterm",
+              "rate_kind": "add_on",
+              "streaming": true
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Flux General (English)",
+        "owned_by": "deepgram",
+        "type": "transcription",
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-88e044c8c98e02858cf5e681",
       "provider": "vercel",
       "native_id": "bytedance/seedance-2.5",
@@ -30725,8 +31288,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.000016",
-          "speech_input_character_cost": "0.000016"
+          "input": "0.000013",
+          "speech_input_character_cost": "0.000013"
         },
         "currency": "USD",
         "state": "reported",
@@ -30736,14 +31299,14 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.000016",
+          "amount": "0.000013",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "speech_input_character_cost",
-          "amount": "0.000016",
+          "amount": "0.000013",
           "currency": "USD",
           "unit": "input character",
           "conditions": {}
@@ -32517,7 +33080,7 @@
           "output": "0",
           "regional": {
             "us": {
-              "input": "0.000000042"
+              "input": "0.0000000462"
             }
           }
         },
@@ -32741,6 +33304,60 @@
           ],
           "output": [
             "image"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-a4dcd60c10b377678fc9c02d",
+      "provider": "vercel",
+      "native_id": "deepgram/aura-2",
+      "kind": "model",
+      "label": "Aura-2",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.00003",
+          "speech_input_character_cost": "0.00003"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.00003",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "speech_input_character_cost",
+          "amount": "0.00003",
+          "currency": "USD",
+          "unit": "input character",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Aura-2",
+        "owned_by": "deepgram",
+        "type": "speech",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
           ]
         },
         "zdr": "none",
@@ -34351,6 +34968,41 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-ab21eae14b3c6ec60d760d3c",
+      "provider": "vercel",
+      "native_id": "mistral/voxtral-mini-transcribe-realtime-3.1",
+      "kind": "model",
+      "label": "Voxtral Mini Transcribe Realtime 3.1",
+      "scope": {},
+      "billing": {
+        "rules": {},
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Voxtral Mini Transcribe Realtime 3.1",
+        "owned_by": "mistral",
+        "type": "transcription",
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-ab626504ffda1832a7808a35",
       "provider": "vercel",
       "native_id": "anthropic/claude-opus-5-fast",
@@ -34457,6 +35109,60 @@
         ],
         "zdr": "all",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-ac82a3b762b1f59ba3ca6f79",
+      "provider": "vercel",
+      "native_id": "deepgram/flux-tts",
+      "kind": "model",
+      "label": "Flux TTS",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000045",
+          "speech_input_character_cost": "0.000045"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000045",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "speech_input_character_cost",
+          "amount": "0.000045",
+          "currency": "USD",
+          "unit": "input character",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Flux TTS",
+        "owned_by": "deepgram",
+        "type": "speech",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -35837,6 +36543,61 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-b0cc169ef0ee259bd535021b",
+      "provider": "vercel",
+      "native_id": "mistral/voxtral-mini-transcribe-3.1",
+      "kind": "model",
+      "label": "Voxtral Mini Transcribe 3.1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "transcription_duration_cost_per_second": "0.00005834"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0.00005834",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Voxtral Mini Transcribe 3.1",
+        "owned_by": "mistral",
+        "type": "transcription",
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-b1441526131cf2d618a78ce7",
       "provider": "vercel",
       "native_id": "minimax/minimax-m2.1",
@@ -36507,6 +37268,93 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-b4d3467ff30d4f221f3a681d",
+      "provider": "vercel",
+      "native_id": "subquadratic/subq-savant-1.5",
+      "kind": "model",
+      "label": "SubQ Savant 1.5",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.00000005",
+          "input_cache_read": "0.000000005",
+          "output": "0.00000025"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.00000005",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.00000025",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000005",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "SubQ Savant 1.5",
+        "owned_by": "subquadratic",
+        "type": "language",
+        "context_window": 4194304,
+        "max_tokens": 4194304,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "high",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-b50310f8bc3735d015582747",
       "provider": "vercel",
       "native_id": "nvidia/nemotron-3.5-super-vl",
@@ -36682,6 +37530,116 @@
         },
         "zdr": "all",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-b71b1028c54ea6c659ca7fbb",
+      "provider": "vercel",
+      "native_id": "deepgram/nova-3",
+      "kind": "model",
+      "label": "Nova-3",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "transcription_duration_cost_per_second": "0.0000716666",
+          "transcription_option_pricing": [
+            {
+              "cost_per_second": "0.00002834",
+              "option": "detect_entities",
+              "rate_kind": "add_on",
+              "streaming": false
+            },
+            {
+              "cost_per_second": "0.00002834",
+              "option": "detect_entities",
+              "rate_kind": "add_on",
+              "streaming": true
+            },
+            {
+              "cost_per_second": "0.00003334",
+              "option": "diarize",
+              "rate_kind": "add_on",
+              "streaming": true
+            },
+            {
+              "cost_per_second": "0.00002167",
+              "option": "keyterm",
+              "rate_kind": "add_on",
+              "streaming": false
+            },
+            {
+              "cost_per_second": "0.00002167",
+              "option": "keyterm",
+              "rate_kind": "add_on",
+              "streaming": true
+            },
+            {
+              "cost_per_second": "0.00008667",
+              "option": "multilingual",
+              "rate_kind": "base_rate",
+              "streaming": false
+            },
+            {
+              "cost_per_second": "0.00009667",
+              "option": "multilingual",
+              "rate_kind": "base_rate",
+              "streaming": true
+            },
+            {
+              "cost_per_second": "0.00003334",
+              "option": "redact",
+              "rate_kind": "add_on",
+              "streaming": false
+            },
+            {
+              "cost_per_second": "0.00003334",
+              "option": "redact",
+              "rate_kind": "add_on",
+              "streaming": true
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0.0000716666",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Nova-3",
+        "owned_by": "deepgram",
+        "type": "transcription",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -38003,6 +38961,101 @@
         },
         "zdr": "none",
         "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-bbf42aff730f7e74a8afcda5",
+      "provider": "vercel",
+      "native_id": "anthropic/claude-opus-5.6-batch",
+      "kind": "model",
+      "label": "Claude Opus 5.6 (Batch)",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000002",
+          "input_cache_read": "0.0000001",
+          "input_cache_write": "0.0000025",
+          "output": "0.00001"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000002",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.00001",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000001",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.0000025",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Claude Opus 5.6 (Batch)",
+        "owned_by": "anthropic",
+        "type": "language",
+        "context_window": 1000000,
+        "max_tokens": 128000,
+        "supported_parameters": [
+          "max_tokens",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "all"
       },
       "comparison_eligible": false
     },
@@ -40059,6 +41112,61 @@
         },
         "zdr": "none",
         "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-c7f26294c3f86a87fcaae4b8",
+      "provider": "vercel",
+      "native_id": "mistral/voxtral-small-transcribe-3.1",
+      "kind": "model",
+      "label": "Voxtral Small Transcribe 3.1",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "transcription_duration_cost_per_second": "0.00006667"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0.00006667",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Voxtral Small Transcribe 3.1",
+        "owned_by": "mistral",
+        "type": "transcription",
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "all",
+        "no_training": "all"
       },
       "comparison_eligible": false
     },
@@ -42501,7 +43609,7 @@
           "output": "0",
           "regional": {
             "us": {
-              "input": "0.000000042"
+              "input": "0.0000000462"
             }
           }
         },
@@ -47598,6 +48706,41 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-f2ef2b677d88d2d3b6e3bc65",
+      "provider": "vercel",
+      "native_id": "deepgram/flux-general-multi",
+      "kind": "model",
+      "label": "Flux General (Multilingual)",
+      "scope": {},
+      "billing": {
+        "rules": {},
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Flux General (Multilingual)",
+        "owned_by": "deepgram",
+        "type": "transcription",
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-f3a03947e0047155a5cf2ec9",
       "provider": "vercel",
       "native_id": "reflection/beam-contributor",
@@ -48867,6 +50010,68 @@
         },
         "zdr": "none",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-fafa02f2957b60bceb86cc9a",
+      "provider": "vercel",
+      "native_id": "deepgram/nova-3-medical",
+      "kind": "model",
+      "label": "Nova-3 Medical",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "transcription_duration_cost_per_second": "0.0000716666",
+          "transcription_option_pricing": [
+            {
+              "cost_per_second": "0.00002167",
+              "option": "keyterm",
+              "rate_kind": "add_on",
+              "streaming": false
+            }
+          ]
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0.0000716666",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Nova-3 Medical",
+        "owned_by": "deepgram",
+        "type": "transcription",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -50211,14 +51416,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "a1d622b7bee19231e888ea5a13fc91d6cbb98f6dacd925be3080378d08910639",
-  "revision": 86,
-  "changed_at": "2026-12-21T15:21:57Z",
+  "catalog_sha256": "dc6c3066c8191d72fc547a9a013453570d58a19df2e12fd10bdc9b83c3764df8",
+  "revision": 87,
+  "changed_at": "2026-12-22T14:01:18Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "e37968c353766e4fccce43100e931bdb0fb7fe3518544f9630973eda183115f3",
+  "source_sha256": "3a6338585977e25cbeebdb964392fd682e2d019c03b88a4c8b3d17970bc0658e",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
