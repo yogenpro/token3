@@ -54,8 +54,8 @@ test('Arcee exclusions are exact, preserve other offers and explain the operator
   await expect(page.getByTestId('offering-row').filter({ hasText: 'Arcee AI' })).toBeVisible();
 });
 
-test('Vercel exact Nano, Mercury and MiniMax M2 exclusions explain conflicting sources and preserve other quotes', async ({ page }) => {
-  for (const id of ['nvidia/nemotron-3-nano-30b-a3b', 'inception/mercury-2', 'inception/mercury-2.5', 'minimax/minimax-m2']) {
+test('Vercel exact Nano, Mercury and MiniMax M2/M2.7 exclusions explain conflicting sources and preserve other quotes', async ({ page }) => {
+  for (const id of ['nvidia/nemotron-3-nano-30b-a3b', 'inception/mercury-2', 'inception/mercury-2.5', 'minimax/minimax-m2', 'minimax/minimax-m2.7']) {
     await page.goto(`./?model=${encodeURIComponent(id)}`);
     const notice = page.getByRole('note').filter({ hasText: 'their model pages still advertise them' });
     await expect(notice).toBeVisible();
@@ -63,6 +63,7 @@ test('Vercel exact Nano, Mercury and MiniMax M2 exclusions explain conflicting s
     await expect(notice).toContainText('Retirement is unconfirmed');
     await expect(page.getByTestId('offering-row').filter({ hasText: 'Vercel AI Gateway' })).toHaveCount(0);
     if (id.startsWith('nvidia/')) await expect(page.getByTestId('offering-row').filter({ hasText: 'DeepInfra' })).toBeVisible();
+    if (id === 'minimax/minimax-m2.7') await expect(page.getByTestId('offering-row').filter({ hasText: 'OpenRouter' })).toBeVisible();
   }
   for (const id of ['nvidia/nemotron-3.5-lightning', 'inception/mercury-3', 'minimax/minimax-m2.1', 'minimax/minimax-m2.5']) {
     await page.goto(`./?model=${encodeURIComponent(id)}`);

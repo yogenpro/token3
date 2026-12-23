@@ -1,0 +1,31 @@
+{
+  "retrieved_on": "2026-12-22",
+  "retrieval_date_precision": "day",
+  "purpose": "Bounded public regression evidence for December 20-22 collection failures (issues #106-#111), not production observations, a full source archive, historical imports or retirement authority.",
+  "sources": {
+    "moonshot.html.txt": {
+      "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+      "parent_sha256": "c8314a8b4a12c6e34885ba92e33136703bd4121d8e8db8fa59ea23331e97ef57",
+      "parent_bytes": 254102,
+      "excerpt_sha256": "23cce51826cc9cc1c83bbcafcb746b35ba1d7fa4a78a3aa360b67cf342f02676",
+      "excerpt_bytes": 4028,
+      "selection": "Exact serialized K3 Series Models (now 4 rows including kimi-k3.2-flash) and K2 Series Models (3 rows) DocTable literals, context-window/K2-retirement prose, and 1 MTok denominator from the live Kimi chat pricing page."
+    },
+    "vercel-reviewed.json": {
+      "source_url": "https://ai-gateway.vercel.sh/v1/models",
+      "parent_sha256": "c5b00db7e76c3ca5498daf15570a9136ea6f05c34a227a5ebad781dffde232bc",
+      "parent_bytes": 680705,
+      "excerpt_sha256": "ab56574a53222316c38b71b959cd87bddec6df2df46539d48f3d6a11f38209cf",
+      "excerpt_bytes": 64600,
+      "selection": "All 40 present reviewed Vercel bindings with exact id/type/pricing/context_window/max_tokens/currency values where present, reserialized as JSON. Unreviewed rows and unrelated metadata omitted. The full 570-model fetched listing omits minimax/minimax-m2.7 alongside the four prior excluded IDs."
+    },
+    "vercel-model.md": {
+      "source_url": "https://vercel.com/ai-gateway/models/minimax/minimax-m2.7.md",
+      "parent_sha256": "8025a94b053715c7f8184ffaea86c758a47a9306b2beb79c5759a9d199fc5575",
+      "parent_bytes": 6862,
+      "excerpt_sha256": "64db676bf2bd3f69e93c7eb9e5aaf2cf727b342e17eccb9a6230f32cec7fb025",
+      "excerpt_bytes": 521,
+      "selection": "Exact introductory excerpt from the conflicting public Vercel AI Gateway model page negotiated as Markdown, showing minimax/minimax-m2.7 still advertised while the public catalog API and per-model endpoints route omit it."
+    }
+  }
+}

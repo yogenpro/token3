@@ -29,12 +29,14 @@ See [source research and the bounded policy](pricing-sources.md#november-13-coll
 The Vercel operator decisions exclude exact IDs from current reviewed quotes,
 completeness requirements and comparisons. The November 14 decision covers
 `nvidia/nemotron-3-nano-30b-a3b`. The November 19 decision covers
-`inception/mercury-2`, `inception/mercury-2.5` and `minimax/minimax-m2`.
-All other bindings remain required. Original quotes, history, native evidence
-and availability flags stay retained. Reappearance requires separate source
-review, and other billing sources are unaffected. See the
-[November 14](pricing-sources.md#november-14-vercel-source-conflict-issue-38)
-and [November 19](pricing-sources.md#november-19-collection-investigation-issue-46)
+`inception/mercury-2`, `inception/mercury-2.5` and `minimax/minimax-m2`. The
+December 22 decision covers `minimax/minimax-m2.7`. All other bindings remain
+required. Original quotes, history, native evidence and availability flags stay
+retained. Reappearance requires separate source review, and other billing
+sources are unaffected. See the
+[November 14](pricing-sources.md#november-14-vercel-source-conflict-issue-38),
+[November 19](pricing-sources.md#november-19-collection-investigation-issue-46)
+and [December 22](pricing-sources.md#december-22-collection-investigation-issues-106-through-111)
 investigations.
 
 The November 20 xAI approval excludes only `grok-build-0.1` from current

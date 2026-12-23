@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from providers.expanded import INVENTORY_PROVIDERS
-from providers.policy import excluded_model_ids
+from providers.policy import POLICIES, excluded_model_ids
 from providers.reviewed_inventory import reviewed_quotes
 from scripts.catalog_inventory import normalize_inventory
 from scripts.collect import read_history, run
@@ -129,7 +129,7 @@ class Issue46PricingTests(unittest.TestCase):
                 reviewed_quotes('ovhcloud', payload, self.aliases, collector.SOURCE)
 
     def test_vercel_exclusions_are_exact_and_reappearing_rows_remain_native(self):
-        self.assertEqual(excluded_model_ids('vercel'), VERCEL_EXCLUSIONS)
+        self.assertTrue(VERCEL_EXCLUSIONS <= excluded_model_ids('vercel'))
         collector = INVENTORY_PROVIDERS['vercel']
         legacy = json.loads((FIXTURES.parent / 'issue-38/vercel-reviewed.json').read_text())['catalog']['data']
         original = json.loads((FIXTURES.parent / 'vercel-reviewed-expansion.json').read_text())['data']
@@ -137,41 +137,44 @@ class Issue46PricingTests(unittest.TestCase):
         restored = [row for row in legacy + original if row['id'] in VERCEL_EXCLUSIONS]
         self.assertEqual({row['id'] for row in restored}, VERCEL_EXCLUSIONS)
         self.assertEqual(len(restored), len(VERCEL_EXCLUSIONS))
-        with patch('providers.expanded.fetch_text', return_value=json.dumps({'data': listing + restored})):
-            result = collector.collect(self.aliases)
-        self.assertIsNone(result.parse_error)
-        self.assertFalse(result.authoritative_catalog)
-        native, _ = normalize_inventory('vercel', result.source_payload, result.source_kind)
-        self.assertTrue(VERCEL_EXCLUSIONS.issubset({row['native_id'] for row in native['records']}))
-        self.assertTrue(all(row['comparison_eligible'] is False for row in native['records']))
-        expected = reviewed_quotes('vercel', {'catalog': {'data': listing}}, self.aliases, collector.SOURCE)
-        self.assertEqual(expected, result.records)
-        self.assertEqual({r['provider_model_id'] for r in expected},
-                         set(self.aliases.for_provider('vercel')) - VERCEL_EXCLUSIONS)
-        for mid in ('inception/mercury-3', 'minimax/minimax-m2.1', 'minimax/minimax-m2.5'):
-            without = {'catalog': {'data': [row for row in listing if row['id'] != mid]}}
-            with self.subTest(mid=mid), self.assertRaisesRegex(ValueError, 'Tracked model.*missing.*' + mid):
-                reviewed_quotes('vercel', without, self.aliases, collector.SOURCE)
+        # Replay the November 19 capture under its contemporaneous four-ID Vercel policy.
+        with patch.dict(POLICIES, {'vercel': dict(POLICIES['vercel'], excluded_model_ids=sorted(VERCEL_EXCLUSIONS))}):
+            with patch('providers.expanded.fetch_text', return_value=json.dumps({'data': listing + restored})):
+                result = collector.collect(self.aliases)
+            self.assertIsNone(result.parse_error)
+            self.assertFalse(result.authoritative_catalog)
+            native, _ = normalize_inventory('vercel', result.source_payload, result.source_kind)
+            self.assertTrue(VERCEL_EXCLUSIONS.issubset({row['native_id'] for row in native['records']}))
+            self.assertTrue(all(row['comparison_eligible'] is False for row in native['records']))
+            expected = reviewed_quotes('vercel', {'catalog': {'data': listing}}, self.aliases, collector.SOURCE)
+            self.assertEqual(expected, result.records)
+            self.assertEqual({r['provider_model_id'] for r in expected},
+                             set(self.aliases.for_provider('vercel')) - VERCEL_EXCLUSIONS)
+            for mid in ('inception/mercury-3', 'minimax/minimax-m2.1', 'minimax/minimax-m2.5'):
+                without = {'catalog': {'data': [row for row in listing if row['id'] != mid]}}
+                with self.subTest(mid=mid), self.assertRaisesRegex(ValueError, 'Tracked model.*missing.*' + mid):
+                    reviewed_quotes('vercel', without, self.aliases, collector.SOURCE)
 
     def test_vercel_preserves_last_good_prices_and_availability_for_excluded_ids(self):
         source_data = FIXTURES.parent.parent.parent / 'data'
         legacy = json.loads((FIXTURES.parent / 'issue-38/vercel-reviewed.json').read_text())['catalog']['data']
         listing = [row for row in legacy if row['id'] not in VERCEL_EXCLUSIONS]
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for name in ('offerings.json', 'latest_prices.json', 'price_history.csv', 'changes.json'):
-                (root / name).write_bytes((source_data / name).read_bytes())
-            before = json.loads((root / 'offerings.json').read_text())
-            retained = [row for row in before if row['provider'] == 'vercel'
-                        and row['provider_model_id'] in VERCEL_EXCLUSIONS]
-            self.assertEqual({row['provider_model_id'] for row in retained}, VERCEL_EXCLUSIONS)
-            ids = {row['id'] for row in retained}
-            old_prices = json.loads((root / 'latest_prices.json').read_text())
-            old_history = read_history(root / 'price_history.csv')
-            with patch('providers.expanded.fetch_text', return_value=json.dumps({'data': listing})):
-                self.assertEqual(run(root, ['vercel'], strict=True), 0)
-            self.assertEqual([row for row in json.loads((root / 'offerings.json').read_text()) if row['id'] in ids], retained)
-            prices = json.loads((root / 'latest_prices.json').read_text())
-            self.assertEqual([row for row in prices if row['offering_id'] in ids],
-                             [row for row in old_prices if row['offering_id'] in ids])
-            self.assertEqual(read_history(root / 'price_history.csv')[:len(old_history)], old_history)
+        with patch.dict(POLICIES, {'vercel': dict(POLICIES['vercel'], excluded_model_ids=sorted(VERCEL_EXCLUSIONS))}):
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for name in ('offerings.json', 'latest_prices.json', 'price_history.csv', 'changes.json'):
+                    (root / name).write_bytes((source_data / name).read_bytes())
+                before = json.loads((root / 'offerings.json').read_text())
+                retained = [row for row in before if row['provider'] == 'vercel'
+                            and row['provider_model_id'] in VERCEL_EXCLUSIONS]
+                self.assertEqual({row['provider_model_id'] for row in retained}, VERCEL_EXCLUSIONS)
+                ids = {row['id'] for row in retained}
+                old_prices = json.loads((root / 'latest_prices.json').read_text())
+                old_history = read_history(root / 'price_history.csv')
+                with patch('providers.expanded.fetch_text', return_value=json.dumps({'data': listing})):
+                    self.assertEqual(run(root, ['vercel'], strict=True), 0)
+                self.assertEqual([row for row in json.loads((root / 'offerings.json').read_text()) if row['id'] in ids], retained)
+                prices = json.loads((root / 'latest_prices.json').read_text())
+                self.assertEqual([row for row in prices if row['offering_id'] in ids],
+                                 [row for row in old_prices if row['offering_id'] in ids])
+                self.assertEqual(read_history(root / 'price_history.csv')[:len(old_history)], old_history)
