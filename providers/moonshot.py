@@ -28,6 +28,7 @@ def tables(body):
     if len(matches) != 2:
         raise ValueError("Incomplete Kimi serialized pricing tables")
     result = []
+    seen = set()
     for index, match in enumerate(matches):
         columns = match[1]
         # Tooltip titles are explicit children; widths and explanatory tips are
@@ -48,8 +49,10 @@ def tables(body):
             if len(prices) != len(expected) - 1 or any(not re.fullmatch(r'`\$[0-9.]+ / MTok`', p) for p in prices):
                 raise ValueError("Incomplete Kimi token prices")
             rows.append((row[1] or row[2], [p.strip("`") for p in prices]))
-        if len(rows) != 3 or len({mid for mid, _ in rows}) != len(rows):
+        mids = [mid for mid, _ in rows]
+        if len(rows) < 3 or len(set(mids)) != len(mids) or seen.intersection(mids):
             raise ValueError("Duplicate or incomplete Kimi model table")
+        seen.update(mids)
         result.append((expected, rows))
     return result
 
@@ -65,10 +68,12 @@ def parse(body, aliases):
         if condition not in body:
             raise ValueError("Kimi reviewed capacity/access scope changed")
     records = []
-    for headers, rows in tables(body):
+    for index, (headers, rows) in enumerate(tables(body)):
         for mid, prices in rows:
             if mid not in aliases or mid not in IDS:
                 continue
+            if (index == 0) != (mid == "kimi-k3"):
+                raise ValueError("Kimi reviewed model moved between series tables")
             rates = [money(p.removesuffix(" / MTok")) for p in prices]
             records.append(observation("moonshot", mid, rates[0], rates[1], SOURCE,
                 cache_read_per_million=rates[2], cache_write_per_million=rates[3] if len(rates) == 5 else None,

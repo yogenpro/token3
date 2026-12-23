@@ -395,6 +395,48 @@ failing providers while preserving valid native evidence.
   closed. The availability document is hashed in the capture and recorded in
   `source_urls` while remaining outside native pricing records.
 
+### December 22 collection investigation (issues #106 through #111)
+
+The [December 20 run](https://github.com/yogenpro/token3/actions/runs/50623888449/attempts/1)
+(issues #106 and #107), [December 21 run](https://github.com/yogenpro/token3/actions/runs/50832712725/attempts/1)
+(issues #108 and #109) and [December 22 run](https://github.com/yogenpro/token3/actions/runs/51076089512/attempts/1)
+(issues #110 and #111) retained all last-good reviewed observations across
+Vercel AI Gateway and Moonshot AI while preserving valid native evidence.
+
+- **Moonshot AI (K3 table row-count repair):** The
+  [Kimi chat pricing page](https://platform.kimi.ai/docs/pricing/chat) added a
+  fourth K3 series row (`kimi-k3.2-flash` at `$0.30` input, `$1.20` output,
+  `$0.006` cached input, `$0.30` 5-minute cache write and `$0.60` 1-hour cache
+  write per MTok) alongside `kimi-k3.1-pro`, `kimi-k3.1-pro-highspeed` and
+  `kimi-k3`. `providers/moonshot.py` previously required exactly three rows per
+  serialized table. It now accepts serialized K3/K2 tables with three or more
+  unique model IDs while still failing closed on truncated tables (`<3` rows),
+  duplicate IDs within or across tables, reviewed models moving between the K3
+  and K2 series tables, unsupported row syntax, changed headers/units, or
+  altered capacity/K2-retirement prose. All three reviewed quotes (`kimi-k3`,
+  `kimi-k2.7-code`, `kimi-k2.6`) preserve identical rates, context windows and
+  scope; `kimi-k3.2-flash` is captured as native-only
+  (`comparison_eligible: false`).
+- **Vercel AI Gateway (operator policy approval):** Vercel's
+  [public pricing API](https://ai-gateway.vercel.sh/v1/models) (570 models)
+  omitted exact `minimax/minimax-m2.7`, and its documented
+  [per-model endpoints route](https://vercel.com/docs/ai-gateway/sdks-and-apis/rest-api#get-model-endpoints)
+  (`https://ai-gateway.vercel.sh/v1/models/minimax/minimax-m2.7/endpoints`)
+  returned HTTP 404 (`model_not_found`), while its
+  [public model page](https://vercel.com/ai-gateway/models/minimax/minimax-m2.7)
+  continued advertising `minimax/minimax-m2.7` pricing. On December 22, the
+  operator approved adding exact `minimax/minimax-m2.7` to
+  `config/provider_policies.json` alongside the four prior Vercel exclusions
+  (`nvidia/nemotron-3-nano-30b-a3b`, `inception/mercury-2`,
+  `inception/mercury-2.5` and `minimax/minimax-m2`). All 40 remaining tracked
+  Vercel models (70 active offerings) stay required and parse cleanly;
+  OpenRouter continues tracking `minimax/minimax-m2.7` independently. Original
+  identities, quotes, native evidence, history and availability flags stay
+  retained; vendor retirement remains unconfirmed, and reappearance requires
+  separate source review. Bounded public regression excerpts and separate
+  parent/excerpt hashes are in
+  [`tests/fixtures/issues-106-111/manifest.json`](../tests/fixtures/issues-106-111/manifest.json).
+
 ### OpenRouter public catalog availability
 
 The [official Models guide](https://openrouter.ai/docs/guides/overview/models)

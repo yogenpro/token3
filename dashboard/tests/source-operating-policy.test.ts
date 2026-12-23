@@ -12,8 +12,8 @@ import status from '../../data/status.json';
 const data = datasetSchema.parse({ models, offerings, prices, history, changes, status });
 
 describe('bounded source operating policies', () => {
-  it('pauses the exact Vercel Nano, Mercury and MiniMax M2 IDs, preserving other sources and models', () => {
-    const excluded = ['nvidia/nemotron-3-nano-30b-a3b', 'inception/mercury-2', 'inception/mercury-2.5', 'minimax/minimax-m2'];
+  it('pauses the exact Vercel Nano, Mercury and MiniMax M2/M2.7 IDs, preserving other sources and models', () => {
+    const excluded = ['nvidia/nemotron-3-nano-30b-a3b', 'inception/mercury-2', 'inception/mercury-2.5', 'minimax/minimax-m2', 'minimax/minimax-m2.7'];
     expect(providerPolicies.vercel).toMatchObject({ excluded_model_ids: excluded });
     for (const id of excluded) {
       expect(comparisonsPaused('vercel', id)).toBe(true);
@@ -172,7 +172,7 @@ describe('bounded source operating policies', () => {
     const excluded = data.offerings.filter((o) => comparisonsPaused(o.provider, o.provider_model_id));
     expect(excluded.filter((o) => o.provider === 'castform')).toHaveLength(11);
     expect(excluded.filter((o) => o.provider === 'arcee')).toHaveLength(2);
-    expect(excluded.filter((o) => o.provider === 'vercel')).toHaveLength(4);
+    expect(excluded.filter((o) => o.provider === 'vercel')).toHaveLength(5);
     for (const offering of excluded) {
       expect(data.prices.some((p) => p.offering_id === offering.id)).toBe(true);
       expect(data.history.some((p) => p.offering_id === offering.id)).toBe(true);
