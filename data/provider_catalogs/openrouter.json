@@ -1367,9 +1367,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000099",
-          "input_cache_read": "0.00000001176",
-          "prompt": "0.00000002475"
+          "completion": "0.00000024",
+          "input_cache_read": "0.000000012",
+          "prompt": "0.00000006"
         },
         "currency": "USD",
         "state": "reported",
@@ -1379,21 +1379,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000002475",
+          "amount": "0.00000006",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000099",
+          "amount": "0.00000024",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000001176",
+          "amount": "0.000000012",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -2677,71 +2677,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "openrouter-1001e9d0d3b0fceebb7d96de",
-      "provider": "openrouter",
-      "native_id": "scaledown/toolcall-fast:free",
-      "kind": "model",
-      "label": "ScaleDown: Toolcall Fast (free)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0",
-          "prompt": "0"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "ScaleDown: Toolcall Fast (free)",
-        "canonical_slug": "scaledown/toolcall-fast-20261215",
-        "hugging_face_id": null,
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 100000,
-        "top_provider": {
-          "context_length": 100000,
-          "is_moderated": false,
-          "max_completion_tokens": 90000
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "tool_choice",
-          "tools"
-        ],
-        "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "openrouter-109344f275486c182cc0073b",
       "provider": "openrouter",
       "native_id": "deepseek/deepseek-v4-pro-0813",
@@ -4015,6 +3950,104 @@
           "tool_choice",
           "tools",
           "top_k",
+          "top_p"
+        ],
+        "default_parameters": {},
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "openrouter-188d11a6e4ce94323c22b6f4",
+      "provider": "openrouter",
+      "native_id": "google/gemini-nano-banana-3:batch",
+      "kind": "model",
+      "label": "Google: Nano Banana 3 (batch)",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.00000375",
+          "image_output": "0.000015",
+          "input_cache_read": "0.000000075",
+          "input_cache_write": "0",
+          "prompt": "0.00000075",
+          "web_search": "0.014"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.00000075",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.00000375",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000075",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        },
+        {
+          "dimension": "web_search",
+          "amount": "0.014",
+          "currency": "USD",
+          "unit": "search",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Google: Nano Banana 3 (batch)",
+        "canonical_slug": "google/gemini-nano-banana-3-20261208",
+        "hugging_face_id": null,
+        "architecture": {
+          "input_modalities": [
+            "image",
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text+image",
+          "output_modalities": [
+            "image",
+            "text"
+          ],
+          "tokenizer": "Gemini"
+        },
+        "context_length": 131072,
+        "top_provider": {
+          "context_length": 131072,
+          "is_moderated": false,
+          "max_completion_tokens": 65536
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "include_reasoning",
+          "reasoning",
+          "reasoning_effort",
+          "seed",
+          "temperature",
+          "tool_choice",
+          "tools",
           "top_p"
         ],
         "default_parameters": {},
@@ -5772,7 +5805,9 @@
         "rules": {
           "completion": "0.0000005",
           "input_cache_read": "0.000000004",
-          "prompt": "0.0000001"
+          "input_cache_write": "0.000000125",
+          "prompt": "0.0000001",
+          "web_search": "0.0025"
         },
         "currency": "USD",
         "state": "reported",
@@ -5800,6 +5835,20 @@
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.000000125",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        },
+        {
+          "dimension": "web_search",
+          "amount": "0.0025",
+          "currency": "USD",
+          "unit": "search",
+          "conditions": {}
         }
       ],
       "metadata": {
@@ -5824,8 +5873,8 @@
         "context_length": 1048576,
         "top_provider": {
           "context_length": 1048576,
-          "is_moderated": false,
-          "max_completion_tokens": 524288
+          "is_moderated": true,
+          "max_completion_tokens": 943718
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -8972,7 +9021,7 @@
           "top_p"
         ],
         "default_parameters": {},
-        "expiration_date": null,
+        "expiration_date": "2027-01-19",
         "knowledge_cutoff": null
       },
       "comparison_eligible": false
@@ -11349,6 +11398,7 @@
           "max_completion_tokens",
           "max_tokens",
           "min_p",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "repetition_penalty",
@@ -11536,6 +11586,7 @@
           "include_reasoning",
           "logprobs",
           "max_tokens",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "repetition_penalty",
@@ -12279,8 +12330,7 @@
       "billing": {
         "rules": {
           "completion": "0.0000011",
-          "input_cache_read": "0.00000007",
-          "prompt": "0.0000001"
+          "prompt": "0.00000009"
         },
         "currency": "USD",
         "state": "reported",
@@ -12290,7 +12340,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000001",
+          "amount": "0.00000009",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -12300,13 +12350,6 @@
           "amount": "0.0000011",
           "currency": "USD",
           "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000007",
-          "currency": "USD",
-          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -12329,7 +12372,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 235929
+          "max_completion_tokens": 16384
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -14122,7 +14165,7 @@
           "top_k": 20,
           "top_p": 0.95
         },
-        "expiration_date": null,
+        "expiration_date": "2027-01-19",
         "knowledge_cutoff": null
       },
       "comparison_eligible": false
@@ -18171,7 +18214,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": true,
-          "max_completion_tokens": 65536
+          "max_completion_tokens": 235929
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -18179,6 +18222,7 @@
           "include_reasoning",
           "logprobs",
           "max_tokens",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "reasoning_effort",
@@ -19786,9 +19830,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000006",
-          "input_cache_read": "0.00000002",
-          "prompt": "0.00000011"
+          "completion": "0.00000025",
+          "input_cache_read": "0.000000015",
+          "prompt": "0.000000075"
         },
         "currency": "USD",
         "state": "reported",
@@ -19798,21 +19842,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000011",
+          "amount": "0.000000075",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000006",
+          "amount": "0.00000025",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000002",
+          "amount": "0.000000015",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -20745,7 +20789,7 @@
           "temperature": 1,
           "top_p": 0.95
         },
-        "expiration_date": null,
+        "expiration_date": "2027-01-07",
         "knowledge_cutoff": null
       },
       "comparison_eligible": false
@@ -21617,19 +21661,19 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00003",
-          "input_cache_read": "0.0000005",
-          "input_cache_write": "0.00000625",
+          "completion": "0.000033",
+          "input_cache_read": "0.00000055",
+          "input_cache_write": "0.000006875",
           "overrides": [
             {
-              "completion": "0.000045",
-              "input_cache_read": "0.000001",
-              "input_cache_write": "0.0000125",
+              "completion": "0.0000495",
+              "input_cache_read": "0.0000011",
+              "input_cache_write": "0.00001375",
               "min_prompt_tokens": 272000,
-              "prompt": "0.00001"
+              "prompt": "0.000011"
             }
           ],
-          "prompt": "0.000005",
+          "prompt": "0.0000055",
           "web_search": "0.01"
         },
         "currency": "USD",
@@ -21640,28 +21684,28 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000005",
+          "amount": "0.0000055",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00003",
+          "amount": "0.000033",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000005",
+          "amount": "0.00000055",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_write",
-          "amount": "0.00000625",
+          "amount": "0.000006875",
           "currency": "USD",
           "unit": "cache-write token",
           "conditions": {}
@@ -21694,7 +21738,7 @@
         "context_length": 1050000,
         "top_provider": {
           "context_length": 1050000,
-          "is_moderated": true,
+          "is_moderated": false,
           "max_completion_tokens": 128000
         },
         "per_request_limits": null,
@@ -24762,97 +24806,6 @@
           "verbosity"
         ],
         "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-8f333fe2c463710477bb0276",
-      "provider": "openrouter",
-      "native_id": "nvidia/nemotron-3-nano-30b-a3b",
-      "kind": "model",
-      "label": "NVIDIA: Nemotron 3 Nano 30B A3B",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.00000024",
-          "input_cache_read": "0.000000012",
-          "prompt": "0.00000006"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.00000006",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.00000024",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000000012",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "NVIDIA: Nemotron 3 Nano 30B A3B",
-        "canonical_slug": "nvidia/nemotron-3-nano-30b-a3b",
-        "hugging_face_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 262144,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 235929
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "include_reasoning",
-          "logit_bias",
-          "max_tokens",
-          "presence_penalty",
-          "reasoning",
-          "repetition_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_p"
-        ],
-        "default_parameters": {
-          "frequency_penalty": null,
-          "temperature": null,
-          "top_p": null
-        },
         "expiration_date": null,
         "knowledge_cutoff": null
       },
@@ -28576,6 +28529,7 @@
           "max_completion_tokens",
           "max_tokens",
           "min_p",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "repetition_penalty",
@@ -29663,6 +29617,113 @@
       "comparison_eligible": false
     },
     {
+      "id": "openrouter-a53c20122e83b5f8ea4a65ef",
+      "provider": "openrouter",
+      "native_id": "anthropic/claude-sonnet-5.6:batch",
+      "kind": "model",
+      "label": "Anthropic: Claude Sonnet 5.6 (batch)",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.000005",
+          "input_cache_read": "0.00000005",
+          "input_cache_write": "0.00000125",
+          "input_cache_write_1h": "0.000002",
+          "prompt": "0.000001",
+          "web_search": "0.01"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.000001",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.000005",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000005",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.00000125",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write_1h",
+          "amount": "0.000002",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        },
+        {
+          "dimension": "web_search",
+          "amount": "0.01",
+          "currency": "USD",
+          "unit": "search",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Anthropic: Claude Sonnet 5.6 (batch)",
+        "canonical_slug": "anthropic/claude-sonnet-5.6-20261221",
+        "hugging_face_id": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Claude"
+        },
+        "context_length": 1000000,
+        "top_provider": {
+          "context_length": 1000000,
+          "is_moderated": true,
+          "max_completion_tokens": 128000
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "default_parameters": {},
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "openrouter-a5cda3a4679cc7ede9a197aa",
       "provider": "openrouter",
       "native_id": "qwen/qwen3-coder-30b-a3b-instruct",
@@ -29744,9 +29805,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000008991",
-          "input_cache_read": "0.00000017205",
-          "prompt": "0.0000002298"
+          "completion": "0.000008",
+          "input_cache_read": "0.00000015",
+          "prompt": "0.0000003"
         },
         "currency": "USD",
         "state": "reported",
@@ -29756,21 +29817,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000002298",
+          "amount": "0.0000003",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000008991",
+          "amount": "0.000008",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000017205",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -30207,9 +30268,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000008991",
-          "input_cache_read": "0.00000017205",
-          "prompt": "0.0000002298"
+          "completion": "0.000008",
+          "input_cache_read": "0.00000015",
+          "prompt": "0.0000003"
         },
         "currency": "USD",
         "state": "reported",
@@ -30219,21 +30280,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.0000002298",
+          "amount": "0.0000003",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000008991",
+          "amount": "0.000008",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000017205",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -30708,9 +30769,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.0000006",
-          "input_cache_read": "0.00000002",
-          "prompt": "0.00000011"
+          "completion": "0.00000025",
+          "input_cache_read": "0.000000015",
+          "prompt": "0.000000075"
         },
         "currency": "USD",
         "state": "reported",
@@ -30720,21 +30781,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000011",
+          "amount": "0.000000075",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.0000006",
+          "amount": "0.00000025",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000002",
+          "amount": "0.000000015",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -31639,6 +31700,113 @@
       "comparison_eligible": false
     },
     {
+      "id": "openrouter-ae53e3b30b4e966ccfe38e0f",
+      "provider": "openrouter",
+      "native_id": "anthropic/claude-opus-5.6:batch",
+      "kind": "model",
+      "label": "Anthropic: Claude Opus 5.6 (batch)",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "completion": "0.00001",
+          "input_cache_read": "0.0000001",
+          "input_cache_write": "0.0000025",
+          "input_cache_write_1h": "0.000004",
+          "prompt": "0.000002",
+          "web_search": "0.01"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.000002",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "completion",
+          "amount": "0.00001",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000001",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write",
+          "amount": "0.0000025",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_write_1h",
+          "amount": "0.000004",
+          "currency": "USD",
+          "unit": "cache-write token",
+          "conditions": {}
+        },
+        {
+          "dimension": "web_search",
+          "amount": "0.01",
+          "currency": "USD",
+          "unit": "search",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Anthropic: Claude Opus 5.6 (batch)",
+        "canonical_slug": "anthropic/claude-opus-5.6-20261221",
+        "hugging_face_id": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Claude"
+        },
+        "context_length": 1000000,
+        "top_provider": {
+          "context_length": 1000000,
+          "is_moderated": true,
+          "max_completion_tokens": 128000
+        },
+        "per_request_limits": null,
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "default_parameters": {},
+        "expiration_date": null,
+        "knowledge_cutoff": null
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "openrouter-aeab67aa662b3297a14f8f19",
       "provider": "openrouter",
       "native_id": "qwen/qwen3-vl-30b-a3b-instruct",
@@ -32513,9 +32681,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000000194",
-          "input_cache_read": "0.000000002",
-          "prompt": "0.000000045"
+          "completion": "0.000000093",
+          "input_cache_read": "0.000000001",
+          "prompt": "0.000000024"
         },
         "currency": "USD",
         "state": "reported",
@@ -32525,21 +32693,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000045",
+          "amount": "0.000000024",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000000194",
+          "amount": "0.000000093",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000002",
+          "amount": "0.000000001",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -34128,93 +34296,6 @@
           "temperature": 1,
           "top_p": 1
         },
-        "expiration_date": null,
-        "knowledge_cutoff": null
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-bd3926f96f122c3ad296870a",
-      "provider": "openrouter",
-      "native_id": "inclusionai/ling-3.0-flash",
-      "kind": "model",
-      "label": "inclusionAI: Ling 3.0 Flash",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000000063",
-          "input_cache_read": "0.0000000042",
-          "prompt": "0.000000021"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000000021",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000000063",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000000042",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "inclusionAI: Ling 3.0 Flash",
-        "canonical_slug": "inclusionai/ling-3.0-flash-20260723",
-        "hugging_face_id": "inclusionAI/Ling-3.0-flash",
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 262144,
-        "top_provider": {
-          "context_length": 262144,
-          "is_moderated": false,
-          "max_completion_tokens": 32768
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "include_reasoning",
-          "logprobs",
-          "max_tokens",
-          "presence_penalty",
-          "reasoning",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "tool_choice",
-          "tools",
-          "top_k",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {},
         "expiration_date": null,
         "knowledge_cutoff": null
       },
@@ -36596,9 +36677,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.000001327",
+          "completion": "0.000001357",
           "input_cache_read": "0.000000015",
-          "prompt": "0.000000439"
+          "prompt": "0.000000448"
         },
         "currency": "USD",
         "state": "reported",
@@ -36608,14 +36689,14 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000439",
+          "amount": "0.000000448",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.000001327",
+          "amount": "0.000001357",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
@@ -38173,9 +38254,9 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000075",
-          "input_cache_read": "0.0000000325",
-          "prompt": "0.000000065"
+          "completion": "0.000001",
+          "input_cache_read": "0.00000005",
+          "prompt": "0.00000015"
         },
         "currency": "USD",
         "state": "reported",
@@ -38185,21 +38266,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000065",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000075",
+          "amount": "0.000001",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.0000000325",
+          "amount": "0.00000005",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -38226,7 +38307,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 131072
+          "max_completion_tokens": 235929
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -39325,6 +39406,7 @@
           "include_reasoning",
           "logprobs",
           "max_tokens",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "reasoning_effort",
@@ -40547,6 +40629,7 @@
           "logprobs",
           "max_tokens",
           "min_p",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "reasoning_effort",
@@ -41279,6 +41362,7 @@
           "include_reasoning",
           "logprobs",
           "max_tokens",
+          "parallel_tool_calls",
           "presence_penalty",
           "reasoning",
           "repetition_penalty",
@@ -41934,9 +42018,90 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000046",
-          "input_cache_read": "0.000000009",
-          "prompt": "0.000000034"
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000003",
+          "overrides": [
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000003",
+              "prompt": "0.00000015",
+              "utc_days": [
+                "saturday",
+                "sunday"
+              ]
+            },
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000003",
+              "prompt": "0.00000015",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 100,
+              "utc_start": 0
+            },
+            {
+              "completion": "0.0000012",
+              "input_cache_read": "0.000000006",
+              "prompt": "0.0000003",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 400,
+              "utc_start": 100
+            },
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000003",
+              "prompt": "0.00000015",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 600,
+              "utc_start": 400
+            },
+            {
+              "completion": "0.0000012",
+              "input_cache_read": "0.000000006",
+              "prompt": "0.0000003",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 1000,
+              "utc_start": 600
+            },
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000003",
+              "prompt": "0.00000015",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 0,
+              "utc_start": 1000
+            }
+          ],
+          "prompt": "0.00000015"
         },
         "currency": "USD",
         "state": "reported",
@@ -41946,21 +42111,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000034",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000046",
+          "amount": "0.0000006",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000009",
+          "amount": "0.000000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -41986,7 +42151,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 393216
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -44024,7 +44189,7 @@
           "temperature": 1,
           "top_p": 0.95
         },
-        "expiration_date": null,
+        "expiration_date": "2027-01-07",
         "knowledge_cutoff": null
       },
       "comparison_eligible": false
@@ -44388,93 +44553,6 @@
         },
         "expiration_date": null,
         "knowledge_cutoff": "2025-03-31"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "openrouter-f4e23fc3206c3cba64394c54",
-      "provider": "openrouter",
-      "native_id": "nousresearch/hermes-4-405b",
-      "kind": "model",
-      "label": "Nous: Hermes 4 405B",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "completion": "0.000003",
-          "input_cache_read": "0.0000002",
-          "prompt": "0.000001"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.000001",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.000003",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Nous: Hermes 4 405B",
-        "canonical_slug": "nousresearch/hermes-4-405b",
-        "hugging_face_id": "NousResearch/Hermes-4-405B",
-        "architecture": {
-          "input_modalities": [
-            "text"
-          ],
-          "instruct_type": null,
-          "modality": "text->text",
-          "output_modalities": [
-            "text"
-          ],
-          "tokenizer": "Other"
-        },
-        "context_length": 131072,
-        "top_provider": {
-          "context_length": 131072,
-          "is_moderated": false,
-          "max_completion_tokens": 117964
-        },
-        "per_request_limits": null,
-        "supported_parameters": [
-          "frequency_penalty",
-          "include_reasoning",
-          "logit_bias",
-          "logprobs",
-          "max_tokens",
-          "presence_penalty",
-          "reasoning",
-          "repetition_penalty",
-          "response_format",
-          "seed",
-          "stop",
-          "structured_outputs",
-          "temperature",
-          "top_k",
-          "top_logprobs",
-          "top_p"
-        ],
-        "default_parameters": {},
-        "expiration_date": null,
-        "knowledge_cutoff": "2024-08-31"
       },
       "comparison_eligible": false
     },
@@ -45118,9 +45196,90 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000046",
-          "input_cache_read": "0.000000009",
-          "prompt": "0.000000034"
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000003",
+          "overrides": [
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000003",
+              "prompt": "0.00000015",
+              "utc_days": [
+                "saturday",
+                "sunday"
+              ]
+            },
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000003",
+              "prompt": "0.00000015",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 100,
+              "utc_start": 0
+            },
+            {
+              "completion": "0.0000012",
+              "input_cache_read": "0.000000006",
+              "prompt": "0.0000003",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 400,
+              "utc_start": 100
+            },
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000003",
+              "prompt": "0.00000015",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 600,
+              "utc_start": 400
+            },
+            {
+              "completion": "0.0000012",
+              "input_cache_read": "0.000000006",
+              "prompt": "0.0000003",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 1000,
+              "utc_start": 600
+            },
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000003",
+              "prompt": "0.00000015",
+              "utc_days": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday"
+              ],
+              "utc_end": 0,
+              "utc_start": 1000
+            }
+          ],
+          "prompt": "0.00000015"
         },
         "currency": "USD",
         "state": "reported",
@@ -45130,21 +45289,21 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.000000034",
+          "amount": "0.00000015",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000046",
+          "amount": "0.0000006",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000009",
+          "amount": "0.000000003",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -45170,7 +45329,7 @@
         "top_provider": {
           "context_length": 1048576,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 393216
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -45521,9 +45680,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "completion": "0.00000005",
-          "input_cache_read": "0.00000002",
-          "prompt": "0.00000004"
+          "completion": "0.0000001",
+          "prompt": "0.00000005"
         },
         "currency": "USD",
         "state": "reported",
@@ -45533,23 +45691,16 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.00000004",
+          "amount": "0.00000005",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "completion",
-          "amount": "0.00000005",
+          "amount": "0.0000001",
           "currency": "USD",
           "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000002",
-          "currency": "USD",
-          "unit": "cached input token",
           "conditions": {}
         }
       ],
@@ -45573,7 +45724,7 @@
         "top_provider": {
           "context_length": 131072,
           "is_moderated": false,
-          "max_completion_tokens": 117964
+          "max_completion_tokens": 16384
         },
         "per_request_limits": null,
         "supported_parameters": [
@@ -46341,14 +46492,14 @@
   "billing_notes": [
     "Public advertised model catalog; prices can be route-dependent. Dynamic -1 prices are unknown, not free. Per-provider endpoint listings and credit-purchase fees are outside this source."
   ],
-  "catalog_sha256": "b11a7ab6842fbe506914a146c0867a45fee24da1dd26eee783f5d96617651376",
-  "revision": 104,
-  "changed_at": "2026-12-22T14:01:18Z",
+  "catalog_sha256": "cf7b0f9eff9374b67de601d7ce85b63e70c24d8913b0641ec96f15f12d970c32",
+  "revision": 105,
+  "changed_at": "2026-12-23T13:49:45Z",
   "source_url": "https://openrouter.ai/api/v1/models",
   "source_urls": [
     "https://openrouter.ai/api/v1/models"
   ],
-  "source_sha256": "fb98f8bb79818a7ed840ab73f99f1583e569f08a443770a583690bff669df760",
+  "source_sha256": "8b2a28178724826a1ebea63bc4101e58116a230fbd381365c0af8e5320919b57",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

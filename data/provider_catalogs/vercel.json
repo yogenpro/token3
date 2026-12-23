@@ -8031,6 +8031,98 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-2aa3583eb55269e660e77cc2",
+      "provider": "vercel",
+      "native_id": "upstage/solar-mini-4.5",
+      "kind": "model",
+      "label": "Solar Mini 4.5",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.00000003",
+          "input_cache_read": "0.000000003",
+          "output": "0.00000012"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.00000003",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.00000012",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000003",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Solar Mini 4.5",
+        "owned_by": "upstage",
+        "type": "language",
+        "context_window": 524288,
+        "max_tokens": 131072,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-2b4496c358aefdc5257f8845",
       "provider": "vercel",
       "native_id": "openai/gpt-5.2-pro",
@@ -20913,9 +21005,10 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.000000417",
-          "input_cache_read": "0.000000021",
-          "output": "0.0000012505"
+          "input": "0.000000834",
+          "input_cache_read": "0.000000042",
+          "output": "0.000002501",
+          "varies_by_provider": true
         },
         "currency": "USD",
         "state": "reported",
@@ -20925,21 +21018,21 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.000000417",
+          "amount": "0.000000834",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "output",
-          "amount": "0.0000012505",
+          "amount": "0.000002501",
           "currency": "USD",
           "unit": "output token",
           "conditions": {}
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.000000021",
+          "amount": "0.000000042",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -20949,8 +21042,8 @@
         "name": "Tencent Hy4",
         "owned_by": "tencent",
         "type": "language",
-        "context_window": 1024000,
-        "max_tokens": 64000,
+        "context_window": 1048576,
+        "max_tokens": 131072,
         "supported_parameters": [
           "max_tokens",
           "temperature",
@@ -20988,8 +21081,8 @@
             ]
           }
         ],
-        "zdr": "none",
-        "no_training": "none"
+        "zdr": "some",
+        "no_training": "some"
       },
       "comparison_eligible": false
     },
@@ -35268,7 +35361,7 @@
       "billing": {
         "rules": {
           "input": "0",
-          "transcription_duration_cost_per_second": "0.000061112"
+          "transcription_duration_cost_per_second": "0.000055556"
         },
         "currency": "USD",
         "state": "reported",
@@ -35285,7 +35378,7 @@
         },
         {
           "dimension": "transcription_duration_cost_per_second",
-          "amount": "0.000061112",
+          "amount": "0.000055556",
           "currency": "USD",
           "unit": "second",
           "conditions": {}
@@ -40183,6 +40276,78 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-c31656c883e4206447493242",
+      "provider": "vercel",
+      "native_id": "bytedance/seedance-2.6-flash",
+      "kind": "model",
+      "label": "Seedance 2.6 Flash",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "video_token_pricing": {
+            "notes": "Pricing varies based on whether the input contains video. When video is included in the input, all tokens are billed at the reduced rate. Token count includes both input and output video and is subject to minimum token floors based on output duration.",
+            "tiers": [
+              {
+                "no_video_input": {
+                  "cost_per_million_tokens": "4.16"
+                },
+                "resolution": "480p",
+                "with_video_input": {
+                  "cost_per_million_tokens": "2.56"
+                }
+              },
+              {
+                "no_video_input": {
+                  "cost_per_million_tokens": "3.76"
+                },
+                "resolution": "720p",
+                "with_video_input": {
+                  "cost_per_million_tokens": "2.24"
+                }
+              },
+              {
+                "no_video_input": {
+                  "cost_per_million_tokens": "3.36"
+                },
+                "resolution": "1080p",
+                "with_video_input": {
+                  "cost_per_million_tokens": "2"
+                }
+              }
+            ]
+          }
+        },
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Seedance 2.6 Flash",
+        "owned_by": "bytedance",
+        "type": "video",
+        "context_window": 0,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-c31cec26eb0e50ae4a93882a",
       "provider": "vercel",
       "native_id": "elevenlabs/eleven-realtime-v1-mini",
@@ -42504,6 +42669,96 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-cf670b949b05ce88bd218a00",
+      "provider": "vercel",
+      "native_id": "upstage/solar-pro-4",
+      "kind": "model",
+      "label": "Solar Pro 4",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.00000015",
+          "input_cache_read": "0.00000003",
+          "output": "0.0000006"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.00000015",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000006",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.00000003",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Solar Pro 4",
+        "owned_by": "upstage",
+        "type": "language",
+        "context_window": 524288,
+        "max_tokens": 131072,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning"
+        ],
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-cf79769e2c2d6eeacbe555f6",
       "provider": "vercel",
       "native_id": "bfl/flux-pro-1.1-ultra",
@@ -43044,6 +43299,60 @@
             ]
           }
         ],
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-d53732c6fe303d196da89625",
+      "provider": "vercel",
+      "native_id": "inworld/inworld-stt-1.5",
+      "kind": "model",
+      "label": "STT-1.5",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "transcription_duration_cost_per_second": "0.0000277777"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0.0000277777",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "STT-1.5",
+        "owned_by": "inworld",
+        "type": "transcription",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
         "zdr": "none",
         "no_training": "none"
       },
@@ -47311,7 +47620,7 @@
       "billing": {
         "rules": {
           "input": "0",
-          "transcription_duration_cost_per_second": "0.0000416666"
+          "transcription_duration_cost_per_second": "0.0000277777"
         },
         "currency": "USD",
         "state": "reported",
@@ -47328,7 +47637,7 @@
         },
         {
           "dimension": "transcription_duration_cost_per_second",
-          "amount": "0.0000416666",
+          "amount": "0.0000277777",
           "currency": "USD",
           "unit": "second",
           "conditions": {}
@@ -51367,8 +51676,8 @@
         "name": "MiniMax M4",
         "owned_by": "minimax",
         "type": "language",
-        "context_window": 1000000,
-        "max_tokens": 262144,
+        "context_window": 1048576,
+        "max_tokens": 1048576,
         "supported_parameters": [
           "max_tokens",
           "temperature",
@@ -51416,14 +51725,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "dc6c3066c8191d72fc547a9a013453570d58a19df2e12fd10bdc9b83c3764df8",
-  "revision": 87,
-  "changed_at": "2026-12-22T14:01:18Z",
+  "catalog_sha256": "b70155cf185ba7c0f8753168c2467153d935f13f7718409e47def3032d460006",
+  "revision": 88,
+  "changed_at": "2026-12-23T13:49:45Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "3a6338585977e25cbeebdb964392fd682e2d019c03b88a4c8b3d17970bc0658e",
+  "source_sha256": "b831866ea0bc6291fbed6b651ea4b237d712a1b4f7bc52c82d24791384ea715a",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
