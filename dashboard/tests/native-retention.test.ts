@@ -96,6 +96,8 @@ describe('compact latest observation projection', () => {
     const detail = projectedProvider(assets, 'vertex');
     expect(detail.pricing_observation?.observed_at).toBe(third);
     expect(detail.pricing_observation?.source_sha256).toBe('3'.repeat(64));
+    expect(detail.pricing_observation?.exception_count).toBe(1);
+    expect(detail.pricing_observation?.exceptions).toBeUndefined();
     expect(detail.records.map((r) => r.rates[0].conditions.effective_time)).toEqual([third, '2026-10-12T07:10:00Z']);
     expect((detail.records[1].billing.pricing_info as any[])[0].effectiveTime).toBe('2026-10-12T07:10:00Z');
     expect(detail.records.every((r) => r.google_pricing_time_mode === 'latest' && !r.comparison_eligible)).toBe(true);
@@ -106,6 +108,32 @@ describe('compact latest observation projection', () => {
     expect(prices.events[0].observed_at).toBe(second);
     expect(projectedEvents(assets, 'catalog/changes/rule.json').events).toHaveLength(0);
     for (const [file, content] of before) expect(readFileSync(join(path, file), 'utf8')).toBe(content);
+  });
+  it('keeps the provider manifest compact during split-rollover exception waves while stamping every record', () => {
+    const { path, provider, catalog, write } = fixture();
+    const rolled = '2026-10-12T07:15:00Z';
+    const many = Array.from({ length: 1200 }, (_, i) => {
+      const hex = i.toString(16).padStart(24, '0');
+      const r = raw(second, 500000);
+      r.id = `vertex-${hex}`;
+      r.native_id = `services/FIXTURE/skus/${i}`;
+      r.label = `Vertex SKU ${i}`;
+      return r;
+    });
+    const exceptions = Object.fromEntries(many.slice(0, 600).map((r) => [r.id, rolled]));
+    catalog.records = many;
+    provider.record_count = many.length;
+    provider.google_pricing_observation = { record_count: many.length, older_than_documented_window_count: 0, default_effective_time: third, exceptions, collector_token: 'must-not-publish' };
+    write('provider_catalogs/vertex.json', catalog);
+    write('provider_inventory.json', { schema_version: 2, updated_at: third, provider_count: 1, providers: [provider] });
+    writeFileSync(join(path, 'inventory_history.jsonl'), '');
+    const assets = buildDashboardAssets(path);
+    expect(Buffer.byteLength(assets.get('catalog/providers/vertex.json')!)).toBeLessThan(60000);
+    const detail = projectedProvider(assets, 'vertex');
+    expect(detail.pricing_observation?.exception_count).toBe(600);
+    expect(detail.pricing_observation?.exceptions).toBeUndefined();
+    expect(detail.records.slice(0, 600).every((r) => r.rates[0].conditions.effective_time === rolled && (r.billing.pricing_info as any[])[0].effectiveTime === rolled)).toBe(true);
+    expect(detail.records.slice(600).every((r) => r.rates[0].conditions.effective_time === third && (r.billing.pricing_info as any[])[0].effectiveTime === third)).toBe(true);
   });
   it('retains older past as-of timestamps with a validated source-time warning', () => {
     const { path, provider, write } = fixture();
