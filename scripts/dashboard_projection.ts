@@ -333,9 +333,17 @@ function projectDashboardAssets(dataDir: string): Map<string, string> {
       rate_count: r.rates.length, rate_preview: r.rates.slice(0, 2), detail_path: detailPaths.get(r.id)! }));
     // Validate index rows before publishing; previews retain original decimals/units.
     const validated = recordIndexChunkSchema.parse({ schema_version: 1, records: summaries }).records;
+    // Per-SKU timestamps are already materialized on every record in record_chunks;
+    // keep the lightweight provider manifest bounded during split-rollover waves.
+    const publicObservation = observation ? {
+      mode: observation.mode, observed_at: observation.observed_at, source_sha256: observation.source_sha256,
+      default_effective_time: observation.default_effective_time, record_count: observation.record_count,
+      older_than_documented_window_count: observation.older_than_documented_window_count,
+      exception_count: Object.keys(observation.exceptions).length,
+    } : undefined;
     put(`catalog/providers/${p.id}.json`, providerCatalogSchema.parse({ schema_version: 2, provider: p.id, catalog_sha256: c.catalog_sha256, revision: c.revision,
       billing_notes: c.billing_notes ?? [], source_evidence: (c.source_evidence ?? []).map((e: any) => ({ source_url: checkedUrl(e.source_url), response_sha256: e.response_sha256 })),
-      record_count: records.length, index_chunks: chunkRows(validated, 'records', assets), record_chunks: recordChunks, pricing_observation: observation }));
+      record_count: records.length, index_chunks: chunkRows(validated, 'records', assets), record_chunks: recordChunks, pricing_observation: publicObservation }));
   }
   const providerMap = new Map(providers.map((p) => [p.id, p]));
   const previous = new Map<string, NativeRecord>();

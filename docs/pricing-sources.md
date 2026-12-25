@@ -437,6 +437,35 @@ Vercel AI Gateway and Moonshot AI while preserving valid native evidence.
   parent/excerpt hashes are in
   [`tests/fixtures/issues-106-111/manifest.json`](../tests/fixtures/issues-106-111/manifest.json).
 
+### December 23 collection investigation (issues #113 through #115)
+
+The [December 23 scheduled run](https://github.com/yogenpro/token3/actions/runs/51347956607/attempts/1)
+(issues #113 and #114) and the post-merge
+[December 23 dispatched run](https://github.com/yogenpro/token3/actions/runs/51361018933/attempts/1)
+(issue #115, which confirmed Moonshot AI and Vercel AI Gateway healthy) surfaced
+a layout regression in Perplexity's
+[Agent API Models document](https://docs.perplexity.ai/docs/agent-api/models.md)
+while preserving all five last-good Perplexity quotes and valid native evidence.
+
+- **Perplexity API (section-scope repair):** Perplexity added a separate
+  `## Reasoning effort` section containing a two-column HTTP-400 validation
+  table (`Model`, `Values that return HTTP 400`) that lists
+  `perplexity/deepseek-v4-pro-0813`. Because `providers/coverage_quotes.py`
+  previously scanned every Markdown table in the entire document, that
+  non-pricing table tripped the pricing-header guard. All five reviewed
+  Perplexity Agent API quotes (`perplexity/glm-5.3`, `perplexity/glm-5.3-flash`,
+  `perplexity/deepseek-v4-pro-0813`, `perplexity/kimi-k3` and
+  `perplexity/sonar`) remain unchanged inside `## Available Models` with exact
+  USD/1M rates, `—` service-tier cells and the `"currency": "USD"` witness. The
+  parser now requires a single `## Available Models` section and restricts
+  reviewed-table scanning to that section while still failing closed on any
+  altered headers, conditional rates, non-default service tiers, duplicate rows
+  or unexpected tables inside `## Available Models`. Native inventory continues
+  capturing the complete document (including `## Reasoning effort` and
+  unreviewed models) as `comparison_eligible: false`. Bounded public regression
+  evidence and SHA-256 provenance are in
+  [`tests/fixtures/issues-113-115/manifest.json`](../tests/fixtures/issues-113-115/manifest.json).
+
 ### OpenRouter public catalog availability
 
 The [official Models guide](https://openrouter.ai/docs/guides/overview/models)
