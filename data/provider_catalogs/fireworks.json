@@ -73,6 +73,73 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-006dbde50297f2c8e0aaf6ec",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p4",
+      "kind": "model",
+      "label": "GLM-5.4",
+      "scope": {
+        "serving_mode": "standard"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.26",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1.4",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "4.4",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.26",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "1.4",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "4.4",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "use_cases": [
+          "coding"
+        ]
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-09456e67e49b99a91e5d6afc",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
@@ -761,6 +828,71 @@
         "context_length": 1048576,
         "usage_identifier": "accounts/fireworks/routers/kimi-k3p1-pro-us-spot",
         "service_tier": "spot"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "fireworks-2eabeca1cf86b9dfb9085b47",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/glm-5p4",
+      "kind": "model",
+      "label": "GLM-5.4",
+      "scope": {
+        "serving_mode": "priority"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.325",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "1.75",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "5.5",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.325",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "1.75",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "5.5",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 1048576,
+        "service_tier": "priority"
       },
       "comparison_eligible": false
     },
@@ -5211,14 +5343,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "388e167ed0cf84c4b4b85f77e6e56d49756a3358e8528b231560d99ded3262d1",
-  "revision": 36,
-  "changed_at": "2026-12-23T13:49:45Z",
+  "catalog_sha256": "a8dd72ab85c715fb9463321962ca3c0e4aa0ce670ed6c19a8813a821d496a7e8",
+  "revision": 37,
+  "changed_at": "2026-12-25T13:47:39Z",
   "source_url": "https://api.fireworks.ai/v1/serverless/models",
   "source_urls": [
     "https://api.fireworks.ai/v1/serverless/models"
   ],
-  "source_sha256": "38a0d1b180f444913268e115b854532d729cb9d72a18757a60d30a1fbc0146f3",
+  "source_sha256": "25b0cb9bf090891f29d7c3f4a46bd53257e3f10c3a59252f1e6d88aa00cf2b3c",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

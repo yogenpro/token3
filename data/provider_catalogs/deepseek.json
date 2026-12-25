@@ -646,56 +646,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "deepseek-8a83c46f981c4fb8a811aadd",
-      "provider": "deepseek",
-      "native_id": "80b9feb586057ab3c11c7189",
-      "kind": "document_row",
-      "label": "Search API (text)",
-      "scope": {
-        "table": 1,
-        "headings": [
-          "Models & Pricing",
-          "Search & Fetch API Pricing ​"
-        ],
-        "tabs": [],
-        "headers": [
-          "Item",
-          "Unit",
-          "Price"
-        ],
-        "source_url": "https://api-docs.deepseek.com/quick_start/pricing"
-      },
-      "billing": {
-        "cells": [
-          "Search API (text)",
-          "Per 1,000 successful requests",
-          "$0.75"
-        ],
-        "columns": [
-          "Item",
-          "Unit",
-          "Price"
-        ],
-        "alignment_verified": true,
-        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
-      },
-      "rates": [
-        {
-          "dimension": "Price:0",
-          "amount": "0.75",
-          "currency": "USD",
-          "unit": null,
-          "conditions": {
-            "source_expression": "$0.75",
-            "unit_verified": false,
-            "active_rate_not_inferred": true
-          }
-        }
-      ],
-      "metadata": {},
-      "comparison_eligible": false
-    },
-    {
       "id": "deepseek-8eac9e569bf99b2f3f8d4c8c",
       "provider": "deepseek",
       "native_id": "c5933efbd34d2fdde1bede0a",
@@ -818,6 +768,56 @@
         "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
       },
       "rates": [],
+      "metadata": {},
+      "comparison_eligible": false
+    },
+    {
+      "id": "deepseek-b74e410d8c295907fd156fdc",
+      "provider": "deepseek",
+      "native_id": "6c8509ec6eaff5be9a49ec21",
+      "kind": "document_row",
+      "label": "Search API (text and image search)",
+      "scope": {
+        "table": 1,
+        "headings": [
+          "Models & Pricing",
+          "Search & Fetch API Pricing ​"
+        ],
+        "tabs": [],
+        "headers": [
+          "Item",
+          "Unit",
+          "Price"
+        ],
+        "source_url": "https://api-docs.deepseek.com/quick_start/pricing"
+      },
+      "billing": {
+        "cells": [
+          "Search API (text and image search)",
+          "Per 1,000 successful requests",
+          "$0.75"
+        ],
+        "columns": [
+          "Item",
+          "Unit",
+          "Price"
+        ],
+        "alignment_verified": true,
+        "interpretation": "source-native expressions; no inferred unit or cross-provider equivalence"
+      },
+      "rates": [
+        {
+          "dimension": "Price:0",
+          "amount": "0.75",
+          "currency": "USD",
+          "unit": null,
+          "conditions": {
+            "source_expression": "$0.75",
+            "unit_verified": false,
+            "active_rate_not_inferred": true
+          }
+        }
+      ],
       "metadata": {},
       "comparison_eligible": false
     },
@@ -1373,7 +1373,7 @@
     "https://api-docs.deepseek.com/quick_start/pricing: (2) Off-peak rates are half of the peak rates. Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays. All other hours are off-peak, including weekends and Chinese public holidays in full.",
     "https://api-docs.deepseek.com/quick_start/pricing: File Parsing & OCR Pricing",
     "https://api-docs.deepseek.com/quick_start/pricing: For model usage, the expense = number of tokens × price. Search API and Fetch API calls are charged per use at the rates above. The corresponding fees will be directly deducted from your topped-up balance or granted balance, with a preference for using the granted balance first when both balances are available.",
-    "https://api-docs.deepseek.com/quick_start/pricing: For the billing rules, see Search & Fetch .",
+    "https://api-docs.deepseek.com/quick_start/pricing: For the billing rules, see Web Search and Web Fetch .",
     "https://api-docs.deepseek.com/quick_start/pricing: Model prices are listed per 1M tokens. A token, the smallest unit of text that the model recognizes, can be a word, a number, or even a punctuation mark. We bill model usage based on the total number of input and output tokens by the model.",
     "https://api-docs.deepseek.com/quick_start/pricing: Product prices may vary and DeepSeek reserves the right to adjust them. We recommend topping up based on your actual usage and regularly checking this page for the most recent pricing information.",
     "https://api-docs.deepseek.com/quick_start/pricing: Search & Fetch API Pricing",
@@ -1381,18 +1381,17 @@
     "https://api-docs.deepseek.com/quick_start/pricing: Starting 12:00 on November 18, 2026 (Beijing Time, UTC+8), the server-side search and web fetch tool calls triggered when calling the model are no longer billed; the results they return are appended to the model context and billed as model token usage. Server-side search is triggered when you use the web tools , the web_search tool in the Anthropic API or the web_search tool in the Responses API .",
     "https://api-docs.deepseek.com/quick_start/pricing: The Search and Fetch APIs are billed per use."
   ],
-  "catalog_sha256": "131bde5b6c8f1f0790af0a150ccae513814f606f944858da5e87990c77f28a84",
-  "revision": 11,
-  "changed_at": "2026-12-14T18:36:56Z",
+  "catalog_sha256": "5e038a30561bb461a9ae83e629c8558ff6d9aaa4239974edf30ab262b3bf4379",
+  "revision": 12,
+  "changed_at": "2026-12-25T13:47:39Z",
   "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
   "source_urls": [
     "https://api-docs.deepseek.com/quick_start/pricing"
   ],
-  "source_sha256": "9df11b581aad2bc5d757f7bf2b38b72bfd8d17f7cfe7a6f86e3f70c60036486d",
+  "source_sha256": "7e64182ac7adcfd41623c605549d2aabb2524f9676b01f988757831896d6345a",
   "archive_reference": {
     "state": "unavailable",
     "target_url": "https://api-docs.deepseek.com/quick_start/pricing",
-    "checked_at": "2026-12-14T18:36:56Z",
-    "reason": "ValueError: Archive replay target does not match the source"
+    "checked_at": "2026-12-25T13:47:39Z"
   }
 }
