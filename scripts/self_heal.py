@@ -197,10 +197,16 @@ def prepare(args):
         save(args.directory / 'evidence.json', minimal); output(mode='manual'); return
     provider = failed[0]['id']
     require(all(not os.environ.get(k) for k in ('TOGETHER_API_KEY', 'FIREWORKS_API_KEY', 'GOOGLE_CLOUD_BILLING_API_KEY') + AI_SECRET_ENV_KEYS), 'Collector/AI credentials must not be present during evidence capture')
+    from providers.policy import excluded_model_ids
     from scripts.collect import PROVIDERS
     from scripts.normalize import catalog
     _, aliases = catalog()
-    expected = last_good_quotes(provider, load(ROOT / 'data/offerings.json'), load(ROOT / 'data/latest_prices.json'))
+    expected = last_good_quotes(
+        provider,
+        load(ROOT / 'data/offerings.json'),
+        load(ROOT / 'data/latest_prices.json'),
+        excluded=excluded_model_ids(provider),
+    )
     try:
         result = PROVIDERS[provider].collect(aliases)
     except Exception:
@@ -294,6 +300,8 @@ def publish(args):
     run = dispatch_and_wait('ci.yml', branch, {'recovery_head_sha': head, 'recovery_origin_run_id': evidence['failed_run_id'],
         'recovery_workflow_run_id': os.environ['GITHUB_RUN_ID']}, head, title, timeout=1200, notify_issue=evidence['issue'])
     candidate['ci_run_id'] = str(run['id'])
+    candidate['ci_conclusion'] = str(run.get('conclusion') or run.get('status') or '')
+    candidate['ci_url'] = str(run.get('html_url') or '')
     save(args.directory / 'candidate.json', candidate)
     ci_run_valid(run, candidate, evidence, api('/actions/workflows/ci.yml')['id'])
     jobs = api('/actions/runs/{}/jobs'.format(run['id']))['jobs']
@@ -342,7 +350,7 @@ def probe(args):
     require((ROOT / 'tests' / test).is_file(), 'New regression test is missing')
     with tempfile.TemporaryDirectory(prefix='token3-recovery-regression-') as directory:
         scratch = Path(directory)
-        for name in ('providers', 'scripts', 'catalog', 'tests'):
+        for name in ('providers', 'scripts', 'catalog', 'config', 'tests'):
             shutil.copytree(ROOT / name, scratch / name, ignore=shutil.ignore_patterns('__pycache__'))
         (scratch / PARSERS[provider]).write_text(evidence['base_parser'])
         result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', test, '-v'],
@@ -428,6 +436,19 @@ def finish(args):
         makeup(evidence, branch_sha(evidence['default_branch'])); return
     if evidence['mode'] != 'repair':
         raise ValueError(evidence['reason'])
+    publish_error = load(args.directory / 'publish_error.json') if (args.directory / 'publish_error.json').is_file() else None
+    if publish_error is not None:
+        detail = str(publish_error.get('error') or 'Publish stage failed')
+        if (args.directory / 'candidate.json').is_file():
+            candidate = load(args.directory / 'candidate.json')
+            if candidate.get('ci_run_id'):
+                ci_ref = candidate.get('ci_url') or 'https://github.com/{}/actions/runs/{}'.format(repository(), candidate['ci_run_id'])
+                conclusion = candidate.get('ci_conclusion')
+                detail = '{} (PR #{}, CI {}{}). Check job logs; no merge is authorized.'.format(
+                    detail, candidate.get('pr', '?'), ci_ref, ': ' + conclusion if conclusion else '')
+            elif candidate.get('pr'):
+                detail = '{} (PR #{}). Check job logs; no merge is authorized.'.format(detail, candidate['pr'])
+        raise ValueError(detail)
     for name in ('proposal.json', 'candidate.json', 'review.json'):
         require((args.directory / name).is_file(), 'Recovery stage did not produce ' + name + '. Check job logs; no merge is authorized.')
     candidate, proposal, review = [load(args.directory / name) for name in ('candidate.json', 'proposal.json', 'review.json')]
@@ -457,6 +478,8 @@ def main():
         for key in ('GH_TOKEN', 'GITHUB_TOKEN') + AI_SECRET_ENV_KEYS:
             if os.environ.get(key):
                 message = message.replace(os.environ[key], '[redacted]')
+        if args.command == 'publish':
+            save(args.directory / 'publish_error.json', {'error': message})
         if args.command in ('prepare', 'finish') and (args.directory / 'evidence.json').exists():
             evidence = load(args.directory / 'evidence.json')
             if evidence.get('issue'):

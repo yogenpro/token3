@@ -116,7 +116,7 @@ jobs:
               exit 1
             fi
           fi
-          rm -rf .git /tmp/self-heal-engine
+          rm -rf .git data docs/research /tmp/self-heal-engine
           mv .self-heal-engine /tmp/self-heal-engine
           chmod -R a-w .
       - name: Propose a patch via pluggable read-only fallback chain without repo write or collector secrets
@@ -165,6 +165,7 @@ jobs:
       issues: write
     outputs:
       ci_ok: ${{ steps.publish.outputs.ci_ok }}
+      has_candidate_artifact: ${{ steps.candidate_state.outputs.has_candidate_artifact }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -186,12 +187,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m scripts.self_heal publish --directory .recovery
+      - name: Check whether candidate or publish diagnostic artifact exists
+        id: candidate_state
+        if: always()
+        run: |
+          if [ -f .recovery/candidate.json ] || [ -f .recovery/publish_error.json ]; then
+            echo "has_candidate_artifact=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Retain the exact tested candidate temporarily
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: self-heal-candidate
-          path: .recovery/candidate.json
+          path: |
+            .recovery/candidate.json
+            .recovery/publish_error.json
           retention-days: 7
           if-no-files-found: ignore
 
@@ -257,7 +267,7 @@ jobs:
               exit 1
             fi
           fi
-          rm -rf .git /tmp/self-heal-engine
+          rm -rf .git data docs/research /tmp/self-heal-engine
           mv .self-heal-engine /tmp/self-heal-engine
           chmod -R a-w .
       - name: Independently review without executing candidate code or writing to GitHub
@@ -329,7 +339,7 @@ jobs:
           name: self-heal-proposal
           path: .recovery
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
-        if: needs.publish.result == 'success'
+        if: needs.publish.result == 'success' || needs.publish.outputs.has_candidate_artifact == 'true'
         with:
           name: self-heal-candidate
           path: .recovery
