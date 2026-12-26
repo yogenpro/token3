@@ -897,6 +897,71 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-35be7709c934a2ece62d9398",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/hy4p1-flash",
+      "kind": "model",
+      "label": "HY4.1 Flash",
+      "scope": {
+        "serving_mode": "priority"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.00375",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.0875",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.35125",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.00375",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.0875",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.35125",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 524288,
+        "service_tier": "priority"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-397887372d58c5794fa44621",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/minimax-m4",
@@ -5207,6 +5272,73 @@
       "comparison_eligible": false
     },
     {
+      "id": "fireworks-fde2457d65163e2d48c80533",
+      "provider": "fireworks",
+      "native_id": "accounts/fireworks/models/hy4p1-flash",
+      "kind": "model",
+      "label": "HY4.1 Flash",
+      "scope": {
+        "serving_mode": "standard"
+      },
+      "billing": {
+        "state": "reported",
+        "rules": [
+          {
+            "amount": "0.003",
+            "sku": "LLM input tokens (cached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.07",
+            "sku": "LLM input tokens (uncached)",
+            "unit": "1M tokens"
+          },
+          {
+            "amount": "0.281",
+            "sku": "LLM output tokens",
+            "unit": "1M tokens"
+          }
+        ]
+      },
+      "rates": [
+        {
+          "dimension": "LLM input tokens (cached)",
+          "amount": "0.003",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM input tokens (uncached)",
+          "amount": "0.07",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        },
+        {
+          "dimension": "LLM output tokens",
+          "amount": "0.281",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 524288,
+        "use_cases": [
+          "coding"
+        ]
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "fireworks-fec854c985b1948c3a76e983",
       "provider": "fireworks",
       "native_id": "accounts/fireworks/models/qwen4-max",
@@ -5343,14 +5475,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "a8dd72ab85c715fb9463321962ca3c0e4aa0ce670ed6c19a8813a821d496a7e8",
-  "revision": 37,
-  "changed_at": "2026-12-25T13:47:39Z",
+  "catalog_sha256": "e94538934405670701dadb46a8d2f963b05c7e108412e0c8aae29d9a59dbfc72",
+  "revision": 38,
+  "changed_at": "2026-12-26T13:03:57Z",
   "source_url": "https://api.fireworks.ai/v1/serverless/models",
   "source_urls": [
     "https://api.fireworks.ai/v1/serverless/models"
   ],
-  "source_sha256": "25b0cb9bf090891f29d7c3f4a46bd53257e3f10c3a59252f1e6d88aa00cf2b3c",
+  "source_sha256": "0a0432b0b1e04997519b281cd003f831a26bded91c1510401b939841aac6b012",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
