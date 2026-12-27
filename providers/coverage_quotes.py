@@ -168,7 +168,9 @@ def reviewed_quotes(provider, payload, aliases, as_of=None):
         body = document(payload, AGENT_MODELS)
         if '"currency": "USD"' not in body:
             raise ValueError("Agent API's documented billing currency requires review")
-        for headers, cells in markdown_tables(unquote_tabs(body)):
+        if len(re.findall(r"(?m)^## Available Models\s*$", body)) != 1:
+            raise ValueError("Perplexity Available Models section missing or repeated")
+        for headers, cells in markdown_tables(unquote_tabs(section(body, "Available Models"))):
             mid = cells[0].strip("`")
             if mid not in aliases:
                 continue

@@ -60,6 +60,10 @@ export const googlePricingObservationSchema = z.object({
   older_than_documented_window_count: z.number().int().nonnegative().default(0),
   exceptions: z.record(z.string().regex(/^vertex-[a-f0-9]{24}$/), time),
 });
+export const publicGooglePricingObservationSchema = googlePricingObservationSchema.omit({ exceptions: true }).extend({
+  exception_count: z.number().int().nonnegative().default(0),
+  exceptions: googlePricingObservationSchema.shape.exceptions.optional(),
+});
 export const listingSchema = nativeRecordSchema.pick({ id: true, provider: true, native_id: true, kind: true, label: true, reviewed_model_ids: true }).extend({
   scope_label: z.string(), pricing_state: z.string(), billing_basis: z.enum(billingBases), modalities: z.array(z.string()),
 });
@@ -71,7 +75,7 @@ export const providerCatalogSchema = z.object({
   schema_version: z.literal(2), provider: z.string(), catalog_sha256: z.string(), revision: z.number().int().positive(),
   billing_notes: z.array(z.string()), source_evidence: z.array(z.object({ source_url: sourceUrl, response_sha256: z.string() })),
   record_count: z.number().int().nonnegative(), index_chunks: z.array(chunkRefSchema), record_chunks: z.array(chunkRefSchema),
-  pricing_observation: googlePricingObservationSchema.optional(),
+  pricing_observation: publicGooglePricingObservationSchema.optional(),
 }).refine((d) => d.index_chunks.reduce((n, r) => n + r.count, 0) === d.record_count &&
   d.record_chunks.reduce((n, r) => n + r.count, 0) === d.record_count, 'Incomplete provider manifest.');
 export const recordChunkSchema = z.object({ schema_version: z.literal(1), records: z.array(nativeRecordSchema) });

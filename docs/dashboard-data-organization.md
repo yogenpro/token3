@@ -49,7 +49,7 @@ Generated public paths:
 
 - `catalog/index.json`: provider scope/provenance and independently labeled coverage summaries.
 - `catalog/models.json`: manifest for complete provider-scoped listing indexes.
-- `catalog/providers/<provider>.json`: source notes/provenance, record count, index-chunk and full-evidence-chunk references.
+- `catalog/providers/<provider>.json`: source notes/provenance, record count, index-chunk and full-evidence-chunk references, and (for Google latest-price catalogs) compact observation provenance summary (`observed_at`, `default_effective_time`, record/warning/`exception_count` totals) rather than duplicating per-SKU exception maps that are already materialized onto each record in `record_chunks`.
 - `catalog/history/<provider>.json`: exact provider observation batches/counts and event-chunk references.
 - `catalog/changes/{price,rule,catalog}.json`: corresponding category observation-batch manifests.
 - `catalog/chunks/<sha256>.json`: immutable index, evidence, listing or event envelopes, each at most **512 KiB uncompressed**.
