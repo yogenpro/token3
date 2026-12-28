@@ -275,6 +275,98 @@
       "comparison_eligible": false
     },
     {
+      "id": "novita-092e4e3e3ea1f9aab9d62f7d",
+      "provider": "novita",
+      "native_id": "inclusionai/ling-3.3-flash",
+      "kind": "model",
+      "label": "Ling 3.3 Flash",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "rules": {
+            "prompt": {
+              "origin_price_per_m": 3500,
+              "price_per_m": 3500,
+              "origin_price_per_m_decimal": "0.35",
+              "price_per_m_decimal": "0.35"
+            },
+            "completion": {
+              "origin_price_per_m": 13500,
+              "price_per_m": 13500,
+              "origin_price_per_m_decimal": "1.35",
+              "price_per_m_decimal": "1.35"
+            },
+            "input_cache_read": {
+              "origin_price_per_m": 350,
+              "price_per_m": 350,
+              "origin_price_per_m_decimal": "0.035",
+              "price_per_m_decimal": "0.035"
+            }
+          },
+          "native_input_billing_units": 3500,
+          "native_output_billing_units": 13500,
+          "tiered_billing": false,
+          "tiered_billing_configs": []
+        }
+      },
+      "rates": [
+        {
+          "dimension": "prompt",
+          "amount": "0.35",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        },
+        {
+          "dimension": "completion",
+          "amount": "1.35",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.035",
+          "currency": "USD",
+          "unit": "1M tokens",
+          "conditions": {
+            "source_field": "price_per_m_decimal"
+          }
+        }
+      ],
+      "metadata": {
+        "model_type": "chat",
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_size": 1000000,
+        "max_output_tokens": 262144,
+        "status": 1,
+        "features": [
+          "serverless",
+          "function-calling",
+          "reasoning",
+          "structured-outputs"
+        ],
+        "endpoints": [
+          "chat/completions",
+          "anthropic",
+          "responses"
+        ]
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "novita-0d9eb264fa4845d9dbb9ed36",
       "provider": "novita",
       "native_id": "qwen/qwen4-max",
@@ -4325,14 +4417,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "f33dc555d4b1176be682934c78a636f315047af611ef1576f3a61a9e8774939f",
-  "revision": 34,
-  "changed_at": "2026-12-23T13:49:45Z",
+  "catalog_sha256": "5f3201ad8cf24b8f7bd50647475f03b72ef5afaf39ab120b3963ce09c4de99d4",
+  "revision": 35,
+  "changed_at": "2026-12-28T16:40:44Z",
   "source_url": "https://api.novita.ai/v3/openai/models",
   "source_urls": [
     "https://api.novita.ai/v3/openai/models"
   ],
-  "source_sha256": "0fd78834cd00e23123d3597093bd2afe53b80b5621f86faca4c6bd200cb2ef48",
+  "source_sha256": "41f3c867a1f40c2d4b7e778798632705dacb54f2819f6cd6be00ba28805a4a96",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
