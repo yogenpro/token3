@@ -292,10 +292,10 @@
               "price_per_m_decimal": "0.35"
             },
             "completion": {
-              "origin_price_per_m": 13500,
-              "price_per_m": 13500,
-              "origin_price_per_m_decimal": "1.35",
-              "price_per_m_decimal": "1.35"
+              "origin_price_per_m": 14000,
+              "price_per_m": 14000,
+              "origin_price_per_m_decimal": "1.4",
+              "price_per_m_decimal": "1.4"
             },
             "input_cache_read": {
               "origin_price_per_m": 350,
@@ -305,7 +305,7 @@
             }
           },
           "native_input_billing_units": 3500,
-          "native_output_billing_units": 13500,
+          "native_output_billing_units": 14000,
           "tiered_billing": false,
           "tiered_billing_configs": []
         }
@@ -322,7 +322,7 @@
         },
         {
           "dimension": "completion",
-          "amount": "1.35",
+          "amount": "1.4",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {
@@ -949,7 +949,7 @@
       "provider": "novita",
       "native_id": "inclusionai/ling-3.1-flash",
       "kind": "model",
-      "label": "Ling 3.1 Flash 1019",
+      "label": "Ling 3.1 Flash",
       "scope": {},
       "billing": {
         "state": "reported",
@@ -2048,111 +2048,6 @@
           "chat/completions",
           "anthropic",
           "completions"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "novita-72c9a141a3b7dd9bbbe77c7a",
-      "provider": "novita",
-      "native_id": "ming-image-0.1-design",
-      "kind": "model",
-      "label": "ming image 0.1 design",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "completion": {
-              "origin_price_per_m": 20000,
-              "price_per_m": 20000,
-              "origin_price_per_m_decimal": "2",
-              "price_per_m_decimal": "2"
-            },
-            "multimodal_input": [
-              {
-                "modals": [
-                  "text"
-                ]
-              },
-              {
-                "modals": [
-                  "image"
-                ]
-              },
-              {
-                "modals": [
-                  "video"
-                ]
-              },
-              {
-                "modals": [
-                  "audio"
-                ]
-              }
-            ],
-            "multimodal_output": [
-              {
-                "modals": [
-                  "text"
-                ],
-                "output_token_base_price": 20000,
-                "output_token_discount_price": 20000
-              },
-              {
-                "modals": [
-                  "image"
-                ],
-                "output_token_base_price": 20000,
-                "output_token_discount_price": 20000
-              },
-              {
-                "modals": [
-                  "video"
-                ]
-              },
-              {
-                "modals": [
-                  "audio"
-                ]
-              }
-            ]
-          },
-          "native_input_billing_units": 0,
-          "native_output_billing_units": 20000,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "completion",
-          "amount": "2",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text",
-          "image",
-          "video",
-          "audio"
-        ],
-        "output_modalities": [
-          "text",
-          "image",
-          "video",
-          "audio"
-        ],
-        "context_size": 0,
-        "status": 1,
-        "features": [
-          "serverless"
         ]
       },
       "comparison_eligible": false
@@ -4146,111 +4041,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "novita-f0ec09e3f8563f5fe9cdacb9",
-      "provider": "novita",
-      "native_id": "ming-image-0.1-design-layer",
-      "kind": "model",
-      "label": "ming image 0.1 design layer",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "completion": {
-              "origin_price_per_m": 20000,
-              "price_per_m": 20000,
-              "origin_price_per_m_decimal": "2",
-              "price_per_m_decimal": "2"
-            },
-            "multimodal_input": [
-              {
-                "modals": [
-                  "text"
-                ]
-              },
-              {
-                "modals": [
-                  "image"
-                ]
-              },
-              {
-                "modals": [
-                  "video"
-                ]
-              },
-              {
-                "modals": [
-                  "audio"
-                ]
-              }
-            ],
-            "multimodal_output": [
-              {
-                "modals": [
-                  "text"
-                ],
-                "output_token_base_price": 20000,
-                "output_token_discount_price": 20000
-              },
-              {
-                "modals": [
-                  "image"
-                ],
-                "output_token_base_price": 20000,
-                "output_token_discount_price": 20000
-              },
-              {
-                "modals": [
-                  "video"
-                ]
-              },
-              {
-                "modals": [
-                  "audio"
-                ]
-              }
-            ]
-          },
-          "native_input_billing_units": 0,
-          "native_output_billing_units": 20000,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "completion",
-          "amount": "2",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text",
-          "image",
-          "video",
-          "audio"
-        ],
-        "output_modalities": [
-          "text",
-          "image",
-          "video",
-          "audio"
-        ],
-        "context_size": 0,
-        "status": 1,
-        "features": [
-          "serverless"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "novita-f627187a8f4ebb89dde36b25",
       "provider": "novita",
       "native_id": "deepseek/deepseek-v4-pro",
@@ -4417,14 +4207,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "5f3201ad8cf24b8f7bd50647475f03b72ef5afaf39ab120b3963ce09c4de99d4",
-  "revision": 35,
-  "changed_at": "2026-12-28T16:40:44Z",
+  "catalog_sha256": "adfe49956d80a125d0a17eb650eba5dd6d33f63284f1bd60541261582b834775",
+  "revision": 36,
+  "changed_at": "2026-12-29T15:01:31Z",
   "source_url": "https://api.novita.ai/v3/openai/models",
   "source_urls": [
     "https://api.novita.ai/v3/openai/models"
   ],
-  "source_sha256": "41f3c867a1f40c2d4b7e778798632705dacb54f2819f6cd6be00ba28805a4a96",
+  "source_sha256": "6f66fa82f3dd75c49393c12bb12e49d1b967794d756b241f529a357f11862b88",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"

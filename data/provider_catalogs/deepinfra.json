@@ -4340,7 +4340,7 @@
       "billing": {
         "state": "reported",
         "rules": {
-          "discount": null,
+          "discount": 0.2,
           "discount_ends_at": null,
           "short": null,
           "full": null,
@@ -11397,60 +11397,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "deepinfra-90679191e84a1ddb597d3da8",
-      "provider": "deepinfra",
-      "native_id": "openai/gpt-oss-120b-Ultra",
-      "kind": "model",
-      "label": "openai/gpt-oss-120b-Ultra",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "discount": null,
-          "discount_ends_at": null,
-          "short": null,
-          "full": null,
-          "table": null,
-          "type": "tokens",
-          "cents_per_input_token": 2e-05,
-          "cents_per_output_token": 9.5e-05,
-          "rate_per_input_token_cached": null,
-          "rate_per_input_token_cache_write": null,
-          "rate_per_service_tier_priority": null,
-          "rate_per_service_tier_flex": null,
-          "service_tier_flex_prices": null,
-          "rate_per_explicit_cache_write_token": null,
-          "explicit_cache_granularity_tokens": null
-        }
-      },
-      "rates": [
-        {
-          "dimension": "cents_per_input_token",
-          "amount": "0.0000002",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {
-            "native_currency_unit": "cent"
-          }
-        },
-        {
-          "dimension": "cents_per_output_token",
-          "amount": "0.00000095",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {
-            "native_currency_unit": "cent"
-          }
-        }
-      ],
-      "metadata": {
-        "type": "text-generation",
-        "max_tokens": 131072,
-        "quantization": "fp8"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "deepinfra-90a0594362b6184a040070de",
       "provider": "deepinfra",
       "native_id": "mistralai/Voxtral-Small-24B-2507",
@@ -15560,60 +15506,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "deepinfra-bd83642fc68cf1aef7a87246",
-      "provider": "deepinfra",
-      "native_id": "google/gemma-4-31B-it-Ultra",
-      "kind": "model",
-      "label": "google/gemma-4-31B-it-Ultra",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "discount": null,
-          "discount_ends_at": null,
-          "short": null,
-          "full": null,
-          "table": null,
-          "type": "tokens",
-          "cents_per_input_token": 2.7e-05,
-          "cents_per_output_token": 7.6e-05,
-          "rate_per_input_token_cached": null,
-          "rate_per_input_token_cache_write": null,
-          "rate_per_service_tier_priority": null,
-          "rate_per_service_tier_flex": null,
-          "service_tier_flex_prices": null,
-          "rate_per_explicit_cache_write_token": null,
-          "explicit_cache_granularity_tokens": null
-        }
-      },
-      "rates": [
-        {
-          "dimension": "cents_per_input_token",
-          "amount": "0.00000027",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {
-            "native_currency_unit": "cent"
-          }
-        },
-        {
-          "dimension": "cents_per_output_token",
-          "amount": "0.00000076",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {
-            "native_currency_unit": "cent"
-          }
-        }
-      ],
-      "metadata": {
-        "type": "text-generation",
-        "max_tokens": 131072,
-        "quantization": "fp8"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "deepinfra-be117be3b7da3021f3b97b42",
       "provider": "deepinfra",
       "native_id": "Qwen/Qwen3.8-Max",
@@ -16920,6 +16812,43 @@
       ],
       "metadata": {
         "type": "text-to-image",
+        "max_tokens": null,
+        "quantization": null
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "deepinfra-cc687062e97dc9dcc237b848",
+      "provider": "deepinfra",
+      "native_id": "salesforce-sovereign-intelligence/SOV-Transcribe-1",
+      "kind": "model",
+      "label": "salesforce-sovereign-intelligence/SOV-Transcribe-1",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": null,
+          "full": null,
+          "table": null,
+          "type": "input_length",
+          "cents_per_input_sec": 0.003333
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_input_sec",
+          "amount": "0.00003333",
+          "currency": "USD",
+          "unit": "input second",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "automatic-speech-recognition",
         "max_tokens": null,
         "quantization": null
       },
@@ -18532,6 +18461,60 @@
         "type": "text-generation",
         "max_tokens": 32768,
         "quantization": "fp16"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "deepinfra-e13b46ffbae101df0c539685",
+      "provider": "deepinfra",
+      "native_id": "salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "kind": "model",
+      "label": "salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "scope": {},
+      "billing": {
+        "state": "reported",
+        "rules": {
+          "discount": null,
+          "discount_ends_at": null,
+          "short": null,
+          "full": null,
+          "table": null,
+          "type": "tokens",
+          "cents_per_input_token": 2e-05,
+          "cents_per_output_token": 4e-05,
+          "rate_per_input_token_cached": null,
+          "rate_per_input_token_cache_write": null,
+          "rate_per_service_tier_priority": null,
+          "rate_per_service_tier_flex": null,
+          "service_tier_flex_prices": null,
+          "rate_per_explicit_cache_write_token": null,
+          "explicit_cache_granularity_tokens": null
+        }
+      },
+      "rates": [
+        {
+          "dimension": "cents_per_input_token",
+          "amount": "0.0000002",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        },
+        {
+          "dimension": "cents_per_output_token",
+          "amount": "0.0000004",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {
+            "native_currency_unit": "cent"
+          }
+        }
+      ],
+      "metadata": {
+        "type": "text-generation",
+        "max_tokens": 32768,
+        "quantization": null
       },
       "comparison_eligible": false
     },
@@ -20672,14 +20655,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "23fd1c04c2b24965ee1a8091df1816a72d1114c02ef7d67afccac22f2dfea2f4",
-  "revision": 60,
-  "changed_at": "2026-12-25T13:47:39Z",
+  "catalog_sha256": "8e82a025672bdfaf6010f201f827733449572722763eda8583c659a5e8d47432",
+  "revision": 61,
+  "changed_at": "2026-12-29T15:01:31Z",
   "source_url": "https://api.deepinfra.com/models/list",
   "source_urls": [
     "https://api.deepinfra.com/models/list"
   ],
-  "source_sha256": "26c5229e351a2040ce001a312aa2a0ab554c3f8bf5a9c1a1e9e9f898f007f371",
+  "source_sha256": "791ff77e16e602be507d45f6d6ec795911d06d006d4e1e4b459ee61a3bde60fa",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
