@@ -4822,63 +4822,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-17461d2d587ad6c2f996e743",
-      "provider": "vercel",
-      "native_id": "perplexity/pplx-decider-flash-v1.2",
-      "kind": "model",
-      "label": "Decider Flash V1.2 4B",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.00000001",
-          "output": "0",
-          "web_search": "1"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.00000001",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Decider Flash V1.2 4B",
-        "owned_by": "perplexity",
-        "type": "evaluation",
-        "context_window": 262144,
-        "max_tokens": 0,
-        "supported_specifications": [
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "zdr": "none",
-        "no_training": "all"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-1870feb19b6821c97c700ed5",
       "provider": "vercel",
       "native_id": "bytedance/seedance-2.6",
@@ -5036,6 +4979,67 @@
         },
         "zdr": "all",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-195edd39b8dca233a06fd232",
+      "provider": "vercel",
+      "native_id": "nace-ai/drex-max-v2.5",
+      "kind": "model",
+      "label": "Drex Max v2.5",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000000035",
+          "output": "0",
+          "regional": {
+            "us": {
+              "input": "0.000000035"
+            }
+          }
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000000035",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Drex Max v2.5",
+        "owned_by": "nace-ai",
+        "type": "evaluation",
+        "context_window": 262144,
+        "max_tokens": 0,
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -7560,117 +7564,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-28d9b42aa39f4f2057aa2618",
-      "provider": "vercel",
-      "native_id": "anthropic/claude-opus-4.8-fast",
-      "kind": "model",
-      "label": "Claude Opus 4.8 (Fast)",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.00001",
-          "input_cache_read": "0.000001",
-          "input_cache_write": "0.0000125",
-          "output": "0.00005",
-          "regional": {
-            "us": {
-              "input": "0.000011",
-              "input_cache_read": "0.0000011",
-              "input_cache_write": "0.00001375",
-              "output": "0.000055"
-            }
-          },
-          "web_search": "10"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.00001",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.00005",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.000001",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_write",
-          "amount": "0.0000125",
-          "currency": "USD",
-          "unit": "cache-write token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Claude Opus 4.8 (Fast)",
-        "owned_by": "anthropic",
-        "type": "language",
-        "context_window": 1000000,
-        "max_tokens": 128000,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "toggle"
-          },
-          {
-            "type": "effort",
-            "values": [
-              "none",
-              "low",
-              "medium",
-              "high",
-              "xhigh",
-              "max"
-            ]
-          }
-        ],
-        "zdr": "all",
-        "no_training": "all"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-28e9f575790fa9d61f44d292",
       "provider": "vercel",
       "native_id": "zai/glm-5.3-flashx",
@@ -9663,6 +9556,97 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-331d0d98043b5a051d7bc30b",
+      "provider": "vercel",
+      "native_id": "tencent/hy4.1-flash",
+      "kind": "model",
+      "label": "Tencent Hy4.1 Flash",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.000000056",
+          "input_cache_read": "0.0000000024",
+          "output": "0.0000002248",
+          "varies_by_provider": true
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.000000056",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000002248",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.0000000024",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Tencent Hy4.1 Flash",
+        "owned_by": "tencent",
+        "type": "language",
+        "context_window": 1048576,
+        "max_tokens": 131072,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": [
+              "none",
+              "high"
+            ]
+          }
+        ],
+        "zdr": "some",
+        "no_training": "some"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-334c796291ff3ae559185cf0",
       "provider": "vercel",
       "native_id": "scaledown/scaledown-summarize-1",
@@ -10944,7 +10928,7 @@
         "name": "Hy4 Flash",
         "owned_by": "tencent",
         "type": "language",
-        "context_window": 1024000,
+        "context_window": 262144,
         "max_tokens": 64000,
         "supported_parameters": [
           "max_tokens",
@@ -10979,12 +10963,18 @@
             "type": "effort",
             "values": [
               "none",
+              "low",
+              "medium",
               "high"
             ]
+          },
+          {
+            "min": 1024,
+            "type": "budget_tokens"
           }
         ],
-        "zdr": "some",
-        "no_training": "some"
+        "zdr": "all",
+        "no_training": "all"
       },
       "comparison_eligible": false
     },
@@ -11485,6 +11475,60 @@
         ],
         "zdr": "none",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-39cdf09238da747adbaaccb7",
+      "provider": "vercel",
+      "native_id": "elevenlabs/scribe-v3",
+      "kind": "model",
+      "label": "Scribe v3",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0",
+          "transcription_duration_cost_per_second": "0.000055556"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "transcription_duration_cost_per_second",
+          "amount": "0.000055556",
+          "currency": "USD",
+          "unit": "second",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Scribe v3",
+        "owned_by": "elevenlabs",
+        "type": "transcription",
+        "supported_specifications": [
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -18949,7 +18993,8 @@
         "rules": {
           "input": "0.00000006",
           "input_cache_read": "0.000000003",
-          "output": "0.00000036"
+          "output": "0.00000036",
+          "varies_by_provider": true
         },
         "currency": "USD",
         "state": "reported",
@@ -21473,8 +21518,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.000025",
-          "speech_input_character_cost": "0.000025"
+          "input": "0.00002",
+          "speech_input_character_cost": "0.00002"
         },
         "currency": "USD",
         "state": "reported",
@@ -21484,14 +21529,14 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.000025",
+          "amount": "0.00002",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
         },
         {
           "dimension": "speech_input_character_cost",
-          "amount": "0.000025",
+          "amount": "0.00002",
           "currency": "USD",
           "unit": "input character",
           "conditions": {}
@@ -21917,6 +21962,95 @@
           ]
         },
         "zdr": "all",
+        "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-6c0508eac21cad52437c14a3",
+      "provider": "vercel",
+      "native_id": "moonshotai/kimi-k3.2-flash",
+      "kind": "model",
+      "label": "Kimi K3.2 Flash",
+      "scope": {},
+      "billing": {
+        "rules": {
+          "input": "0.0000003",
+          "input_cache_read": "0.000000006",
+          "output": "0.0000012"
+        },
+        "currency": "USD",
+        "state": "reported",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [
+        {
+          "dimension": "input",
+          "amount": "0.0000003",
+          "currency": "USD",
+          "unit": "input token",
+          "conditions": {}
+        },
+        {
+          "dimension": "output",
+          "amount": "0.0000012",
+          "currency": "USD",
+          "unit": "output token",
+          "conditions": {}
+        },
+        {
+          "dimension": "input_cache_read",
+          "amount": "0.000000006",
+          "currency": "USD",
+          "unit": "cached input token",
+          "conditions": {}
+        }
+      ],
+      "metadata": {
+        "name": "Kimi K3.2 Flash",
+        "owned_by": "moonshotai",
+        "type": "language",
+        "context_window": 1048576,
+        "max_tokens": 943718,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "supported_specifications": [
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning_options": [
+          {
+            "type": "effort",
+            "values": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        ],
+        "zdr": "some",
         "no_training": "all"
       },
       "comparison_eligible": false
@@ -24153,11 +24287,11 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.00000004",
+          "input": "0.000000035",
           "output": "0",
           "regional": {
             "us": {
-              "input": "0.00000004"
+              "input": "0.000000035"
             }
           }
         },
@@ -24169,7 +24303,7 @@
       "rates": [
         {
           "dimension": "input",
-          "amount": "0.00000004",
+          "amount": "0.000000035",
           "currency": "USD",
           "unit": "input token",
           "conditions": {}
@@ -26702,104 +26836,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-82e39ea45f8d172c689c4366",
-      "provider": "vercel",
-      "native_id": "moonshotai/kimi-k2.7-code",
-      "kind": "model",
-      "label": "Kimi K2.7 Code",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "fast": {
-            "input": "0.0000019",
-            "input_cache_read": "0.00000038",
-            "output": "0.000008"
-          },
-          "input": "0.00000095",
-          "input_cache_read": "0.00000019",
-          "output": "0.000004"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.00000095",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.000004",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000019",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Kimi K2.7 Code",
-        "owned_by": "moonshotai",
-        "type": "language",
-        "context_window": 256000,
-        "max_tokens": 32768,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "toggle"
-          },
-          {
-            "type": "effort",
-            "values": [
-              "none",
-              "low",
-              "medium",
-              "high"
-            ]
-          }
-        ],
-        "zdr": "all",
-        "no_training": "all"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-84532f89fd91d2feff29405c",
       "provider": "vercel",
       "native_id": "alibaba/qwen3.7-flash",
@@ -28469,6 +28505,41 @@
           ],
           "output": [
             "video"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-8c217e2e5a6702d9eff7d7ab",
+      "provider": "vercel",
+      "native_id": "elevenlabs/scribe-v3-live",
+      "kind": "model",
+      "label": "Scribe v3 Live",
+      "scope": {},
+      "billing": {
+        "rules": {},
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Scribe v3 Live",
+        "owned_by": "elevenlabs",
+        "type": "transcription",
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
           ]
         },
         "zdr": "none",
@@ -32413,7 +32484,8 @@
       "scope": {},
       "billing": {
         "rules": {
-          "input": "0.00000001"
+          "input": "0.00000001",
+          "varies_by_provider": true
         },
         "currency": "USD",
         "state": "reported",
@@ -32637,7 +32709,7 @@
       "billing": {
         "rules": {
           "input": "0.00000095",
-          "input_cache_read": "0.00000016",
+          "input_cache_read": "0.00000019",
           "output": "0.000004",
           "varies_by_provider": true
         },
@@ -32663,7 +32735,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.00000016",
+          "amount": "0.00000019",
           "currency": "USD",
           "unit": "cached input token",
           "conditions": {}
@@ -32673,8 +32745,8 @@
         "name": "Kimi K2.6",
         "owned_by": "moonshotai",
         "type": "language",
-        "context_window": 262000,
-        "max_tokens": 262000,
+        "context_window": 262144,
+        "max_tokens": 262144,
         "supported_parameters": [
           "max_tokens",
           "temperature",
@@ -32694,8 +32766,7 @@
         "modalities": {
           "input": [
             "text",
-            "image",
-            "video"
+            "image"
           ],
           "output": [
             "text"
@@ -32704,6 +32775,15 @@
         "reasoning_options": [
           {
             "type": "toggle"
+          },
+          {
+            "type": "effort",
+            "values": [
+              "none",
+              "low",
+              "medium",
+              "high"
+            ]
           }
         ],
         "zdr": "some",
@@ -33266,93 +33346,6 @@
           ]
         },
         "zdr": "all",
-        "no_training": "all"
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "vercel-a46ed81b22e4cf3019a5cba5",
-      "provider": "vercel",
-      "native_id": "inception/mercury-3",
-      "kind": "model",
-      "label": "Mercury 3",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.0000001",
-          "input_cache_read": "0.00000001",
-          "output": "0.00000035"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.0000001",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.00000035",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000001",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Mercury 3",
-        "owned_by": "inception",
-        "type": "language",
-        "context_window": 1000000,
-        "max_tokens": 131072,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "effort",
-            "values": [
-              "instant",
-              "low",
-              "medium",
-              "high"
-            ]
-          }
-        ],
-        "zdr": "none",
         "no_training": "all"
       },
       "comparison_eligible": false
@@ -34307,7 +34300,7 @@
         "owned_by": "zai",
         "type": "language",
         "context_window": 1000000,
-        "max_tokens": 1000000,
+        "max_tokens": 131072,
         "supported_parameters": [
           "max_tokens",
           "temperature",
@@ -36217,6 +36210,41 @@
         },
         "zdr": "none",
         "no_training": "all"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-afc8eb9229a40dab525c05e0",
+      "provider": "vercel",
+      "native_id": "assemblyai/stt-3.7-realtime",
+      "kind": "model",
+      "label": "STT-3.7 Realtime",
+      "scope": {},
+      "billing": {
+        "rules": {},
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "STT-3.7 Realtime",
+        "owned_by": "assemblyai",
+        "type": "transcription",
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
       },
       "comparison_eligible": false
     },
@@ -40961,6 +40989,41 @@
           ],
           "output": [
             "audio"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
+      "id": "vercel-c66a44ff70856f1f8f0df10a",
+      "provider": "vercel",
+      "native_id": "assemblyai/stt-3.7-realtime-agent",
+      "kind": "model",
+      "label": "STT-3.7 Realtime Agent",
+      "scope": {},
+      "billing": {
+        "rules": {},
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "STT-3.7 Realtime Agent",
+        "owned_by": "assemblyai",
+        "type": "transcription",
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
           ]
         },
         "zdr": "none",
@@ -45800,6 +45863,41 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-e0d4b757a3ff006b5b0f3acc",
+      "provider": "vercel",
+      "native_id": "assemblyai/universal-3.6-pro-realtime",
+      "kind": "model",
+      "label": "Universal-3.6 Pro Realtime",
+      "scope": {},
+      "billing": {
+        "rules": {},
+        "currency": "USD",
+        "state": "native_rules_only",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway catalog, not a selected upstream route"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Universal-3.6 Pro Realtime",
+        "owned_by": "assemblyai",
+        "type": "transcription",
+        "supported_specifications": [
+          "v4"
+        ],
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "zdr": "none",
+        "no_training": "none"
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-e2458dcfe7f6f44db22f338c",
       "provider": "vercel",
       "native_id": "openai/gpt-image-2.5-flare",
@@ -46317,6 +46415,56 @@
       "comparison_eligible": false
     },
     {
+      "id": "vercel-e478fe758a1f2d303d245c0f",
+      "provider": "vercel",
+      "native_id": "vercel/auto",
+      "kind": "model",
+      "label": "Auto",
+      "scope": {},
+      "billing": {
+        "rules": null,
+        "currency": null,
+        "state": "source_native_or_unpriced",
+        "unknown_price_dimensions": [],
+        "source_scope": "advertised gateway router; billed by routed member model, not a fixed catalog rate"
+      },
+      "rates": [],
+      "metadata": {
+        "name": "Auto",
+        "owned_by": "vercel",
+        "type": "language",
+        "context_window": 872000,
+        "max_tokens": 128000,
+        "supported_parameters": [
+          "max_tokens",
+          "stop",
+          "tools",
+          "tool_choice",
+          "reasoning",
+          "include_reasoning",
+          "response_format",
+          "structured_outputs"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "kind": "router",
+        "models": [
+          "google/gemini-4-neon",
+          "openai/gpt-6.2-sol",
+          "google/gemini-helium"
+        ]
+      },
+      "comparison_eligible": false
+    },
+    {
       "id": "vercel-e48293dfa066b83337a54160",
       "provider": "vercel",
       "native_id": "anthropic/claude-opus-4.8",
@@ -46325,12 +46473,6 @@
       "scope": {},
       "billing": {
         "rules": {
-          "fast": {
-            "input": "0.00001",
-            "input_cache_read": "0.000001",
-            "input_cache_write": "0.0000125",
-            "output": "0.00005"
-          },
           "input": "0.000005",
           "input_cache_read": "0.0000005",
           "input_cache_write": "0.00000625",
@@ -46343,12 +46485,6 @@
               "output": "0.0000275"
             },
             "us": {
-              "fast": {
-                "input": "0.000011",
-                "input_cache_read": "0.0000011",
-                "input_cache_write": "0.00001375",
-                "output": "0.000055"
-              },
               "input": "0.0000055",
               "input_cache_read": "0.00000055",
               "input_cache_write": "0.000006875",
@@ -48316,8 +48452,8 @@
         "name": "Gemini 4 Neon (Fast)",
         "owned_by": "google",
         "type": "language",
-        "context_window": 1000000,
-        "max_tokens": 1000000,
+        "context_window": 1048576,
+        "max_tokens": 1048576,
         "supported_parameters": [
           "max_tokens",
           "temperature",
@@ -48381,7 +48517,6 @@
         "owned_by": "elevenlabs",
         "type": "transcription",
         "supported_specifications": [
-          "v3",
           "v4"
         ],
         "modalities": {
@@ -48730,7 +48865,7 @@
             },
             "eu": {
               "input": "0.00000154",
-              "input_cache_read": "0.000000154",
+              "input_cache_read": "0.000000198",
               "output": "0.00000484"
             },
             "us": {
@@ -49499,8 +49634,8 @@
         "name": "Gemini 4 Neon",
         "owned_by": "google",
         "type": "language",
-        "context_window": 1000000,
-        "max_tokens": 1000000,
+        "context_window": 1048576,
+        "max_tokens": 1048576,
         "supported_parameters": [
           "max_tokens",
           "temperature",
@@ -51448,99 +51583,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "vercel-fda6f5d4b4279801192f642a",
-      "provider": "vercel",
-      "native_id": "moonshotai/kimi-k2.7-code-highspeed",
-      "kind": "model",
-      "label": "Kimi K2.7 Code High Speed",
-      "scope": {},
-      "billing": {
-        "rules": {
-          "input": "0.0000019",
-          "input_cache_read": "0.00000038",
-          "output": "0.000008"
-        },
-        "currency": "USD",
-        "state": "reported",
-        "unknown_price_dimensions": [],
-        "source_scope": "advertised gateway catalog, not a selected upstream route"
-      },
-      "rates": [
-        {
-          "dimension": "input",
-          "amount": "0.0000019",
-          "currency": "USD",
-          "unit": "input token",
-          "conditions": {}
-        },
-        {
-          "dimension": "output",
-          "amount": "0.000008",
-          "currency": "USD",
-          "unit": "output token",
-          "conditions": {}
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.00000038",
-          "currency": "USD",
-          "unit": "cached input token",
-          "conditions": {}
-        }
-      ],
-      "metadata": {
-        "name": "Kimi K2.7 Code High Speed",
-        "owned_by": "moonshotai",
-        "type": "language",
-        "context_window": 262144,
-        "max_tokens": 32768,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "reasoning",
-          "include_reasoning",
-          "response_format",
-          "structured_outputs"
-        ],
-        "supported_specifications": [
-          "v2",
-          "v3",
-          "v4"
-        ],
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "reasoning_options": [
-          {
-            "type": "toggle"
-          },
-          {
-            "type": "effort",
-            "values": [
-              "none",
-              "low",
-              "medium",
-              "high"
-            ]
-          }
-        ],
-        "zdr": "all",
-        "no_training": "all"
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "vercel-feebae25363b64768cc7c8d6",
       "provider": "vercel",
       "native_id": "elevenlabs/eleven-flash-v2.5",
@@ -51725,14 +51767,14 @@
   "billing_notes": [
     "Public gateway catalog, all exposed modalities and billing rules. Provider-dependent and regional pricing remain explicit; not proof of a selected upstream route."
   ],
-  "catalog_sha256": "b70155cf185ba7c0f8753168c2467153d935f13f7718409e47def3032d460006",
-  "revision": 88,
-  "changed_at": "2026-12-23T13:49:45Z",
+  "catalog_sha256": "e046974088018f669d5cff631d6ea7383793f124e71e1a697666e8ab49438f8f",
+  "revision": 89,
+  "changed_at": "2026-12-30T06:50:30Z",
   "source_url": "https://ai-gateway.vercel.sh/v1/models",
   "source_urls": [
     "https://ai-gateway.vercel.sh/v1/models"
   ],
-  "source_sha256": "b831866ea0bc6291fbed6b651ea4b237d712a1b4f7bc52c82d24791384ea715a",
+  "source_sha256": "d08a5a298d6e2be52967b8ad8e2f98b15e61822625dbcf8afc81ac3816406873",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
