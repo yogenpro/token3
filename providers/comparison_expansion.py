@@ -323,18 +323,79 @@ def snowflake_availability_stages(witness, mids):
     return stages
 
 
+def snowflake_has_six_column_header(page):
+    stacked = re.compile(
+        r'\s*Snowflake-managed compute \(AI Credits per one million Tokens\)[ \t]*\n'
+        r'[ \t]*Model[ \t]+Cache Write[ \t]+Cache Write[ \t]*\n'
+        r'[ \t]*Input[ \t]+Output[ \t]+Cache Write[ \t]+\(5-minute\)[ \t]+\(60-minute\)[ \t]+Cache Read[ \t]*\n'
+    )
+    if stacked.match(page):
+        return True
+    inline = re.compile(
+        r'\s*Snowflake-managed compute \(AI Credits per one million Tokens\)[ \t]*\n'
+        r'([ \t]*Model[ \t]+Input[ \t]+Output[ \t]+Cache Write[ \t]+Cache Write[ \t]+Cache Write[ \t]+Cache Read[ \t]*)\n'
+        r'([ \t]*\(5-minute\)[ \t]+\(60-minute\)[ \t]*)\n'
+    ).match(page)
+    if not inline:
+        return False
+    line1, line2 = inline.group(1), inline.group(2)
+    writes = [m.span() for m in re.finditer(r'Cache Write', line1)]
+    read = re.search(r'Cache Read', line1)
+    m5 = re.search(r'\(5-minute\)', line2)
+    m60 = re.search(r'\(60-minute\)', line2)
+    if len(writes) != 3 or not (read and m5 and m60):
+        return False
+    # Require (5-minute) and (60-minute) to align directly under the 2nd and 3rd Cache Write columns.
+    (_, cw1_end), (cw2_start, cw2_end), (cw3_start, cw3_end) = writes
+    return (
+        cw1_end < m5.start() < cw2_end and cw2_start < m5.end()
+        and cw2_end < m60.start() < cw3_end and cw3_start < m60.end() < read.start()
+    )
+
+
+def snowflake_has_previews_clause(pdf):
+    pages = pdf.get('pages', [])
+    all_text = '\n'.join(p['text'] for p in pages)
+    if re.search(
+        r'Service\s+Consumption\s+Table\s+applies\s+to\s+Previews,\s+provided\s+that\s+'
+        r'Previews\s+may\s+be\s+subject\s+to\s+different\s+pricing',
+        all_text,
+    ):
+        return True
+    # When the sentence wraps across a page break, allow only numbered bottom-of-page
+    # footnotes and the page number before the continuation on the next consecutive page.
+    prefix = re.compile(r'Service\s+Consumption\s+Table\s+applies\s+to\s+Previews,\s+provided\s+that[ \t]*$')
+    suffix = re.compile(r'^\s*Previews\s+may\s+be\s+subject\s+to\s+different\s+pricing\b')
+    for prev, nxt in zip(pages, pages[1:]):
+        if nxt.get('page') != prev.get('page', -10) + 1 or not suffix.match(nxt['text']):
+            continue
+        lines = prev['text'].splitlines()
+        match_idx = next((i for i, line in enumerate(lines) if prefix.search(line)), None)
+        if match_idx is None:
+            continue
+        tail_lines = lines[match_idx + 1:]
+        while tail_lines and not tail_lines[-1].strip():
+            tail_lines.pop()
+        if tail_lines and tail_lines[-1].strip() == str(prev.get('page')):
+            tail_lines.pop()
+        remainder = '\n'.join(tail_lines).strip()
+        if not remainder:
+            return True
+        paragraphs = [p.strip() for p in re.split(r'\n[ \t]*\n', remainder) if p.strip()]
+        if paragraphs and all(re.match(r'^\d+[ \t]+\S', p) for p in paragraphs):
+            return True
+    return False
+
+
 def snowflake_quotes(payload, aliases, source):
     pdf = payload.get('pdf_document') or {}
     all_text = '\n'.join(p['text'] for p in pdf.get('pages', []))
     table_pages = snowflake_table_6b_pages(pdf)
     headers_4 = re.compile(r'\s*Model[ \t]+Snowflake-managed compute \(AI Credits per one million Tokens\)'
                            r'\s*Input[ \t]+Output[ \t]+Cache Write[ \t]+Cache Read[ \t]*\n')
-    headers_6 = re.compile(r'\s*Snowflake-managed compute \(AI Credits per one million Tokens\)[ \t]*\n'
-                           r'[ \t]*Model[ \t]+Cache Write[ \t]+Cache Write[ \t]*\n'
-                           r'[ \t]*Input[ \t]+Output[ \t]+Cache Write[ \t]+\(5-minute\)[ \t]+\(60-minute\)[ \t]+Cache Read[ \t]*\n')
     if all(headers_4.match(page) for page in table_pages):
         split_cache_writes = False
-    elif all(headers_6.match(page) for page in table_pages):
+    elif all(snowflake_has_six_column_header(page) for page in table_pages):
         split_cache_writes = True
     else:
         raise ValueError("Snowflake credit unit/columns changed")
@@ -365,7 +426,7 @@ def snowflake_quotes(payload, aliases, source):
         raise ValueError("Snowflake model footnote 5 requires new review")
     stages = {}
     if bare_mids:
-        if not re.search(r'Service\s+Consumption\s+Table\s+applies\s+to\s+Previews,\s+provided\s+that\s+Previews\s+may\s+be\s+subject\s+to\s+different\s+pricing', all_text):
+        if not snowflake_has_previews_clause(pdf):
             raise ValueError("Snowflake general Previews clause requires new review")
         stages = snowflake_availability_stages(payload.get('model_availability'), bare_mids)
     records = []
