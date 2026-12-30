@@ -96,9 +96,11 @@ def vercel_quotes(payload, aliases, source):
         model_id = model.get("id")
         if model_id not in aliases:
             continue
-        if model.get("type") != "language":
+        if model.get("type") != "language" or model.get("kind") == "router":
             raise ValueError("Reviewed gateway identity changed modality")
-        pricing = model["pricing"]
+        pricing = model.get("pricing")
+        if not isinstance(pricing, dict):
+            raise ValueError("Reviewed gateway model pricing must be an object")
         scope_unverified = model_id in UNREVIEWED_VERCEL_SCOPES or bool(set(pricing) - VERCEL_COMPONENTS)
         if any(value not in (None, "USD") for value in (payload["catalog"].get("currency"), model.get("currency"), pricing.get("currency"))):
             raise ValueError("Gateway quote currency changed from the reviewed USD basis")

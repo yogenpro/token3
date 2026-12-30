@@ -30,13 +30,18 @@ The Vercel operator decisions exclude exact IDs from current reviewed quotes,
 completeness requirements and comparisons. The November 14 decision covers
 `nvidia/nemotron-3-nano-30b-a3b`. The November 19 decision covers
 `inception/mercury-2`, `inception/mercury-2.5` and `minimax/minimax-m2`. The
-December 22 decision covers `minimax/minimax-m2.7`. All other bindings remain
-required. Original quotes, history, native evidence and availability flags stay
-retained. Reappearance requires separate source review, and other billing
-sources are unaffected. See the
+December 22 decision covers `minimax/minimax-m2.7`. The December 30 decision
+covers `inception/mercury-3` and `moonshotai/kimi-k2.7-code`. Vercel `kind: "router"`
+catalog entries (such as `vercel/auto`) that omit `pricing` normalize strictly
+as unpriced native-only records (`rates: []`, `comparison_eligible: false`),
+while non-router rows and reviewed quotes still fail closed. All 38 remaining
+tracked Vercel bindings remain required. Original quotes, history, native
+evidence and availability flags stay retained. Reappearance requires separate
+source review, and other billing sources are unaffected. See the
 [November 14](pricing-sources.md#november-14-vercel-source-conflict-issue-38),
-[November 19](pricing-sources.md#november-19-collection-investigation-issue-46)
-and [December 22](pricing-sources.md#december-22-collection-investigation-issues-106-through-111)
+[November 19](pricing-sources.md#november-19-collection-investigation-issue-46),
+[December 22](pricing-sources.md#december-22-collection-investigation-issues-106-through-111)
+and [December 30](pricing-sources.md#december-30-collection-investigation-issues-117-through-128)
 investigations.
 
 The November 20 xAI approval excludes only `grok-build-0.1` from current
@@ -90,6 +95,15 @@ witness contributes to the capture hash, `source_urls` and transient
 diagnostics while `pricing.md` and the Consumption PDF continue to supply the
 native catalog. See the
 [December 16 investigation](pricing-sources.md#december-16-collection-investigation-issues-96-through-99).
+
+The December 30 approval excludes exact `solar-mini4-260922` from Upstage direct
+quotes, completeness checks and comparisons after reaching its documented
+December 30, 2026 (KST) deprecation date (while unpinned `solar-mini-4` /
+`solar-mini4` aliases route to the separate `solar-mini-4-5` model). Original
+identity, prices, history, native evidence and availability flags remain
+retained, and `solar-pro4-260806` remains required and quarantined
+(`pricing_scope_unverified`). Resumption requires separate source review. See the
+[December 30 investigation](pricing-sources.md#december-30-collection-investigation-issues-117-through-128).
 
 DeepSeek validates a complete transposed model table, exact model columns, versions and six peak/off-peak token components before accepting a source. Tool-only/partial pages fail closed. Additional native model records preserve the explicit rates, served version, original context strings, UTC peak schedule and Chinese-public-holiday exception; all original document rows remain. These native records are not reviewed quotes, aliases, a holiday calendar or inferred currently applicable rates. A separate reviewed adapter now emits exact served-version quotes for explicitly selected peak/off-peak scenarios; its request uses the canonical trailing-slash pricing URL while the historic native document identity remains unchanged. New records start at their real next collection; no prior change/observation is backfilled.
 

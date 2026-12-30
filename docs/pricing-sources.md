@@ -466,6 +466,71 @@ while preserving all five last-good Perplexity quotes and valid native evidence.
   evidence and SHA-256 provenance are in
   [`tests/fixtures/issues-113-115/manifest.json`](../tests/fixtures/issues-113-115/manifest.json).
 
+### December 30 collection investigation (issues #117 through #128)
+
+Daily collection runs from December 24 through December 29
+([51598755932](https://github.com/yogenpro/token3/actions/runs/51598755932/attempts/1),
+[51794573800](https://github.com/yogenpro/token3/actions/runs/51794573800/attempts/1),
+[51951516181](https://github.com/yogenpro/token3/actions/runs/51951516181/attempts/1),
+[52114171659](https://github.com/yogenpro/token3/actions/runs/52114171659/attempts/1),
+[52338896156](https://github.com/yogenpro/token3/actions/runs/52338896156/attempts/1)
+and
+[52547181206](https://github.com/yogenpro/token3/actions/runs/52547181206/attempts/1))
+retained all last-good reviewed observations across Vercel AI Gateway and
+Upstage while preserving valid native evidence (Perplexity recovered after the
+December 23 repair and succeeded in the December 28 and 29 runs).
+
+- **Vercel AI Gateway (native router repair + operator policy approval):**
+  Vercel's [public pricing API](https://ai-gateway.vercel.sh/v1/models) (574
+  models) added the `vercel/auto` meta-router (`"kind": "router"`, routing to
+  `google/gemini-4-neon`, `openai/gpt-6.2-sol` and `google/gemini-helium`),
+  which omits the `pricing` object; its
+  [official model page](https://vercel.com/ai-gateway/models/vercel/auto)
+  explains that callers pay for the answering member model and any decision
+  call. `scripts/extended_inventory.py` previously required an object `pricing`
+  field on every gateway row. It now accepts omitted `pricing` strictly for
+  Vercel `kind: "router"` rows that publish a nonempty string `models` list,
+  normalizing them as unpriced native-only records (`rates: []`,
+  `billing.rules: null`, `billing.currency: null`,
+  `billing.state: "source_native_or_unpriced"`, `comparison_eligible: false`,
+  preserving `metadata.kind` and `metadata.models`) while continuing to fail
+  closed on missing or malformed `pricing` for non-router rows, OpenRouter rows,
+  or reviewed quotes (`providers/reviewed_inventory.py`). Separately, the same
+  574-model API listing and documented
+  [per-model endpoints route](https://vercel.com/docs/ai-gateway/sdks-and-apis/rest-api#get-model-endpoints)
+  omitted `inception/mercury-3` and `moonshotai/kimi-k2.7-code` (both returning
+  HTTP 404 `model_not_found`): `moonshotai/kimi-k2.7-code`'s
+  [Vercel model page](https://vercel.com/ai-gateway/models/moonshotai/kimi-k2.7-code)
+  still advertises pricing (while DeepInfra and Moonshot AI direct track it
+  independently), whereas `inception/mercury-3`'s Vercel model page returns
+  HTTP 404 and no `inception/*` entries remain in Vercel's API while
+  [Inception Labs' official models page](https://docs.inceptionlabs.ai/get-started/models)
+  still lists Mercury 3 directly. On December 30, the operator approved adding
+  exact `inception/mercury-3` and `moonshotai/kimi-k2.7-code` to
+  `config/provider_policies.json` alongside the five prior Vercel exclusions.
+  All 38 remaining tracked Vercel models (68 active offerings) stay required and
+  parse cleanly. Original identities, quotes, native evidence, history and
+  availability flags stay retained; vendor retirement remains unconfirmed, and
+  reappearance requires separate source review.
+- **Upstage (December 30 KST sunset operator policy approval):** On
+  December 29 `15:01 UTC` (December 30 `00:01 KST`), Upstage's collector tripped
+  its planned `UPSTAGE_MINI_SUNSET` fail-closed guard for `solar-mini4-260922`.
+  Upstage's [model directory](https://console.upstage.ai/docs/models.md) now
+  lists `Solar Pro 4` and `Solar Mini 4.5` without `Solar Mini 4`, and its
+  [version history](https://console.upstage.ai/docs/models/history.md) and
+  [Solar Mini 4 model page](https://console.upstage.ai/docs/models/solar-mini-4.md)
+  state that `solar-mini-4-260922` (including legacy name `solar-mini4-260922`)
+  is fully deprecated on **December 30, 2026 (KST)** with requests returning an
+  error after that date while unpinned aliases route to the separate
+  `solar-mini-4-5` model. On December 30, the operator approved adding exact
+  `solar-mini4-260922` to `config/provider_policies.json`. Original identity,
+  quote, history, native evidence and availability flags remain retained;
+  `solar-pro4-260806` remains required and quarantined
+  (`pricing_scope_unverified: true`) at its unchanged USD list rates. Resumption
+  requires separate source review. Bounded public regression excerpts and
+  SHA-256 provenance are in
+  [`tests/fixtures/issues-117-128/manifest.json`](../tests/fixtures/issues-117-128/manifest.json).
+
 ### OpenRouter public catalog availability
 
 The [official Models guide](https://openrouter.ai/docs/guides/overview/models)

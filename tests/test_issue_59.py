@@ -112,15 +112,16 @@ class Issue59PricingTests(unittest.TestCase):
 
     def test_upstage_collects_existing_list_rates_with_scope_unverified(self):
         original = payload('upstage')
-        old = coverage_quotes('upstage', original, self.aliases)
-        urls = json.loads((CAPTURES / 'manifest.json').read_text())
-        responses = {doc['source_url']: doc['body'] for doc in original['documents']}
-        for filename in ('upstage-pro.md', 'upstage-mini.md', 'upstage-chat.md'):
-            responses[urls[filename]['url']] = (CAPTURES / filename).read_text()
-        with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
-                patch('providers.coverage_expansion.datetime') as clock:
-            clock.now.return_value = datetime(2026, 11, 24)
-            result = PUBLIC_SOURCES['upstage'].collect(self.aliases)
+        with patch.dict(POLICIES, {'upstage': {}}):
+            old = coverage_quotes('upstage', original, self.aliases)
+            urls = json.loads((CAPTURES / 'manifest.json').read_text())
+            responses = {doc['source_url']: doc['body'] for doc in original['documents']}
+            for filename in ('upstage-pro.md', 'upstage-mini.md', 'upstage-chat.md'):
+                responses[urls[filename]['url']] = (CAPTURES / filename).read_text()
+            with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
+                    patch('providers.coverage_expansion.datetime') as clock:
+                clock.now.return_value = datetime(2026, 11, 24)
+                result = PUBLIC_SOURCES['upstage'].collect(self.aliases)
         self.assertIsNone(result.parse_error)
         self.assertFalse(result.authoritative_catalog)
         self.assertEqual(set(result.source_urls), set(responses))
@@ -154,16 +155,17 @@ class Issue59PricingTests(unittest.TestCase):
             doc['body'] = documents.get(doc['source_url'], doc['body'])
         witness = urls['upstage-chat.md']['url']
         data['documents'].append({'source_url': witness, 'body': documents[witness]})
-        for old, new in [
-            ('They continue to work', 'They have been retired'),
-            ('### solar-pro-4-260806 (Alias: solar-pro-4)', '### solar-pro-4-261124 (Alias: solar-pro-4)'),
-            ('## List price', '## Planning price'),
-            ('cached per 1M tokens.', 'cached per 1K tokens.'),
-        ]:
-            broken = {'documents': [dict(doc, body=doc['body'].replace(old, new)) for doc in data['documents']]}
-            self.assertNotEqual(broken['documents'], data['documents'])
-            with self.subTest(changed=old), self.assertRaises(ValueError):
-                coverage_quotes('upstage', broken, self.aliases)
-        # Reverting to the old documented layout does not resume estimates.
-        self.assertTrue(all(r['pricing_scope_unverified']
-                            for r in coverage_quotes('upstage', payload('upstage'), self.aliases)))
+        with patch.dict(POLICIES, {'upstage': {}}):
+            for old, new in [
+                ('They continue to work', 'They have been retired'),
+                ('### solar-pro-4-260806 (Alias: solar-pro-4)', '### solar-pro-4-261124 (Alias: solar-pro-4)'),
+                ('## List price', '## Planning price'),
+                ('cached per 1M tokens.', 'cached per 1K tokens.'),
+            ]:
+                broken = {'documents': [dict(doc, body=doc['body'].replace(old, new)) for doc in data['documents']]}
+                self.assertNotEqual(broken['documents'], data['documents'])
+                with self.subTest(changed=old), self.assertRaises(ValueError):
+                    coverage_quotes('upstage', broken, self.aliases)
+            # Reverting to the old documented layout does not resume estimates.
+            self.assertTrue(all(r['pricing_scope_unverified']
+                                for r in coverage_quotes('upstage', payload('upstage'), self.aliases)))

@@ -9,6 +9,7 @@ from unittest.mock import patch
 from providers.coverage_expansion import PUBLIC_SOURCES
 from providers.coverage_quotes import UPSTAGE_COMPATIBILITY, UPSTAGE_VERSION_HISTORY, reviewed_quotes
 from providers.expanded import INVENTORY_PROVIDERS
+from providers.policy import POLICIES
 from providers.reviewed_inventory import reviewed_quotes as expanded_quotes
 from scripts.catalog_inventory import normalize_inventory
 from scripts.normalize import catalog
@@ -68,38 +69,39 @@ class CollectionIssue74Tests(unittest.TestCase):
     def test_upstage_keeps_exact_dated_snapshots_after_mini_alias_redirect(self):
         source = PUBLIC_SOURCES['upstage']
         earlier = payload('upstage')
-        expected = reviewed_quotes('upstage', earlier, self.aliases)
-        responses = {doc['source_url']: doc['body'] for doc in earlier['documents']}
-        responses.update({
-            source.documents[2]: (FIXTURES / 'issue-59/upstage-pro.md').read_text(),
-            source.documents[3]: (CURRENT / 'upstage-mini.md').read_text(),
-            UPSTAGE_COMPATIBILITY: (CURRENT / 'upstage-chat.md').read_text(),
-            UPSTAGE_VERSION_HISTORY: (FIXTURES / 'issues-69-70/upstage-history.md').read_text(),
-        })
-        with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
-                patch('providers.coverage_expansion.datetime') as clock:
-            clock.now.return_value = datetime(2026, 12, 4)
-            current = source.collect(self.aliases)
-            clock.now.return_value = datetime(2026, 12, 30)
-            sunset = source.collect(self.aliases)
-        self.assertIsNone(current.parse_error)
-        self.assertCountEqual(current.records, expected)
-        self.assertTrue(all(row['pricing_scope_unverified'] for row in current.records))
-        self.assertEqual(set(current.source_urls), set(responses))
-        self.assertIn('announced sunset', sunset.parse_error)
-        self.assertEqual(sunset.records, [])
+        with patch.dict(POLICIES, {'upstage': {}}):
+            expected = reviewed_quotes('upstage', earlier, self.aliases)
+            responses = {doc['source_url']: doc['body'] for doc in earlier['documents']}
+            responses.update({
+                source.documents[2]: (FIXTURES / 'issue-59/upstage-pro.md').read_text(),
+                source.documents[3]: (CURRENT / 'upstage-mini.md').read_text(),
+                UPSTAGE_COMPATIBILITY: (CURRENT / 'upstage-chat.md').read_text(),
+                UPSTAGE_VERSION_HISTORY: (FIXTURES / 'issues-69-70/upstage-history.md').read_text(),
+            })
+            with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
+                    patch('providers.coverage_expansion.datetime') as clock:
+                clock.now.return_value = datetime(2026, 12, 4)
+                current = source.collect(self.aliases)
+                clock.now.return_value = datetime(2026, 12, 30)
+                sunset = source.collect(self.aliases)
+            self.assertIsNone(current.parse_error)
+            self.assertCountEqual(current.records, expected)
+            self.assertTrue(all(row['pricing_scope_unverified'] for row in current.records))
+            self.assertEqual(set(current.source_urls), set(responses))
+            self.assertIn('announced sunset', sunset.parse_error)
+            self.assertEqual(sunset.records, [])
 
-        native, _ = normalize_inventory('upstage', current.source_payload, current.source_kind)
-        self.assertTrue(all(row['scope']['source_url'] != UPSTAGE_VERSION_HISTORY for row in native['records']))
-        capture = json.loads(current.source_payload)
-        history = capture.pop('version_history')
-        with self.assertRaisesRegex(ValueError, 'official version history witness'):
-            reviewed_quotes('upstage', capture, self.aliases)
-        capture['version_history'] = history
-        model = next(doc for doc in capture['documents'] if doc['source_url'] == source.documents[3])
-        model['body'] = model['body'].replace('### solar-mini-4-260922', '### solar-mini-4-5-261203')
-        with self.assertRaisesRegex(ValueError, 'version/alias binding changed'):
-            reviewed_quotes('upstage', capture, self.aliases)
+            native, _ = normalize_inventory('upstage', current.source_payload, current.source_kind)
+            self.assertTrue(all(row['scope']['source_url'] != UPSTAGE_VERSION_HISTORY for row in native['records']))
+            capture = json.loads(current.source_payload)
+            history = capture.pop('version_history')
+            with self.assertRaisesRegex(ValueError, 'official version history witness'):
+                reviewed_quotes('upstage', capture, self.aliases)
+            capture['version_history'] = history
+            model = next(doc for doc in capture['documents'] if doc['source_url'] == source.documents[3])
+            model['body'] = model['body'].replace('### solar-mini-4-260922', '### solar-mini-4-5-261203')
+            with self.assertRaisesRegex(ValueError, 'version/alias binding changed'):
+                reviewed_quotes('upstage', capture, self.aliases)
 
 
 if __name__ == '__main__':

@@ -109,35 +109,36 @@ class CollectionIssues69And70Tests(unittest.TestCase):
     def test_upstage_uses_pinned_snapshot_history_without_importing_the_document(self):
         source = PUBLIC_SOURCES['upstage']
         previous = payload('upstage')
-        expected = reviewed_quotes('upstage', previous, self.aliases)
-        responses = {d['source_url']: d['body'] for d in previous['documents']}
-        responses.update({
-            source.documents[2]: (FIXTURES / 'issue-59/upstage-pro.md').read_text(),
-            source.documents[3]: (FIXTURES / 'issue-59/upstage-mini.md').read_text(),
-            UPSTAGE_COMPATIBILITY: (CURRENT / 'upstage-chat.md').read_text(),
-            UPSTAGE_VERSION_HISTORY: (CURRENT / 'upstage-history.md').read_text(),
-        })
-        with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
-                patch('providers.coverage_expansion.datetime') as clock:
-            clock.now.return_value = datetime(2026, 12, 3)
-            current = source.collect(self.aliases)
-            clock.now.return_value = datetime(2026, 12, 30)
-            sunset = source.collect(self.aliases)
-        self.assertIsNone(current.parse_error)
-        self.assertCountEqual(current.records, expected)
-        self.assertTrue(all(row['pricing_scope_unverified'] for row in current.records))
-        self.assertIn(UPSTAGE_VERSION_HISTORY, current.source_urls)
-        self.assertIn('announced sunset', sunset.parse_error)
-        self.assertEqual(sunset.records, [])
-        native, _ = normalize_inventory('upstage', current.source_payload, current.source_kind)
-        self.assertTrue(all(r['scope'].get('source_url') != UPSTAGE_VERSION_HISTORY for r in native['records']))
-        capture = json.loads(current.source_payload)
-        history = capture.pop('version_history')
-        with self.assertRaisesRegex(ValueError, 'official version history witness'):
-            reviewed_quotes('upstage', capture, self.aliases, as_of=date(2026, 12, 3))
-        capture['version_history'] = dict(history, body=history['body'].replace('solar-mini4-260922', 'solar-mini4'))
-        with self.assertRaisesRegex(ValueError, 'snapshot compatibility or sunset changed'):
-            reviewed_quotes('upstage', capture, self.aliases, as_of=date(2026, 12, 3))
+        with patch.dict(POLICIES, {'upstage': {}}):
+            expected = reviewed_quotes('upstage', previous, self.aliases)
+            responses = {d['source_url']: d['body'] for d in previous['documents']}
+            responses.update({
+                source.documents[2]: (FIXTURES / 'issue-59/upstage-pro.md').read_text(),
+                source.documents[3]: (FIXTURES / 'issue-59/upstage-mini.md').read_text(),
+                UPSTAGE_COMPATIBILITY: (CURRENT / 'upstage-chat.md').read_text(),
+                UPSTAGE_VERSION_HISTORY: (CURRENT / 'upstage-history.md').read_text(),
+            })
+            with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
+                    patch('providers.coverage_expansion.datetime') as clock:
+                clock.now.return_value = datetime(2026, 12, 3)
+                current = source.collect(self.aliases)
+                clock.now.return_value = datetime(2026, 12, 30)
+                sunset = source.collect(self.aliases)
+            self.assertIsNone(current.parse_error)
+            self.assertCountEqual(current.records, expected)
+            self.assertTrue(all(row['pricing_scope_unverified'] for row in current.records))
+            self.assertIn(UPSTAGE_VERSION_HISTORY, current.source_urls)
+            self.assertIn('announced sunset', sunset.parse_error)
+            self.assertEqual(sunset.records, [])
+            native, _ = normalize_inventory('upstage', current.source_payload, current.source_kind)
+            self.assertTrue(all(r['scope'].get('source_url') != UPSTAGE_VERSION_HISTORY for r in native['records']))
+            capture = json.loads(current.source_payload)
+            history = capture.pop('version_history')
+            with self.assertRaisesRegex(ValueError, 'official version history witness'):
+                reviewed_quotes('upstage', capture, self.aliases, as_of=date(2026, 12, 3))
+            capture['version_history'] = dict(history, body=history['body'].replace('solar-mini4-260922', 'solar-mini4'))
+            with self.assertRaisesRegex(ValueError, 'snapshot compatibility or sunset changed'):
+                reviewed_quotes('upstage', capture, self.aliases, as_of=date(2026, 12, 3))
 
     def test_nebius_catalog_error_remains_a_failure(self):
         source = INVENTORY_PROVIDERS['nebius']

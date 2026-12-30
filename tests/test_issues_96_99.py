@@ -170,35 +170,36 @@ class CollectionIssues96Through99Tests(unittest.TestCase):
     def test_upstage_pro_list_price_promo_link_retains_quarantined_list_quotes(self):
         source = PUBLIC_SOURCES['upstage']
         earlier = coverage_payload('upstage')
-        expected = coverage_quotes('upstage', earlier, self.aliases)
-        pro_body = (CURRENT / 'upstage-pro.md').read_text()
-        responses = {doc['source_url']: doc['body'] for doc in earlier['documents']}
-        responses.update({
-            source.documents[2]: pro_body,
-            source.documents[3]: (FIXTURES / 'issue-74/upstage-mini.md').read_text(),
-            UPSTAGE_COMPATIBILITY: (FIXTURES / 'issue-74/upstage-chat.md').read_text(),
-            UPSTAGE_VERSION_HISTORY: (FIXTURES / 'issues-69-70/upstage-history.md').read_text(),
-        })
-        with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
-                patch('providers.coverage_expansion.datetime') as clock:
-            clock.now.return_value = datetime(2026, 12, 16)
-            current = source.collect(self.aliases)
-        self.assertIsNone(current.parse_error)
-        self.assertCountEqual(current.records, expected)
-        self.assertTrue(all(r['pricing_scope_unverified'] for r in current.records))
+        with patch.dict(POLICIES, {'upstage': {}}):
+            expected = coverage_quotes('upstage', earlier, self.aliases)
+            pro_body = (CURRENT / 'upstage-pro.md').read_text()
+            responses = {doc['source_url']: doc['body'] for doc in earlier['documents']}
+            responses.update({
+                source.documents[2]: pro_body,
+                source.documents[3]: (FIXTURES / 'issue-74/upstage-mini.md').read_text(),
+                UPSTAGE_COMPATIBILITY: (FIXTURES / 'issue-74/upstage-chat.md').read_text(),
+                UPSTAGE_VERSION_HISTORY: (FIXTURES / 'issues-69-70/upstage-history.md').read_text(),
+            })
+            with patch('providers.coverage_expansion.fetch_text', side_effect=responses.__getitem__), \
+                    patch('providers.coverage_expansion.datetime') as clock:
+                clock.now.return_value = datetime(2026, 12, 16)
+                current = source.collect(self.aliases)
+            self.assertIsNone(current.parse_error)
+            self.assertCountEqual(current.records, expected)
+            self.assertTrue(all(r['pricing_scope_unverified'] for r in current.records))
 
-        capture = json.loads(current.source_payload)
-        for label, mutate in [
-            ('unexpected promo link host', lambda text: text.replace('https://www.upstage.ai/pricing/api', 'https://example.com/pricing/api')),
-            ('unreviewed list-price prose', lambda text: text.replace('For any active promotional discounts', 'Subject to regional surcharges')),
-            ('summary exceeds list price', lambda text: text.replace('$0.15/1M tokens (Input Token)', '$0.35/1M tokens (Input Token)')),
-        ]:
-            broken = json.loads(json.dumps(capture))
-            for doc in broken['documents']:
-                if doc['source_url'] == source.documents[2]:
-                    doc['body'] = mutate(doc['body'])
-            with self.subTest(change=label), self.assertRaises(ValueError):
-                coverage_quotes('upstage', broken, self.aliases, as_of=date(2026, 12, 16))
+            capture = json.loads(current.source_payload)
+            for label, mutate in [
+                ('unexpected promo link host', lambda text: text.replace('https://www.upstage.ai/pricing/api', 'https://example.com/pricing/api')),
+                ('unreviewed list-price prose', lambda text: text.replace('For any active promotional discounts', 'Subject to regional surcharges')),
+                ('summary exceeds list price', lambda text: text.replace('$0.15/1M tokens (Input Token)', '$0.35/1M tokens (Input Token)')),
+            ]:
+                broken = json.loads(json.dumps(capture))
+                for doc in broken['documents']:
+                    if doc['source_url'] == source.documents[2]:
+                        doc['body'] = mutate(doc['body'])
+                with self.subTest(change=label), self.assertRaises(ValueError):
+                    coverage_quotes('upstage', broken, self.aliases, as_of=date(2026, 12, 16))
 
     def test_snowflake_bare_table_6b_rows_use_availability_witness_and_preserve_ids_and_rates(self):
         collector = INVENTORY_PROVIDERS['snowflake']

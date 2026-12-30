@@ -12,8 +12,11 @@ import status from '../../data/status.json';
 const data = datasetSchema.parse({ models, offerings, prices, history, changes, status });
 
 describe('bounded source operating policies', () => {
-  it('pauses the exact Vercel Nano, Mercury and MiniMax M2/M2.7 IDs, preserving other sources and models', () => {
-    const excluded = ['nvidia/nemotron-3-nano-30b-a3b', 'inception/mercury-2', 'inception/mercury-2.5', 'minimax/minimax-m2', 'minimax/minimax-m2.7'];
+  it('pauses the exact Vercel Nano, Mercury, MiniMax M2/M2.7 and Kimi K2.7 Code IDs, preserving other sources and models', () => {
+    const excluded = [
+      'nvidia/nemotron-3-nano-30b-a3b', 'inception/mercury-2', 'inception/mercury-2.5',
+      'minimax/minimax-m2', 'minimax/minimax-m2.7', 'inception/mercury-3', 'moonshotai/kimi-k2.7-code',
+    ];
     expect(providerPolicies.vercel).toMatchObject({ excluded_model_ids: excluded });
     for (const id of excluded) {
       expect(comparisonsPaused('vercel', id)).toBe(true);
@@ -23,7 +26,8 @@ describe('bounded source operating policies', () => {
       expect(comparisonsPaused('openrouter', id)).toBe(false);
       const rows = rankOfferings(data, id, defaultWorkload, 'all');
       expect(rows.some((r) => r.offering.provider === 'vercel')).toBe(false);
-      const otherSource = id.startsWith('nvidia/') ? 'deepinfra' : 'openrouter';
+      const otherSource = id.startsWith('nvidia/') ? 'deepinfra'
+        : id === 'moonshotai/kimi-k2.7-code' ? 'moonshot' : 'openrouter';
       // OpenRouter's retained Mercury and MiniMax offers can be inactive independently.
       // Use synthetic availability to verify this Vercel policy does not suppress another source.
       const available = { ...data, offerings: data.offerings.map((o) =>
@@ -33,7 +37,7 @@ describe('bounded source operating policies', () => {
       expect(comparisonProviders(data, new Set([id]))).not.toContain('vercel');
       expect(workloadPriceMap(data, defaultWorkload, 'all', 'all', '').find((r) => r.model.id === id)?.cells.has('vercel')).toBe(false);
     }
-    for (const id of ['nvidia/nemotron-3.5-lightning', 'inception/mercury-3', 'minimax/minimax-m2.1', 'minimax/minimax-m2.5']) {
+    for (const id of ['nvidia/nemotron-3.5-lightning', 'moonshotai/kimi-k3', 'minimax/minimax-m2.1', 'minimax/minimax-m2.5']) {
       expect(rankOfferings(data, id, defaultWorkload).some((r) => r.offering.provider === 'vercel')).toBe(true);
     }
   });
@@ -168,11 +172,29 @@ describe('bounded source operating policies', () => {
     expect(rankOfferings(data, 'openai/gpt-5.4', defaultWorkload).some((r) => r.offering.provider === 'openai')).toBe(true);
   });
 
+  it('keeps the December 30 Upstage Solar Mini 4 sunset exclusion exact and preserves Solar Pro 4', () => {
+    const id = 'solar-mini4-260922';
+    expect(providerPolicies.upstage).toMatchObject({ excluded_model_ids: [id] });
+    expect(collectionDisabled('upstage')).toBe(false);
+    expect(comparisonsPaused('upstage')).toBe(false);
+    expect(comparisonsPaused('upstage', id)).toBe(true);
+    expect(comparisonsPaused('upstage', `${id}-other`)).toBe(false);
+    expect(comparisonsPaused('upstage', 'solar-pro4-260806')).toBe(false);
+    const held = data.offerings.filter((o) => o.provider === 'upstage' && o.provider_model_id === id);
+    expect(held).toHaveLength(1);
+    expect(data.prices.some((p) => p.offering_id === held[0].id)).toBe(true);
+    expect(data.history.some((p) => p.offering_id === held[0].id)).toBe(true);
+    expect(rankOfferings(data, 'upstage/solar-mini4-260922', defaultWorkload, 'all')).toEqual([]);
+    expect(comparisonProviders(data, new Set(['upstage/solar-mini4-260922']))).not.toContain('upstage');
+    expect(rankOfferings(data, 'upstage/solar-pro4-260806', defaultWorkload).some((r) => r.offering.provider === 'upstage')).toBe(true);
+  });
+
   it('retains original prices, availability, history and explicit export policy', () => {
     const excluded = data.offerings.filter((o) => comparisonsPaused(o.provider, o.provider_model_id));
     expect(excluded.filter((o) => o.provider === 'castform')).toHaveLength(11);
     expect(excluded.filter((o) => o.provider === 'arcee')).toHaveLength(2);
-    expect(excluded.filter((o) => o.provider === 'vercel')).toHaveLength(5);
+    expect(excluded.filter((o) => o.provider === 'vercel')).toHaveLength(7);
+    expect(excluded.filter((o) => o.provider === 'upstage')).toHaveLength(1);
     for (const offering of excluded) {
       expect(data.prices.some((p) => p.offering_id === offering.id)).toBe(true);
       expect(data.history.some((p) => p.offering_id === offering.id)).toBe(true);
@@ -180,6 +202,7 @@ describe('bounded source operating policies', () => {
     const exported = JSON.parse(JSON.stringify({ ...data, provider_policies: providerPolicies }));
     expect(exported.provider_policies.castform.collection).toBe('disabled');
     expect(exported.provider_policies.arcee.excluded_model_ids).toEqual(['deepseek/deepseek-v4-pro-0813', 'zai-org/glm-5.2']);
+    expect(exported.provider_policies.upstage.excluded_model_ids).toEqual(['solar-mini4-260922']);
     expect(exported.offerings).toEqual(offerings);
     expect(exported.prices).toEqual(prices);
     expect(exported.history).toEqual(history);

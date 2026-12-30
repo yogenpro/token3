@@ -20,6 +20,16 @@ describe('native billing stays native', () => {
     expect(pricingState(r)).toBe('Currency unverified'); expect(nativeRateText(r.rates[0])).toContain('Currency unknown');
     r.rates = []; r.billing = { state: 'source_native_or_unpriced', rules: null };
     expect(pricingState(r)).toBe('Price not published'); expect(r.rates).toEqual([]);
+    const router = projectRecord({
+      id: 'vercel-router', provider: 'vercel', native_id: 'vercel/auto', kind: 'model', label: 'Auto',
+      scope: {}, billing: { rules: null, currency: null, state: 'source_native_or_unpriced', unknown_price_dimensions: [], source_scope: 'advertised gateway router; billed by routed member model, not a fixed catalog rate' },
+      rates: [], metadata: { kind: 'router', models: ['google/gemini-4-neon', 'openai/gpt-6.2-sol'] },
+    }, 'https://ai-gateway.vercel.sh/v1/models');
+    expect(router.comparison_eligible).toBe(false);
+    expect(router.rates).toEqual([]);
+    expect(pricingState(router)).toBe('Price not published');
+    expect(billingBasis(router)).toBe('Unknown');
+    expect(router.metadata.kind).toBe('router');
   });
   it('PDF evidence and unaligned source cells are not usable quotes', () => {
     const r = record(); r.kind = 'document_page'; expect(pricingState(r)).toBe('Source evidence');
