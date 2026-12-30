@@ -54,19 +54,36 @@ test('Arcee exclusions are exact, preserve other offers and explain the operator
   await expect(page.getByTestId('offering-row').filter({ hasText: 'Arcee AI' })).toBeVisible();
 });
 
-test('Vercel exact Nano, Mercury and MiniMax M2/M2.7 exclusions explain conflicting sources and preserve other quotes', async ({ page }) => {
-  for (const id of ['nvidia/nemotron-3-nano-30b-a3b', 'inception/mercury-2', 'inception/mercury-2.5', 'minimax/minimax-m2', 'minimax/minimax-m2.7']) {
+test('Vercel exact Nano, Mercury, MiniMax M2/M2.7 and Kimi K2.7 Code exclusions explain source policy and preserve other quotes', async ({ page }) => {
+  for (const id of [
+    'nvidia/nemotron-3-nano-30b-a3b', 'inception/mercury-2', 'inception/mercury-2.5',
+    'minimax/minimax-m2', 'minimax/minimax-m2.7', 'inception/mercury-3', 'moonshotai/kimi-k2.7-code',
+  ]) {
     await page.goto(`./?model=${encodeURIComponent(id)}`);
-    const notice = page.getByRole('note').filter({ hasText: 'their model pages still advertise them' });
+    const notice = page.getByRole('note').filter({ hasText: 'public pricing API and per-model endpoints omit these IDs' });
     await expect(notice).toBeVisible();
     await expect(notice).toContainText(id);
     await expect(notice).toContainText('Retirement is unconfirmed');
     await expect(page.getByTestId('offering-row').filter({ hasText: 'Vercel AI Gateway' })).toHaveCount(0);
     if (id.startsWith('nvidia/')) await expect(page.getByTestId('offering-row').filter({ hasText: 'DeepInfra' })).toBeVisible();
     if (id === 'minimax/minimax-m2.7') await expect(page.getByTestId('offering-row').filter({ hasText: 'OpenRouter' })).toBeVisible();
+    if (id === 'moonshotai/kimi-k2.7-code') {
+      await expect(page.getByTestId('offering-row').filter({ hasText: 'Moonshot AI' })).toBeVisible();
+      await expect(page.getByTestId('offering-row').filter({ hasText: 'DeepInfra' }).first()).toBeVisible();
+    }
   }
-  for (const id of ['nvidia/nemotron-3.5-lightning', 'inception/mercury-3', 'minimax/minimax-m2.1', 'minimax/minimax-m2.5']) {
+  for (const id of ['nvidia/nemotron-3.5-lightning', 'moonshotai/kimi-k3', 'minimax/minimax-m2.1', 'minimax/minimax-m2.5']) {
     await page.goto(`./?model=${encodeURIComponent(id)}`);
     await expect(page.getByTestId('offering-row').filter({ hasText: 'Vercel AI Gateway' })).toBeVisible();
   }
+});
+
+test('Upstage exact Solar Mini 4 sunset exclusion preserves Solar Pro 4 and explains the operator decision', async ({ page }) => {
+  await page.goto('./?model=upstage%2Fsolar-mini4-260922');
+  const notice = page.getByRole('note').filter({ hasText: 'solar-mini4-260922' });
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText('December 30, 2026 (KST)');
+  await expect(page.getByTestId('offering-row').filter({ hasText: 'Upstage' })).toHaveCount(0);
+  await page.goto('./?model=upstage%2Fsolar-pro4-260806');
+  await expect(page.getByTestId('offering-row').filter({ hasText: 'Upstage' })).toBeVisible();
 });

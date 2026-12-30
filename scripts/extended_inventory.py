@@ -56,13 +56,29 @@ def _gateway(provider, catalog):
     for row in _objects(catalog.get("data"), provider + " models"):
         mid = _model_id(row)
         pricing = row.get("pricing")
-        rates, unknown = _scalar_rates(pricing, units, sentinel=provider == "openrouter")
+        is_router = provider == "vercel" and row.get("kind") == "router"
+        routed = None
+        if is_router:
+            routed = row.get("models")
+            if not isinstance(routed, list) or not routed or any(not isinstance(m, str) or not m for m in routed):
+                raise ValueError("Gateway router must list nonempty target model IDs")
+        if is_router and pricing is None:
+            rates, unknown = [], []
+        else:
+            rates, unknown = _scalar_rates(pricing, units, sentinel=provider == "openrouter")
         metadata = {key: row[key] for key in ("name", "canonical_slug", "hugging_face_id", "owned_by", "type", "architecture",
                     "context_length", "context_window", "max_tokens", "top_provider", "per_request_limits", "supported_parameters",
                     "supported_specifications", "modalities", "default_parameters", "reasoning_options", "zdr", "no_training",
                     "expiration_date", "knowledge_cutoff") if key in row}
-        billing = dict(rules=pricing, currency="USD", state="dynamic_price" if unknown else "reported" if rates else "native_rules_only",
-                       unknown_price_dimensions=unknown, source_scope="advertised gateway catalog, not a selected upstream route")
+        if is_router:
+            metadata["kind"] = "router"
+            metadata["models"] = list(routed)
+        if is_router and pricing is None:
+            billing = dict(rules=None, currency=None, state="source_native_or_unpriced", unknown_price_dimensions=[],
+                           source_scope="advertised gateway router; billed by routed member model, not a fixed catalog rate")
+        else:
+            billing = dict(rules=pricing, currency="USD", state="dynamic_price" if unknown else "reported" if rates else "native_rules_only",
+                           unknown_price_dimensions=unknown, source_scope="advertised gateway catalog, not a selected upstream route")
         records.append(entry(provider, mid, "model", row.get("name") or mid, {}, billing, metadata, rates))
     return records
 

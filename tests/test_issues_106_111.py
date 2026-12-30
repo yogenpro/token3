@@ -95,7 +95,7 @@ class CollectionIssues106Through111Tests(unittest.TestCase):
                 moonshot.parse(broken, self.aliases)
 
     def test_vercel_minimax_m2_7_exclusion_is_exact_and_preserves_remaining_bindings(self):
-        self.assertEqual(excluded_model_ids('vercel'), VERCEL_EXCLUSIONS)
+        self.assertTrue(VERCEL_EXCLUSIONS <= excluded_model_ids('vercel'))
         payload = json.loads((CAPTURES / 'vercel-reviewed.json').read_text())
 
         # Without the December 22 exclusion, the live API listing fails closed on minimax/minimax-m2.7.
@@ -106,29 +106,30 @@ class CollectionIssues106Through111Tests(unittest.TestCase):
         remaining = {k: v for k, v in self.vercel_bindings.items() if k not in VERCEL_EXCLUSIONS}
         with patch.dict('providers.policy.POLICIES', {}, clear=True):
             expected = vercel_quotes(payload, remaining, VERCEL_SOURCE)
-        actual = vercel_quotes(payload, self.vercel_bindings, VERCEL_SOURCE)
-        self.assertEqual(actual, expected)
-        self.assertEqual({r['provider_model_id'] for r in actual}, set(remaining))
-        self.assertNotIn(NEW_EXCLUDED, {r['provider_model_id'] for r in actual})
+        with patch.dict(POLICIES, {'vercel': dict(POLICIES['vercel'], excluded_model_ids=sorted(VERCEL_EXCLUSIONS))}):
+            actual = vercel_quotes(payload, self.vercel_bindings, VERCEL_SOURCE)
+            self.assertEqual(actual, expected)
+            self.assertEqual({r['provider_model_id'] for r in actual}, set(remaining))
+            self.assertNotIn(NEW_EXCLUDED, {r['provider_model_id'] for r in actual})
 
-        # Reappearance in the API does not resume excluded quotes, while native evidence survives.
-        legacy = json.loads((FIXTURES / 'issue-38/vercel-reviewed.json').read_text())['catalog']['data']
-        restored = next(row for row in legacy if row['id'] == NEW_EXCLUDED)
-        with_restored = {'data': payload['catalog']['data'] + [restored]}
-        with patch('providers.expanded.fetch_text', return_value=json.dumps(with_restored)):
-            result = INVENTORY_PROVIDERS['vercel'].collect(self.aliases)
-        self.assertIsNone(result.parse_error)
-        self.assertFalse(result.authoritative_catalog)
-        self.assertEqual(result.records, actual)
-        native, _ = normalize_inventory('vercel', result.source_payload, result.source_kind)
-        self.assertIn(NEW_EXCLUDED, {row['native_id'] for row in native['records']})
-        self.assertTrue(all(row['comparison_eligible'] is False for row in native['records']))
+            # Reappearance in the API does not resume excluded quotes, while native evidence survives.
+            legacy = json.loads((FIXTURES / 'issue-38/vercel-reviewed.json').read_text())['catalog']['data']
+            restored = next(row for row in legacy if row['id'] == NEW_EXCLUDED)
+            with_restored = {'data': payload['catalog']['data'] + [restored]}
+            with patch('providers.expanded.fetch_text', return_value=json.dumps(with_restored)):
+                result = INVENTORY_PROVIDERS['vercel'].collect(self.aliases)
+            self.assertIsNone(result.parse_error)
+            self.assertFalse(result.authoritative_catalog)
+            self.assertEqual(result.records, actual)
+            native, _ = normalize_inventory('vercel', result.source_payload, result.source_kind)
+            self.assertIn(NEW_EXCLUDED, {row['native_id'] for row in native['records']})
+            self.assertTrue(all(row['comparison_eligible'] is False for row in native['records']))
 
-        # Other MiniMax/Vercel bindings remain mandatory.
-        for mid in ('minimax/minimax-m2.1', 'minimax/minimax-m2.5', 'minimax/minimax-m3', 'inception/mercury-3'):
-            without = {'catalog': {'data': [row for row in payload['catalog']['data'] if row['id'] != mid]}}
-            with self.subTest(mid=mid), self.assertRaisesRegex(ValueError, 'Tracked model.*missing.*' + mid):
-                vercel_quotes(without, self.vercel_bindings, VERCEL_SOURCE)
+            # Other MiniMax/Vercel bindings remain mandatory under the December 22 policy.
+            for mid in ('minimax/minimax-m2.1', 'minimax/minimax-m2.5', 'minimax/minimax-m3', 'inception/mercury-3'):
+                without = {'catalog': {'data': [row for row in payload['catalog']['data'] if row['id'] != mid]}}
+                with self.subTest(mid=mid), self.assertRaisesRegex(ValueError, 'Tracked model.*missing.*' + mid):
+                    vercel_quotes(without, self.vercel_bindings, VERCEL_SOURCE)
 
     def test_collection_retains_excluded_vercel_m2_7_prices_history_and_availability(self):
         payload = json.loads((CAPTURES / 'vercel-reviewed.json').read_text())['catalog']
@@ -144,28 +145,29 @@ class CollectionIssues106Through111Tests(unittest.TestCase):
             self.assertEqual(len(retained), 1)
             ids = {row['id'] for row in retained}
             old_history = read_history(root / 'price_history.csv')
-            with patch('providers.expanded.fetch_text', return_value=json.dumps(payload)):
-                self.assertEqual(run(root, ['vercel'], strict=True), 0)
-            after_offerings = json.loads((root / 'offerings.json').read_text())
-            self.assertEqual([row for row in after_offerings if row['id'] in ids], retained)
-            after_prices = json.loads((root / 'latest_prices.json').read_text())
-            self.assertEqual([row for row in after_prices if row['offering_id'] in ids],
-                             [row for row in before['latest_prices.json'] if row['offering_id'] in ids])
-            self.assertEqual(read_history(root / 'price_history.csv')[:len(old_history)], old_history)
-            after_changes = json.loads((root / 'changes.json').read_text())
-            self.assertEqual([row for row in after_changes if row['offering_id'] in ids],
-                             [row for row in before['changes.json'] if row['offering_id'] in ids])
+            with patch.dict(POLICIES, {'vercel': dict(POLICIES['vercel'], excluded_model_ids=sorted(VERCEL_EXCLUSIONS))}):
+                with patch('providers.expanded.fetch_text', return_value=json.dumps(payload)):
+                    self.assertEqual(run(root, ['vercel'], strict=True), 0)
+                after_offerings = json.loads((root / 'offerings.json').read_text())
+                self.assertEqual([row for row in after_offerings if row['id'] in ids], retained)
+                after_prices = json.loads((root / 'latest_prices.json').read_text())
+                self.assertEqual([row for row in after_prices if row['offering_id'] in ids],
+                                 [row for row in before['latest_prices.json'] if row['offering_id'] in ids])
+                self.assertEqual(read_history(root / 'price_history.csv')[:len(old_history)], old_history)
+                after_changes = json.loads((root / 'changes.json').read_text())
+                self.assertEqual([row for row in after_changes if row['offering_id'] in ids],
+                                 [row for row in before['changes.json'] if row['offering_id'] in ids])
 
-            # An unrelated missing binding still fails strictly and preserves last-good files.
-            last_good = {name: (root / name).read_bytes() for name in ('offerings.json', 'latest_prices.json', 'price_history.csv')}
-            incomplete = copy.deepcopy(payload)
-            incomplete['data'].pop(0)
-            with patch('providers.expanded.fetch_text', return_value=json.dumps(incomplete)):
-                self.assertEqual(run(root, ['vercel'], strict=True), 1)
-            for name, raw in last_good.items():
-                self.assertEqual((root / name).read_bytes(), raw)
-            state = next(p for p in json.loads((root / 'status.json').read_text())['providers'] if p['id'] == 'vercel')
-            self.assertEqual(state['state'], 'error')
+                # An unrelated missing binding still fails strictly and preserves last-good files.
+                last_good = {name: (root / name).read_bytes() for name in ('offerings.json', 'latest_prices.json', 'price_history.csv')}
+                incomplete = copy.deepcopy(payload)
+                incomplete['data'].pop(0)
+                with patch('providers.expanded.fetch_text', return_value=json.dumps(incomplete)):
+                    self.assertEqual(run(root, ['vercel'], strict=True), 1)
+                for name, raw in last_good.items():
+                    self.assertEqual((root / name).read_bytes(), raw)
+                state = next(p for p in json.loads((root / 'status.json').read_text())['providers'] if p['id'] == 'vercel')
+                self.assertEqual(state['state'], 'error')
 
 
 if __name__ == '__main__':

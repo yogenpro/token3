@@ -14,8 +14,16 @@
     "reason": "Arcee's deepseek/deepseek-v4-pro-0813 and zai-org/glm-5.2 quotes are excluded by operator decision (2026-11-13) after disappearing from its pricing document. Possible retirement is unconfirmed. Other tracked Arcee quotes remain required; excluded identities, prices, native evidence and history are retained. Resumption requires separate review."
   },
   "vercel": {
-    "excluded_model_ids": ["nvidia/nemotron-3-nano-30b-a3b", "inception/mercury-2", "inception/mercury-2.5", "minimax/minimax-m2", "minimax/minimax-m2.7"],
-    "reason": "Vercel's exact nvidia/nemotron-3-nano-30b-a3b (2026-11-14), inception/mercury-2, inception/mercury-2.5, minimax/minimax-m2 (2026-11-19) and minimax/minimax-m2.7 (2026-12-22) quotes are excluded by operator decision. The public pricing API omits these IDs while their model pages still advertise them. Retirement is unconfirmed. Other tracked Vercel quotes remain required. Original identities, prices, native evidence, history and availability flags are retained. Resumption requires separate source review, even if an ID reappears."
+    "excluded_model_ids": [
+      "nvidia/nemotron-3-nano-30b-a3b",
+      "inception/mercury-2",
+      "inception/mercury-2.5",
+      "minimax/minimax-m2",
+      "minimax/minimax-m2.7",
+      "inception/mercury-3",
+      "moonshotai/kimi-k2.7-code"
+    ],
+    "reason": "Vercel's exact nvidia/nemotron-3-nano-30b-a3b (2026-11-14), inception/mercury-2, inception/mercury-2.5, minimax/minimax-m2 (2026-11-19), minimax/minimax-m2.7 (2026-12-22), inception/mercury-3 and moonshotai/kimi-k2.7-code (2026-12-30) quotes are excluded by operator decision. The public pricing API and per-model endpoints omit these IDs; Vercel model pages still advertise the other six while inception/mercury-3's Vercel page returns 404 (Inception Labs still lists Mercury 3 directly). Retirement is unconfirmed. Other tracked Vercel quotes remain required. Original identities, prices, native evidence, history and availability flags are retained. Resumption requires separate source review, even if an ID reappears."
   },
   "xai": {
     "excluded_model_ids": ["grok-build-0.1"],
@@ -46,5 +54,9 @@
   "openai": {
     "excluded_model_ids": ["gpt-5", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro", "o3", "o3-pro"],
     "reason": "OpenAI shut down gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro on 2026-12-11 and removed them from its public pricing document. These six exact direct OpenAI bindings are excluded by operator decision (2026-12-14). Original identities, prices, native evidence, history and availability flags are retained. Remaining tracked OpenAI models stay required. Resumption requires separate review."
+  },
+  "upstage": {
+    "excluded_model_ids": ["solar-mini4-260922"],
+    "reason": "Upstage's exact solar-mini4-260922 quote is excluded by operator decision (2026-12-30) after reaching its documented December 30, 2026 (KST) deprecation date; aliases solar-mini-4 and solar-mini4 route to the separate solar-mini-4-5 model. Original identity, prices, native evidence, history and availability flags are retained. Tracked solar-pro4-260806 remains required and quarantined (pricing_scope_unverified). Resumption requires separate source review."
   }
 }
