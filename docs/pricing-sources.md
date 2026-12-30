@@ -531,6 +531,42 @@ December 23 repair and succeeded in the December 28 and 29 runs).
   SHA-256 provenance are in
   [`tests/fixtures/issues-117-128/manifest.json`](../tests/fixtures/issues-117-128/manifest.json).
 
+### December 30 Snowflake PDF layout repair (issue #130)
+
+The post-merge [December 30 dispatched run](https://github.com/yogenpro/token3/actions/runs/52697732212/attempts/1)
+(issue #130, which verified Vercel AI Gateway and Upstage healthy) surfaced two
+layout shifts in Snowflake's **Effective: December 29, 2026**
+[Service Consumption Table PDF](https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf)
+while retaining Snowflake's three last-good AI Credit quotes and valid native
+evidence:
+
+- **Table 6(b) inline-top header layout:** On page 20, `pypdf` layout extraction
+  places `Model`, `Input`, `Output`, all three `Cache Write` labels and
+  `Cache Read` on the first column-header line, with `(5-minute)` and
+  `(60-minute)` aligned directly beneath the second and third `Cache Write`
+  columns on the next line (continuation page 21 retains the stacked two-line
+  wrap). `providers/comparison_expansion.py` now validates either the stacked
+  six-column header or the inline-top six-column header with explicit horizontal
+  column-alignment checks for `(5-minute)` and `(60-minute)` while continuing to
+  reject mixed 4/6-column pages, misaligned or renamed TTL headers, or altered
+  credit units.
+- **Consecutive-page Previews clause wrap:** Additional rows pushed the general
+  Previews clause across the page 26/27 break (`...applies to Previews, provided
+  that` at the bottom of page 26, followed by numbered footnotes 29–30 and page
+  number `26`, and `Previews may be subject to different pricing...` at the top
+  of page 27). The parser now accepts the exact clause split across consecutive
+  pages when only numbered bottom-of-page footnotes and the page number appear
+  between the two halves.
+
+All three reviewed AI Credit quotes (`claude-opus-5-5` GA/`standard` at
+`2.00`/`10.00`/`0.10`, `glm-5.3` Public Preview/`preview` at
+`0.84`/`2.64`/`0.156`, `kimi-k3` Public Preview/`preview` at
+`1.50`/`7.50`/`0.15`), offering IDs and official `model-availability.md` release
+stages remain unchanged (`claude-opus-5-5` formats its excluded 5-minute cache
+write as `2.50` rather than `2.5`). Bounded public regression excerpts and
+SHA-256 provenance are in
+[`tests/fixtures/issue-130/manifest.json`](../tests/fixtures/issue-130/manifest.json).
+
 ### OpenRouter public catalog availability
 
 The [official Models guide](https://openrouter.ai/docs/guides/overview/models)
