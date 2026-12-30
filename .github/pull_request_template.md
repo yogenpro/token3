@@ -21,7 +21,7 @@ Documentation changes / not-applicable reason:
 - [ ] Last-good data, source provenance and historical records are preserved; no fabricated observations or manual warehouse/history rewrite.
 - [ ] Native evidence remains separate from reviewed comparisons; units/currencies/conditions/unknowns are not guessed or silently converted.
 - [ ] No secrets/authenticated responses in public files/issues/assets; meaningful failure reporting remains intact.
-- [ ] No unrelated auto-merge, paid AI/worker setup, deployment or gate activation.
+- [ ] No unrelated auto-merge, paid AI/worker setup, unmerged deployment or unapproved gate activation.
 
 ## Limitations / follow-up
 
