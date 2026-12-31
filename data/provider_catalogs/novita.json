@@ -97,93 +97,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "novita-015bb00b272711567b9d63cc",
-      "provider": "novita",
-      "native_id": "zai-org/glm-4.5-air",
-      "kind": "model",
-      "label": "GLM 4.5 Air",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "prompt": {
-              "origin_price_per_m": 1300,
-              "price_per_m": 1300,
-              "origin_price_per_m_decimal": "0.13",
-              "price_per_m_decimal": "0.13"
-            },
-            "completion": {
-              "origin_price_per_m": 8500,
-              "price_per_m": 8500,
-              "origin_price_per_m_decimal": "0.85",
-              "price_per_m_decimal": "0.85"
-            },
-            "input_cache_read": {
-              "origin_price_per_m": 250,
-              "price_per_m": 250,
-              "origin_price_per_m_decimal": "0.025",
-              "price_per_m_decimal": "0.025"
-            }
-          },
-          "native_input_billing_units": 1300,
-          "native_output_billing_units": 8500,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.13",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.85",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.025",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_size": 131072,
-        "max_output_tokens": 98304,
-        "status": 1,
-        "features": [
-          "function-calling",
-          "reasoning",
-          "serverless"
-        ],
-        "endpoints": [
-          "chat/completions"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "novita-0480e7793e70ee599bcf0ab2",
       "provider": "novita",
       "native_id": "deepseek/deepseek-v4.1-flash",
@@ -666,187 +579,6 @@
           "chat/completions",
           "anthropic",
           "responses"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "novita-1739fcd7fea6b7867b6e7d0f",
-      "provider": "novita",
-      "native_id": "stepfun/step-3.7-flash",
-      "kind": "model",
-      "label": "Step 3.7 Flash",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "prompt": {
-              "origin_price_per_m": 2000,
-              "price_per_m": 2000,
-              "origin_price_per_m_decimal": "0.2",
-              "price_per_m_decimal": "0.2"
-            },
-            "completion": {
-              "origin_price_per_m": 11500,
-              "price_per_m": 11500,
-              "origin_price_per_m_decimal": "1.15",
-              "price_per_m_decimal": "1.15"
-            },
-            "input_cache_read": {
-              "origin_price_per_m": 400,
-              "price_per_m": 400,
-              "origin_price_per_m_decimal": "0.04",
-              "price_per_m_decimal": "0.04"
-            }
-          },
-          "native_input_billing_units": 2000,
-          "native_output_billing_units": 11500,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.2",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "completion",
-          "amount": "1.15",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.04",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_size": 262144,
-        "max_output_tokens": 256000,
-        "status": 1,
-        "features": [
-          "serverless",
-          "function-calling",
-          "structured-outputs",
-          "reasoning"
-        ],
-        "endpoints": [
-          "chat/completions"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "novita-21b9b11371ba1173c53fe7d9",
-      "provider": "novita",
-      "native_id": "moonshotai/kimi-k2.6",
-      "kind": "model",
-      "label": "Kimi K2.6",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "prompt": {
-              "origin_price_per_m": 8000,
-              "price_per_m": 8000,
-              "origin_price_per_m_decimal": "0.8",
-              "price_per_m_decimal": "0.8"
-            },
-            "completion": {
-              "origin_price_per_m": 34000,
-              "price_per_m": 34000,
-              "origin_price_per_m_decimal": "3.4",
-              "price_per_m_decimal": "3.4"
-            },
-            "input_cache_read": {
-              "origin_price_per_m": 1600,
-              "price_per_m": 1600,
-              "origin_price_per_m_decimal": "0.16",
-              "price_per_m_decimal": "0.16"
-            }
-          },
-          "native_input_billing_units": 8000,
-          "native_output_billing_units": 34000,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.8",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "completion",
-          "amount": "3.4",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.16",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_size": 262144,
-        "max_output_tokens": 262144,
-        "status": 1,
-        "features": [
-          "serverless",
-          "reasoning",
-          "structured-outputs",
-          "function-calling"
-        ],
-        "endpoints": [
-          "chat/completions",
-          "anthropic"
         ]
       },
       "comparison_eligible": false
@@ -1963,96 +1695,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "novita-6f7c334ea0d235fe3c8b0238",
-      "provider": "novita",
-      "native_id": "zai-org/glm-4.6",
-      "kind": "model",
-      "label": "GLM 4.6",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "prompt": {
-              "origin_price_per_m": 5500,
-              "price_per_m": 5500,
-              "origin_price_per_m_decimal": "0.55",
-              "price_per_m_decimal": "0.55"
-            },
-            "completion": {
-              "origin_price_per_m": 22000,
-              "price_per_m": 22000,
-              "origin_price_per_m_decimal": "2.2",
-              "price_per_m_decimal": "2.2"
-            },
-            "input_cache_read": {
-              "origin_price_per_m": 1100,
-              "price_per_m": 1100,
-              "origin_price_per_m_decimal": "0.11",
-              "price_per_m_decimal": "0.11"
-            }
-          },
-          "native_input_billing_units": 5500,
-          "native_output_billing_units": 22000,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.55",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "completion",
-          "amount": "2.2",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.11",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_size": 204800,
-        "max_output_tokens": 131072,
-        "status": 1,
-        "features": [
-          "function-calling",
-          "structured-outputs",
-          "reasoning",
-          "serverless"
-        ],
-        "endpoints": [
-          "chat/completions",
-          "anthropic",
-          "completions"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "novita-78f328765b862022ef0c385f",
       "provider": "novita",
       "native_id": "zai-org/glm-5.3-flashX",
@@ -2237,97 +1879,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "novita-9441b3b919c443fe5110fce2",
-      "provider": "novita",
-      "native_id": "stepfun/step-5-preview",
-      "kind": "model",
-      "label": "Step 5 Preview",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "prompt": {
-              "origin_price_per_m": 10000,
-              "price_per_m": 10000,
-              "origin_price_per_m_decimal": "1",
-              "price_per_m_decimal": "1"
-            },
-            "completion": {
-              "origin_price_per_m": 27000,
-              "price_per_m": 27000,
-              "origin_price_per_m_decimal": "2.7",
-              "price_per_m_decimal": "2.7"
-            },
-            "input_cache_read": {
-              "origin_price_per_m": 1000,
-              "price_per_m": 1000,
-              "origin_price_per_m_decimal": "0.1",
-              "price_per_m_decimal": "0.1"
-            }
-          },
-          "native_input_billing_units": 10000,
-          "native_output_billing_units": 27000,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "1",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "completion",
-          "amount": "2.7",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.1",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_size": 1000000,
-        "max_output_tokens": 64000,
-        "status": 1,
-        "features": [
-          "serverless",
-          "function-calling",
-          "structured-outputs",
-          "reasoning"
-        ],
-        "endpoints": [
-          "chat/completions",
-          "anthropic"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "novita-94e70829a57703ad285ed3f8",
       "provider": "novita",
       "native_id": "qwen/qwen3.8-27b",
@@ -2506,164 +2057,6 @@
           "chat/completions",
           "anthropic",
           "responses"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "novita-a24135dd6e61d84db11a99af",
-      "provider": "novita",
-      "native_id": "qwen/qwen-mt-plus",
-      "kind": "model",
-      "label": "Qwen MT Plus",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "prompt": {
-              "origin_price_per_m": 2590,
-              "price_per_m": 2590,
-              "origin_price_per_m_decimal": "0.259",
-              "price_per_m_decimal": "0.259"
-            },
-            "completion": {
-              "origin_price_per_m": 7750,
-              "price_per_m": 7750,
-              "origin_price_per_m_decimal": "0.775",
-              "price_per_m_decimal": "0.775"
-            }
-          },
-          "native_input_billing_units": 2590,
-          "native_output_billing_units": 7750,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.259",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.775",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_size": 16384,
-        "max_output_tokens": 8192,
-        "status": 1,
-        "features": [
-          "serverless"
-        ],
-        "endpoints": [
-          "chat/completions"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
-      "id": "novita-a45991f091627c42fe8e4e57",
-      "provider": "novita",
-      "native_id": "tencent/hy3",
-      "kind": "model",
-      "label": "Hy3",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "prompt": {
-              "origin_price_per_m": 1400,
-              "price_per_m": 1400,
-              "origin_price_per_m_decimal": "0.14",
-              "price_per_m_decimal": "0.14"
-            },
-            "completion": {
-              "origin_price_per_m": 5800,
-              "price_per_m": 5800,
-              "origin_price_per_m_decimal": "0.58",
-              "price_per_m_decimal": "0.58"
-            },
-            "input_cache_read": {
-              "origin_price_per_m": 350,
-              "price_per_m": 350,
-              "origin_price_per_m_decimal": "0.035",
-              "price_per_m_decimal": "0.035"
-            }
-          },
-          "native_input_billing_units": 1400,
-          "native_output_billing_units": 5800,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "0.14",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "completion",
-          "amount": "0.58",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.035",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_size": 262144,
-        "max_output_tokens": 262144,
-        "status": 1,
-        "features": [
-          "serverless",
-          "function-calling",
-          "structured-outputs",
-          "reasoning"
-        ],
-        "endpoints": [
-          "chat/completions"
         ]
       },
       "comparison_eligible": false
@@ -3840,25 +3233,25 @@
           "rules": {
             "prompt": {
               "origin_price_per_m": 8340,
-              "price_per_m": 4170,
+              "price_per_m": 8340,
               "origin_price_per_m_decimal": "0.834",
-              "price_per_m_decimal": "0.417"
+              "price_per_m_decimal": "0.834"
             },
             "completion": {
               "origin_price_per_m": 25010,
-              "price_per_m": 12505,
+              "price_per_m": 25010,
               "origin_price_per_m_decimal": "2.501",
-              "price_per_m_decimal": "1.2505"
+              "price_per_m_decimal": "2.501"
             },
             "input_cache_read": {
               "origin_price_per_m": 420,
-              "price_per_m": 210,
+              "price_per_m": 420,
               "origin_price_per_m_decimal": "0.042",
-              "price_per_m_decimal": "0.021"
+              "price_per_m_decimal": "0.042"
             }
           },
-          "native_input_billing_units": 4170,
-          "native_output_billing_units": 12505,
+          "native_input_billing_units": 8340,
+          "native_output_billing_units": 25010,
           "tiered_billing": false,
           "tiered_billing_configs": []
         }
@@ -3866,7 +3259,7 @@
       "rates": [
         {
           "dimension": "prompt",
-          "amount": "0.417",
+          "amount": "0.834",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {
@@ -3875,7 +3268,7 @@
         },
         {
           "dimension": "completion",
-          "amount": "1.2505",
+          "amount": "2.501",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {
@@ -3884,7 +3277,7 @@
         },
         {
           "dimension": "input_cache_read",
-          "amount": "0.021",
+          "amount": "0.042",
           "currency": "USD",
           "unit": "1M tokens",
           "conditions": {
@@ -4041,96 +3434,6 @@
       "comparison_eligible": false
     },
     {
-      "id": "novita-f627187a8f4ebb89dde36b25",
-      "provider": "novita",
-      "native_id": "deepseek/deepseek-v4-pro",
-      "kind": "model",
-      "label": "DeepSeek V4 Pro",
-      "scope": {},
-      "billing": {
-        "state": "reported",
-        "rules": {
-          "rules": {
-            "prompt": {
-              "origin_price_per_m": 16000,
-              "price_per_m": 16000,
-              "origin_price_per_m_decimal": "1.6",
-              "price_per_m_decimal": "1.6"
-            },
-            "completion": {
-              "origin_price_per_m": 32000,
-              "price_per_m": 32000,
-              "origin_price_per_m_decimal": "3.2",
-              "price_per_m_decimal": "3.2"
-            },
-            "input_cache_read": {
-              "origin_price_per_m": 1350,
-              "price_per_m": 1350,
-              "origin_price_per_m_decimal": "0.135",
-              "price_per_m_decimal": "0.135"
-            }
-          },
-          "native_input_billing_units": 16000,
-          "native_output_billing_units": 32000,
-          "tiered_billing": false,
-          "tiered_billing_configs": []
-        }
-      },
-      "rates": [
-        {
-          "dimension": "prompt",
-          "amount": "1.6",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "completion",
-          "amount": "3.2",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        },
-        {
-          "dimension": "input_cache_read",
-          "amount": "0.135",
-          "currency": "USD",
-          "unit": "1M tokens",
-          "conditions": {
-            "source_field": "price_per_m_decimal"
-          }
-        }
-      ],
-      "metadata": {
-        "model_type": "chat",
-        "input_modalities": [
-          "text"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "context_size": 1048576,
-        "max_output_tokens": 393216,
-        "status": 1,
-        "features": [
-          "serverless",
-          "function-calling",
-          "structured-outputs",
-          "reasoning"
-        ],
-        "endpoints": [
-          "chat/completions",
-          "anthropic",
-          "responses"
-        ]
-      },
-      "comparison_eligible": false
-    },
-    {
       "id": "novita-fb3076be67d5c0f1c4ddf16a",
       "provider": "novita",
       "native_id": "qwen/qwen3.5-27b",
@@ -4207,14 +3510,14 @@
     }
   ],
   "billing_notes": [],
-  "catalog_sha256": "adfe49956d80a125d0a17eb650eba5dd6d33f63284f1bd60541261582b834775",
-  "revision": 36,
-  "changed_at": "2026-12-29T15:01:31Z",
+  "catalog_sha256": "62712083c04c320cd31dbdd27578ebbe71e7e97f9eae9021e1127be475fc3384",
+  "revision": 37,
+  "changed_at": "2026-12-31T14:33:06Z",
   "source_url": "https://api.novita.ai/v3/openai/models",
   "source_urls": [
     "https://api.novita.ai/v3/openai/models"
   ],
-  "source_sha256": "6f66fa82f3dd75c49393c12bb12e49d1b967794d756b241f529a357f11862b88",
+  "source_sha256": "6fc937490f188e878ee92283d9472d38627ad9f38e17ce36c535a6ef3edcdc05",
   "archive_reference": {
     "state": "not_applicable",
     "reason": "API/feed responses are not public page captures"
